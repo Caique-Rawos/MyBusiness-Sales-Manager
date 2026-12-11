@@ -10,6 +10,7 @@ describe('UsuarioTypeOrmRepository', () => {
       save: jest.fn(),
       find: jest.fn(),
       findOne: jest.fn(),
+      update: jest.fn(),
       delete: jest.fn(),
       createQueryBuilder: jest.fn(),
     };
@@ -84,6 +85,11 @@ describe('UsuarioTypeOrmRepository', () => {
       typeOrmRepository.findOne.mockResolvedValue(null);
       await expect(repository.findByIdComPapeis(1)).resolves.toBeNull();
     });
+  });
+
+  it('should update only the password hash', async () => {
+    await repository.updateSenhaHash(1, 'novo-hash');
+    expect(typeOrmRepository.update).toHaveBeenCalledWith(1, { senhaHash: 'novo-hash' });
   });
 
   it('should attach a papel via relation query builder', async () => {

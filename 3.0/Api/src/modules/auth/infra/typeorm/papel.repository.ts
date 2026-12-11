@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { CreatePapelData, PapelRepository, UpdatePapelData } from '../../domain/papel.repository';
 import { Papel, PapelComPermissoes } from '../../domain/papel';
 import { PapelOrmEntity } from './papel.entity';
@@ -37,6 +37,10 @@ export class PapelTypeOrmRepository implements PapelRepository {
       relations: ['permissoes'],
     });
     return papel ? this.toPapelComPermissoes(papel) : null;
+  }
+
+  async countByIdsAndTenantId(ids: number[], tenantId: number): Promise<number> {
+    return this.repository.count({ where: { id: In(ids), tenantId } });
   }
 
   async update(id: number, data: UpdatePapelData): Promise<Papel> {

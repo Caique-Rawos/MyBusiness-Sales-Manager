@@ -1,4 +1,10 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
@@ -77,6 +83,49 @@ export class AuthService {
     if (stored) {
       await this.refreshTokenRepository.revogar(stored.id);
     }
+  }
+
+  async alterarSenha(usuarioId: number, senhaAtual: string, novaSenha: string): Promise<AuthResult> {
+    const usuario = await this.usuarioRepository.findByIdComPermissoes(usuarioId);
+    if (!usuario || !usuario.ativo) {
+      throw new UnauthorizedException('Usuário inválido');
+    }
+
+    const tenant = await this.tenantRepository.findById(usuario.tenantId);
+    if (!tenant || !tenant.ativo) {
+      throw new UnauthorizedException('Loja inativa');
+    }
+
+    const senhaValida = await bcrypt.compare(senhaAtual, usuario.senhaHash);
+    if (!senhaValida) {
+      throw new BadRequestException('Senha atual incorreta');
+    }
+
+    await this.trocarSenha(usuario.id, novaSenha);
+    return this.issueTokens(usuario, tenant);
+  }
+
+  async redefinirSenha(
+    id: number,
+    tenantId: number,
+    currentUserId: number,
+    novaSenha: string,
+  ): Promise<void> {
+    const usuario = await this.usuarioRepository.findByIdAndTenantId(id, tenantId);
+    if (!usuario) {
+      throw new NotFoundException('Usuário não encontrado');
+    }
+
+    if (usuario.id === currentUserId) {
+      throw new BadRequestException('Para alterar a própria senha, informe a senha atual');
+    }
+
+    await this.trocarSenha(usuario.id, novaSenha);
+  }
+
+  private async trocarSenha(usuarioId: number, novaSenha: string): Promise<void> {
+    await this.usuarioRepository.updateSenhaHash(usuarioId, await bcrypt.hash(novaSenha, 10));
+    await this.refreshTokenRepository.revogarTodosDoUsuario(usuarioId);
   }
 
   private async issueTokens(usuario: UsuarioComPermissoes, tenant: Tenant): Promise<AuthResult> {

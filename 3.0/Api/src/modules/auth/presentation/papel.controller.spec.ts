@@ -1,6 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { PapelService } from '../application/papel.service';
 import { PapelController } from './papel.controller';
+import { OwnerGuard } from './guards/owner.guard';
+import { PERMISSION_KEY } from './decorators/require-permission.decorator';
 import { JwtPayload } from '../domain/jwt-payload';
 
 describe('PapelController', () => {
@@ -22,6 +25,14 @@ describe('PapelController', () => {
 
     controller = module.get(PapelController);
     papelService = module.get(PapelService);
+  });
+
+  it.each(['create', 'update', 'remove'] as const)('should restrict %s to the owner', (metodo) => {
+    expect(Reflect.getMetadata(GUARDS_METADATA, PapelController.prototype[metodo])).toContain(OwnerGuard);
+  });
+
+  it('should keep the list available to papel:listar', () => {
+    expect(Reflect.getMetadata(PERMISSION_KEY, PapelController.prototype.findAll)).toBe('papel:listar');
   });
 
   it('should call create scoped to the current tenant', async () => {

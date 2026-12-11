@@ -9,7 +9,7 @@ Loja = tenant. Cada loja tem seu próprio schema Postgres, criado no signup. Log
 
 ## Dois grupos de dados, duas conexões
 
-- **Catalog** (schema `catalog` — configurável via `TYPEORM_CATALOG_SCHEMA`, default `catalog`; conexão default do `app.module.ts`): `tenant`, `usuario`, `papel`, `permissao`, `papel_permissao`, `usuario_papel`, `refresh_token`. Entidades em `src/modules/auth/` e `src/modules/tenant/`. Nunca é roteado por tenant — sempre a mesma conexão. Movido de `public` pra liberar `public` pro sistema 2.0 legado rodar no mesmo banco durante a migração (ver `CATALOG_SCHEMA` em `src/shared/database/typeorm-options.ts`, mesmo gotcha de search_path do item abaixo — `ensureSchemaExists` roda no boot do `main.ts` e antes das migrations de catalog via CLI, já que `CREATE SCHEMA` não acontece sozinho).
+- **Catalog** (schema `catalog` — configurável via `TYPEORM_CATALOG_SCHEMA`, default `catalog`; conexão default do `app.module.ts`): `tenant`, `usuario`, `papel`, `permissao`, `papel_permissao`, `usuario_papel`, `refresh_token`, `chave_api`. Entidades em `src/modules/auth/`, `src/modules/tenant/` e `src/modules/chave_api/`. Nunca é roteado por tenant — sempre a mesma conexão. Movido de `public` pra liberar `public` pro sistema 2.0 legado rodar no mesmo banco durante a migração (ver `CATALOG_SCHEMA` em `src/shared/database/typeorm-options.ts`, mesmo gotcha de search_path do item abaixo — `ensureSchemaExists` roda no boot do `main.ts` e antes das migrations de catalog via CLI, já que `CREATE SCHEMA` não acontece sozinho).
 - **Negócio** (schema por tenant, ex. `tenant_3`): os 15 módulos existentes (categoria, cliente, venda, etc). Roteado dinamicamente por `TenantContextService`.
 
 Arrays explícitos em `src/shared/entities/{catalog,tenant}-entities.ts` — **todo entity novo precisa ser adicionado no array certo manualmente** (não é mais glob automático).
@@ -34,9 +34,28 @@ Access token JWT (15min, payload `{sub, tenantId, schema, permissions[]}`) + ref
 
 ## RBAC: aplicado nos 15 controllers de negócio + gestão de usuário/papel
 
-`PermissionGuard` + `@RequirePermission(PERMISSOES.MODULO.acao)` (`src/modules/auth/application/permission-catalog.ts`) travam cada rota. 64 permissões (`{criar,listar,editar,deletar}` × 16 módulos, incluindo `USUARIO` e `PAPEL`; módulo `paginas` removido — comportamento do 2.0, sem uso no 3.0/front) seedadas no boot (`PermissionSeedService`). `PermissaoChave` é um template literal type derivado das mesmas listas — digitar uma chave inválida quebra o build.
+`PermissionGuard` + `@RequirePermission(PERMISSOES.MODULO.acao)` (`src/modules/auth/application/permission-catalog.ts`) travam cada rota. 54 permissões (cada módulo declara em `acoes` só as que algum endpoint usa; tirar uma do catálogo exige também uma migration de catalog, porque o seed só adiciona; módulo `paginas` removido — comportamento do 2.0, sem uso no 3.0/front) seedadas no boot (`PermissionSeedService`). `PermissaoChave` é um template literal type derivado das mesmas listas — digitar uma chave inválida quebra o build.
 
 **`isOwner` (implementado, Task 8 concluída)**: coluna `isOwner` no `usuario`, `true` só pra quem faz o signup, nunca editável depois. `PermissionGuard.canActivate` checa `request.user?.isOwner` **antes** de olhar `permissions[]` — se `true`, libera direto. Resolve o problema de o papel "Administrador" ser só uma fotografia das permissões do momento do signup (feature nova = permissão nova que o admin de um tenant já existente não ganha automaticamente via `papel_permissao`). Endpoints de gestão (`/usuarios`, `/papeis`, `/permissoes`, todos em `src/modules/auth/presentation/`) protegem exclusão do próprio dono (`BadRequestException`) e auto-exclusão, além do vínculo papel↔usuário (ver `project_delete_validation_patterns.md`).
+
+## Senhas e papéis: quem pode o quê
+
+- **Criar/editar/excluir papel: só o dono** (`OwnerGuard`); a aba Papéis só aparece para ele. `papel:listar` serve para ver os papéis ao atribuí-los.
+- **Atribuir papéis a um usuário**: dono, ou `usuario:editar` + `papel:listar`. Ninguém altera os próprios papéis. Em `POST /usuarios` sem essas permissões, `papelIds` é ignorado em silêncio.
+- Todo `papelIds` recebido é validado contra o tenant do usuário logado (`validarPapeisDoTenant`): `papel` fica no catalog, compartilhado entre lojas, então o id sozinho não garante isolamento.
+- Limitação aceita: quem pode criar usuários e atribuir papéis consegue criar outra conta com mais permissões que a sua.
+- `PUT /usuarios/me/senha`: qualquer usuário, exige a senha atual. Senha atual errada responde **400, não 401** (o interceptor do front trata 401 como sessão expirada).
+- `PUT /usuarios/:id/senha`: só o dono, só usuários do mesmo tenant, nunca ele mesmo.
+- Toda troca de senha revoga os refresh tokens do usuário; a troca da própria senha emite um cookie novo para manter a sessão atual. O access token já emitido vale até expirar (15min).
+
+## Chave de API (POSTs externos)
+
+`POST` de `cracha-rfid`, `controle-ponto` e `contagem-cliente` são chamados por serviço externo: usam `@AutenticarPorChaveApi()` (header `X-API-Key`) e **não aceitam JWT**. Os `GET` continuam com JWT + permissão. O tenant vem só da chave, nunca do payload.
+
+- Chave aleatória (`mbk_...`), sem expiração; só o hash sha256 fica em `catalog.chave_api`, e o valor aparece uma única vez, ao gerar.
+- Uma chave por loja, garantida por `UNIQUE("tenantId")`: gerar faz upsert, o que revoga a anterior na hora.
+- `GET`/`POST /chave-api` só para o dono (`OwnerGuard`); não há permissão equivalente em papel.
+- Módulo que usar o decorator precisa importar `ChaveApiModule`.
 
 ## Signup self-service
 

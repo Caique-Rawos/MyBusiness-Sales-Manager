@@ -1,4 +1,4 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from './auth.service';
 
@@ -29,11 +29,14 @@ describe('AuthService', () => {
     usuarioRepository = {
       findByEmailComPermissoes: jest.fn(),
       findByIdComPermissoes: jest.fn(),
+      findByIdAndTenantId: jest.fn(),
+      updateSenhaHash: jest.fn(),
     };
     refreshTokenRepository = {
       create: jest.fn().mockResolvedValue({ id: 1 }),
       findByTokenHash: jest.fn(),
       revogar: jest.fn().mockResolvedValue(undefined),
+      revogarTodosDoUsuario: jest.fn(),
     };
     tenantRepository = { findById: jest.fn() };
     jwtService = { signAsync: jest.fn().mockResolvedValue('signed.jwt') };
@@ -150,6 +153,67 @@ describe('AuthService', () => {
       usuarioRepository.findByIdComPermissoes.mockResolvedValue(usuario);
       tenantRepository.findById.mockResolvedValue({ ...tenant, ativo: false });
       await expect(service.refresh('raw-token')).rejects.toThrow(UnauthorizedException);
+    });
+  });
+
+  describe('alterarSenha', () => {
+    beforeEach(() => {
+      usuarioRepository.findByIdComPermissoes.mockResolvedValue(usuario);
+      tenantRepository.findById.mockResolvedValue(tenant);
+      (bcrypt.compare as jest.Mock).mockResolvedValue(true);
+      (bcrypt.hash as jest.Mock).mockResolvedValue('novo-hash');
+    });
+
+    it('should change the password, revoke old sessions and only then issue a new one', async () => {
+      const result = await service.alterarSenha(1, 'atual', 'nova123');
+
+      expect(bcrypt.compare).toHaveBeenCalledWith('atual', 'hash');
+      expect(usuarioRepository.updateSenhaHash).toHaveBeenCalledWith(1, 'novo-hash');
+      expect(refreshTokenRepository.revogarTodosDoUsuario).toHaveBeenCalledWith(1);
+      expect(refreshTokenRepository.revogarTodosDoUsuario.mock.invocationCallOrder[0]).toBeLessThan(
+        refreshTokenRepository.create.mock.invocationCallOrder[0],
+      );
+      expect(result.refreshToken).toEqual(expect.any(String));
+    });
+
+    it('should reject a wrong current password without changing anything', async () => {
+      (bcrypt.compare as jest.Mock).mockResolvedValue(false);
+      await expect(service.alterarSenha(1, 'errada', 'nova123')).rejects.toThrow(BadRequestException);
+      expect(usuarioRepository.updateSenhaHash).not.toHaveBeenCalled();
+      expect(refreshTokenRepository.revogarTodosDoUsuario).not.toHaveBeenCalled();
+    });
+
+    it.each([null, { ...usuario, ativo: false }])('should reject a missing or inactive usuario', async (valor) => {
+      usuarioRepository.findByIdComPermissoes.mockResolvedValue(valor);
+      await expect(service.alterarSenha(1, 'atual', 'nova123')).rejects.toThrow(UnauthorizedException);
+    });
+
+    it.each([null, { ...tenant, ativo: false }])('should reject a missing or inactive tenant', async (valor) => {
+      tenantRepository.findById.mockResolvedValue(valor);
+      await expect(service.alterarSenha(1, 'atual', 'nova123')).rejects.toThrow(UnauthorizedException);
+    });
+  });
+
+  describe('redefinirSenha', () => {
+    it('should change the password and revoke every session of the target', async () => {
+      (bcrypt.hash as jest.Mock).mockResolvedValue('novo-hash');
+      usuarioRepository.findByIdAndTenantId.mockResolvedValue({ id: 2 });
+      await service.redefinirSenha(2, 10, 1, 'nova123');
+      expect(usuarioRepository.findByIdAndTenantId).toHaveBeenCalledWith(2, 10);
+      expect(usuarioRepository.updateSenhaHash).toHaveBeenCalledWith(2, 'novo-hash');
+      expect(refreshTokenRepository.revogarTodosDoUsuario).toHaveBeenCalledWith(2);
+    });
+
+    it('should not reach a usuario of another tenant', async () => {
+      usuarioRepository.findByIdAndTenantId.mockResolvedValue(null);
+      await expect(service.redefinirSenha(2, 10, 1, 'nova123')).rejects.toThrow(NotFoundException);
+      expect(usuarioRepository.updateSenhaHash).not.toHaveBeenCalled();
+    });
+
+    it('should not let the owner skip the current password for themselves', async () => {
+      usuarioRepository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
+      await expect(service.redefinirSenha(1, 10, 1, 'nova123')).rejects.toThrow(BadRequestException);
+      expect(usuarioRepository.updateSenhaHash).not.toHaveBeenCalled();
     });
   });
 

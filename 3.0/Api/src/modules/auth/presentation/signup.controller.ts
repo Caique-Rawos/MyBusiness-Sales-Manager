@@ -4,9 +4,7 @@ import { Response } from 'express';
 import { TenantProvisioningService } from '../application/tenant-provisioning.service';
 import { SignupDto } from '../application/dto/signup.dto';
 import { Public } from './decorators/public.decorator';
-
-const REFRESH_COOKIE_NAME = 'refresh_token';
-const REFRESH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+import { setRefreshCookie } from './refresh-cookie';
 
 @ApiTags('Tenants')
 @Controller('tenants')
@@ -18,13 +16,7 @@ export class SignupController {
   @Post('signup')
   async signup(@Body() dto: SignupDto, @Res({ passthrough: true }) res: Response) {
     const result = await this.tenantProvisioningService.signup(dto);
-    res.cookie(REFRESH_COOKIE_NAME, result.refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: REFRESH_COOKIE_MAX_AGE_MS,
-      path: '/auth',
-    });
+    setRefreshCookie(res, result.refreshToken);
     return {
       accessToken: result.accessToken,
       usuario: result.usuario,

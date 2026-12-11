@@ -1,11 +1,22 @@
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
+import { JwtPayload } from '../domain/jwt-payload';
 import { UsuarioService } from './usuario.service';
 
 jest.mock('bcrypt');
 
 describe('UsuarioService', () => {
+  const dono: JwtPayload = { sub: 2, tenantId: 10, schema: 'tenant_10', permissions: [], isOwner: true };
+  const comPermissoes = (...permissions: string[]): JwtPayload => ({ ...dono, isOwner: false, permissions });
+  const insuficientes = [comPermissoes(), comPermissoes('usuario:editar'), comPermissoes('papel:listar')];
+
   let repository: any;
+  let papelRepository: any;
   let service: UsuarioService;
 
   beforeEach(() => {
@@ -21,14 +32,15 @@ describe('UsuarioService', () => {
       delete: jest.fn(),
       existsByPapelId: jest.fn(),
     };
-    service = new UsuarioService(repository);
+    papelRepository = { countByIdsAndTenantId: jest.fn(async (ids: number[]) => ids.length) };
+    service = new UsuarioService(repository, papelRepository);
   });
 
   describe('create', () => {
     it('should throw ConflictException when e-mail is already in use', async () => {
       repository.findByEmailComPermissoes.mockResolvedValue({ id: 1 });
       const dto = { nome: 'A', email: 'a@a.com', senha: 'senha123', papelIds: [] } as any;
-      await expect(service.create(dto, 10)).rejects.toThrow(ConflictException);
+      await expect(service.create(dto, dono)).rejects.toThrow(ConflictException);
       expect(repository.create).not.toHaveBeenCalled();
     });
 
@@ -38,7 +50,7 @@ describe('UsuarioService', () => {
       repository.create.mockResolvedValue(created);
       const dto = { nome: 'A', email: 'a@a.com', senha: 'senha123', papelIds: [] } as any;
 
-      const result = await service.create(dto, 10);
+      const result = await service.create(dto, dono);
 
       expect(bcrypt.hash).toHaveBeenCalledWith('senha123', 10);
       expect(repository.create).toHaveBeenCalledWith({
@@ -59,10 +71,30 @@ describe('UsuarioService', () => {
       repository.findByIdComPapeis.mockResolvedValue(comPapeis);
       const dto = { nome: 'B', email: 'b@b.com', senha: 'senha123', papelIds: [1] } as any;
 
-      const result = await service.create(dto, 10);
+      const result = await service.create(dto, dono);
 
       expect(repository.setPapeis).toHaveBeenCalledWith(3, [1]);
       expect(result).toBe(comPapeis);
+    });
+
+    it('should not create the usuario when a papel belongs to another tenant', async () => {
+      repository.findByEmailComPermissoes.mockResolvedValue(null);
+      papelRepository.countByIdsAndTenantId.mockResolvedValue(1);
+      const dto = { nome: 'B', email: 'b@b.com', senha: 'senha123', papelIds: [1, 2] } as any;
+
+      await expect(service.create(dto, dono)).rejects.toThrow(BadRequestException);
+      expect(papelRepository.countByIdsAndTenantId).toHaveBeenCalledWith([1, 2], 10);
+      expect(repository.create).not.toHaveBeenCalled();
+    });
+
+    it.each(insuficientes)('should ignore papelIds when the creator cannot assign papeis', async (criador) => {
+      repository.findByEmailComPermissoes.mockResolvedValue(null);
+      const created = { id: 4, nome: 'C', email: 'c@c.com' };
+      repository.create.mockResolvedValue(created);
+      const dto = { nome: 'C', email: 'c@c.com', senha: 'senha123', papelIds: [1] } as any;
+
+      await expect(service.create(dto, criador)).resolves.toEqual({ ...created, papeis: [] });
+      expect(repository.setPapeis).not.toHaveBeenCalled();
     });
   });
 
@@ -76,14 +108,50 @@ describe('UsuarioService', () => {
   describe('updatePapeis', () => {
     it('should throw NotFoundException when usuario does not exist in tenant', async () => {
       repository.findByIdAndTenantId.mockResolvedValue(null);
-      await expect(service.updatePapeis(1, 10, [1, 2])).rejects.toThrow(NotFoundException);
+      await expect(service.updatePapeis(1, [1, 2], dono)).rejects.toThrow(NotFoundException);
       expect(repository.setPapeis).not.toHaveBeenCalled();
     });
 
     it('should update papeis when usuario exists', async () => {
       repository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
-      await service.updatePapeis(1, 10, [1, 2]);
+      await service.updatePapeis(1, [1, 2], dono);
       expect(repository.setPapeis).toHaveBeenCalledWith(1, [1, 2]);
+    });
+
+    it('should update papeis with usuario:editar and papel:listar', async () => {
+      repository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
+      await service.updatePapeis(1, [1], comPermissoes('usuario:editar', 'papel:listar'));
+      expect(repository.findByIdAndTenantId).toHaveBeenCalledWith(1, 10);
+      expect(repository.setPapeis).toHaveBeenCalledWith(1, [1]);
+    });
+
+    it.each(insuficientes)('should throw ForbiddenException without both permissions', async (usuario) => {
+      await expect(service.updatePapeis(1, [1], usuario)).rejects.toThrow(ForbiddenException);
+      expect(repository.setPapeis).not.toHaveBeenCalled();
+    });
+
+    it('should reject a papel of another tenant without changing anything', async () => {
+      repository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
+      papelRepository.countByIdsAndTenantId.mockResolvedValue(0);
+      await expect(service.updatePapeis(1, [7], dono)).rejects.toThrow(BadRequestException);
+      expect(papelRepository.countByIdsAndTenantId).toHaveBeenCalledWith([7], 10);
+      expect(repository.setPapeis).not.toHaveBeenCalled();
+    });
+
+    it('should accept repeated ids and an empty list', async () => {
+      repository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
+      await service.updatePapeis(1, [3, 3], dono);
+      expect(papelRepository.countByIdsAndTenantId).toHaveBeenCalledWith([3], 10);
+      expect(repository.setPapeis).toHaveBeenLastCalledWith(1, [3]);
+      await service.updatePapeis(1, [], dono);
+      expect(papelRepository.countByIdsAndTenantId).toHaveBeenCalledTimes(1);
+      expect(repository.setPapeis).toHaveBeenLastCalledWith(1, []);
+    });
+
+    it('should throw BadRequestException when the usuario targets themselves', async () => {
+      repository.findByIdAndTenantId.mockResolvedValue({ id: 1 });
+      await expect(service.updatePapeis(1, [1, 2], { ...dono, sub: 1 })).rejects.toThrow(BadRequestException);
+      expect(repository.setPapeis).not.toHaveBeenCalled();
     });
   });
 

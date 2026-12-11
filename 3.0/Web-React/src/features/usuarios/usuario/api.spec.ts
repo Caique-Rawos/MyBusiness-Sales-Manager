@@ -30,6 +30,12 @@ describe('usuarioApi', () => {
     expect(JSON.parse(mock.history.put[0].data)).toEqual({ papelIds: [1, 2] })
   })
 
+  it('redefinirSenha should PUT /usuarios/:id/senha with novaSenha', async () => {
+    mock.onPut('/usuarios/1/senha').reply(204)
+    await usuarioApi.redefinirSenha(1, 'nova123')
+    expect(JSON.parse(mock.history.put[0].data)).toEqual({ novaSenha: 'nova123' })
+  })
+
   it('delete should DELETE /usuarios/:id', async () => {
     mock.onDelete('/usuarios/1').reply(200)
     await usuarioApi.delete(1)

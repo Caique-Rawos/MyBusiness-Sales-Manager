@@ -33,12 +33,12 @@ const comum: Usuario = {
 
 describe('UsuarioTable', () => {
   it('should show the empty state when there are no usuarios', () => {
-    render(<UsuarioTable usuarios={[]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} onDelete={vi.fn()} />)
+    render(<UsuarioTable usuarios={[]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()} />)
     expect(screen.getByText('Nenhum registro encontrado.')).toBeInTheDocument()
   })
 
   it('should show "Acesso total" and hide actions for the owner', () => {
-    render(<UsuarioTable usuarios={[dono]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} onDelete={vi.fn()} />)
+    render(<UsuarioTable usuarios={[dono]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()} />)
 
     expect(screen.getByText('Acesso total')).toBeInTheDocument()
     expect(screen.getByTitle('Dono da loja')).toBeInTheDocument()
@@ -54,20 +54,36 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={false}
         onUpdatePapeis={vi.fn()}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
     expect(screen.getByText('Sem papel')).toBeInTheDocument()
   })
 
   it('should list the papeis badges for a common user', () => {
-    render(<UsuarioTable usuarios={[comum]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} onDelete={vi.fn()} />)
+    render(<UsuarioTable usuarios={[comum]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()} />)
     expect(screen.getByText('Vendedor')).toBeInTheDocument()
+  })
+
+  it('should offer papeis and password actions independently', () => {
+    const onRedefinirSenha = vi.fn()
+    const props = {
+      usuarios: [comum], papeis, isLoading: false, isSaving: false,
+      onUpdatePapeis: vi.fn(), onRedefinirSenha, onDelete: vi.fn(),
+    }
+    const { rerender } = render(<UsuarioTable {...props} podeEditarPapeis={() => true} podeRedefinirSenha={false} />)
+    expect(screen.getByTitle('Editar papéis')).toBeInTheDocument()
+    expect(screen.queryByTitle('Redefinir senha')).not.toBeInTheDocument()
+
+    rerender(<UsuarioTable {...props} podeEditarPapeis={() => false} podeRedefinirSenha />)
+    expect(screen.queryByTitle('Editar papéis')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByTitle('Redefinir senha'))
+    expect(onRedefinirSenha).toHaveBeenCalledWith(comum)
   })
 
   it('should call onDelete for a common user', () => {
     const onDelete = vi.fn()
-    render(<UsuarioTable usuarios={[comum]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} onDelete={onDelete} />)
+    render(<UsuarioTable usuarios={[comum]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={onDelete} />)
     fireEvent.click(screen.getByTitle('Excluir'))
     expect(onDelete).toHaveBeenCalledWith(comum)
   })
@@ -81,7 +97,7 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={false}
         onUpdatePapeis={onUpdatePapeis}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
 
@@ -107,7 +123,7 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={false}
         onUpdatePapeis={onUpdatePapeis}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
 
@@ -127,7 +143,7 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={false}
         onUpdatePapeis={onUpdatePapeis}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
 
@@ -146,7 +162,7 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={false}
         onUpdatePapeis={vi.fn()}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
 
@@ -164,7 +180,7 @@ describe('UsuarioTable', () => {
         isLoading={false}
         isSaving={true}
         onUpdatePapeis={vi.fn()}
-        onDelete={vi.fn()}
+        podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()}
       />,
     )
 

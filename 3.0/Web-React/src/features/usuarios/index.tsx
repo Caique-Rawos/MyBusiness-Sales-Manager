@@ -3,8 +3,16 @@ import toast from 'react-hot-toast'
 import { isAxiosError } from 'axios'
 import { useAuth } from '../../shared/context/AuthContext'
 import { Tabs } from '../../shared/components/ui/Tabs'
+import { Modal } from '../../shared/components/ui/Modal'
 import { ConfirmModal } from '../../shared/components/ui/ConfirmModal'
-import { useUsuarios, useCreateUsuario, useUpdateUsuarioPapeis, useDeleteUsuario } from './usuario/hooks'
+import {
+  useUsuarios,
+  useCreateUsuario,
+  useUpdateUsuarioPapeis,
+  useRedefinirSenha,
+  useDeleteUsuario,
+} from './usuario/hooks'
+import { RedefinirSenhaForm } from './usuario/RedefinirSenhaForm'
 import { UsuarioForm } from './usuario/UsuarioForm'
 import { UsuarioTable } from './usuario/UsuarioTable'
 import { usePapeis, usePermissoes, useCreatePapel, useUpdatePapel, useDeletePapel } from './papel/hooks'
@@ -12,7 +20,7 @@ import { PapelForm } from './papel/PapelForm'
 import { PapelTable } from './papel/PapelTable'
 import type { Papel } from './papel/types'
 import type { Usuario } from './usuario/types'
-import type { UsuarioFormData } from './usuario/schemas'
+import type { RedefinirSenhaFormData, UsuarioFormData } from './usuario/schemas'
 import type { PapelFormData } from './papel/schemas'
 
 function extractErrorMessage(error: unknown, fallback: string): string {
@@ -28,18 +36,21 @@ const TABS = [
 ]
 
 export function UsuariosPage() {
-  const { hasPermission } = useAuth()
+  const { user, hasPermission } = useAuth()
+  const isOwner = user?.isOwner ?? false
   const [activeTab, setActiveTab] = useState('usuarios')
   const [editingPapel, setEditingPapel] = useState<Papel | null>(null)
   const [deletingUsuario, setDeletingUsuario] = useState<Usuario | null>(null)
+  const [redefinindoSenha, setRedefinindoSenha] = useState<Usuario | null>(null)
   const [deletingPapel, setDeletingPapel] = useState<Papel | null>(null)
 
   const { data: usuarios = [], isLoading: isLoadingUsuarios } = useUsuarios()
   const { data: papeis = [], isLoading: isLoadingPapeis } = usePapeis()
-  const { data: permissoes = [] } = usePermissoes()
+  const { data: permissoes = [] } = usePermissoes(isOwner)
 
   const createUsuarioMutation = useCreateUsuario()
   const updatePapeisMutation = useUpdateUsuarioPapeis()
+  const redefinirSenhaMutation = useRedefinirSenha()
   const deleteUsuarioMutation = useDeleteUsuario()
   const createPapelMutation = useCreatePapel()
   const updatePapelMutation = useUpdatePapel()
@@ -57,7 +68,21 @@ export function UsuariosPage() {
       { id: usuarioId, papelIds },
       {
         onSuccess: () => toast.success('Papéis atualizados!'),
-        onError: () => toast.error('Erro ao atualizar papéis.'),
+        onError: error => toast.error(extractErrorMessage(error, 'Erro ao atualizar papéis.')),
+      },
+    )
+  }
+
+  function handleRedefinirSenha({ novaSenha }: RedefinirSenhaFormData) {
+    if (!redefinindoSenha) return
+    redefinirSenhaMutation.mutate(
+      { id: redefinindoSenha.id, novaSenha },
+      {
+        onSuccess: () => {
+          toast.success('Senha redefinida!')
+          setRedefinindoSenha(null)
+        },
+        onError: error => toast.error(extractErrorMessage(error, 'Erro ao redefinir a senha.')),
       },
     )
   }
@@ -96,7 +121,7 @@ export function UsuariosPage() {
         { id: editingPapel.id, data },
         {
           onSuccess: () => { toast.success('Papel atualizado!'); setEditingPapel(null) },
-          onError: () => toast.error('Erro ao atualizar papel.'),
+          onError: error => toast.error(extractErrorMessage(error, 'Erro ao atualizar papel.')),
         },
       )
     } else {
@@ -109,20 +134,23 @@ export function UsuariosPage() {
 
   const canListUsuarios = hasPermission('usuario:listar')
   const canCreateUsuario = hasPermission('usuario:criar')
-  const canListPapeis = hasPermission('papel:listar')
-  const canCreatePapel = hasPermission('papel:criar')
-  const canEditPapel = hasPermission('papel:editar')
+  const podeAtribuirPapeis = hasPermission('usuario:editar') && hasPermission('papel:listar')
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Usuários e Papéis</h1>
+      <h1 className="text-2xl font-bold text-gray-900">{isOwner ? 'Usuários e Papéis' : 'Usuários'}</h1>
 
-      <Tabs tabs={TABS} value={activeTab} onChange={setActiveTab} />
+      {isOwner && <Tabs tabs={TABS} value={activeTab} onChange={setActiveTab} />}
 
       {activeTab === 'usuarios' && (
         <div className="space-y-6">
           {canCreateUsuario && (
-            <UsuarioForm papeis={papeis} onSubmit={handleCreateUsuario} isPending={createUsuarioMutation.isPending} />
+            <UsuarioForm
+              papeis={papeis}
+              podeAtribuirPapeis={podeAtribuirPapeis}
+              onSubmit={handleCreateUsuario}
+              isPending={createUsuarioMutation.isPending}
+            />
           )}
 
           {canListUsuarios && (
@@ -131,35 +159,46 @@ export function UsuariosPage() {
               papeis={papeis}
               isLoading={isLoadingUsuarios}
               isSaving={updatePapeisMutation.isPending}
+              podeEditarPapeis={usuario => podeAtribuirPapeis && usuario.id !== user?.id}
+              podeRedefinirSenha={isOwner}
               onUpdatePapeis={handleUpdatePapeis}
+              onRedefinirSenha={setRedefinindoSenha}
               onDelete={setDeletingUsuario}
             />
           )}
         </div>
       )}
 
-      {activeTab === 'papeis' && (
+      {isOwner && activeTab === 'papeis' && (
         <div className="space-y-6">
-          {canCreatePapel && (
-            <PapelForm
-              editing={editingPapel}
-              permissoes={permissoes}
-              onSubmit={handleSubmitPapel}
-              onNew={() => setEditingPapel(null)}
-              isPending={createPapelMutation.isPending || updatePapelMutation.isPending}
-            />
-          )}
+          <PapelForm
+            editing={editingPapel}
+            permissoes={permissoes}
+            onSubmit={handleSubmitPapel}
+            onNew={() => setEditingPapel(null)}
+            isPending={createPapelMutation.isPending || updatePapelMutation.isPending}
+          />
 
-          {canListPapeis && (
-            <PapelTable
-              papeis={papeis}
-              isLoading={isLoadingPapeis}
-              onEdit={papel => (canEditPapel ? setEditingPapel(papel) : undefined)}
-              onDelete={setDeletingPapel}
-            />
-          )}
+          <PapelTable
+            papeis={papeis}
+            isLoading={isLoadingPapeis}
+            onEdit={setEditingPapel}
+            onDelete={setDeletingPapel}
+          />
         </div>
       )}
+
+      <Modal
+        open={!!redefinindoSenha}
+        onClose={() => setRedefinindoSenha(null)}
+        title={`Redefinir senha de ${redefinindoSenha?.nome}`}
+      >
+        <RedefinirSenhaForm
+          onSubmit={handleRedefinirSenha}
+          onCancel={() => setRedefinindoSenha(null)}
+          isPending={redefinirSenhaMutation.isPending}
+        />
+      </Modal>
 
       <ConfirmModal
         open={!!deletingUsuario}

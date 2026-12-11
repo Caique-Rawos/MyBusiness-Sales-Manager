@@ -18,6 +18,7 @@ export interface UsuarioRepository {
   findAllByTenantId(tenantId: number): Promise<UsuarioComPapeis[]>;
   findByIdAndTenantId(id: number, tenantId: number): Promise<Usuario | null>;
   findByIdComPapeis(id: number): Promise<UsuarioComPapeis | null>;
+  updateSenhaHash(id: number, senhaHash: string): Promise<void>;
   attachPapel(usuarioId: number, papelId: number): Promise<void>;
   setPapeis(usuarioId: number, papelIds: number[]): Promise<void>;
   existsByPapelId(papelId: number): Promise<boolean>;

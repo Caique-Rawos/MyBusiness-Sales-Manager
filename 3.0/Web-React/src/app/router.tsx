@@ -21,6 +21,7 @@ import {
 } from '../features/financeiro'
 import { LojaPage } from '../features/loja'
 import { UsuariosPage } from '../features/usuarios'
+import { MinhaContaPage } from '../features/conta'
 
 export function AppRouter() {
   return (
@@ -45,6 +46,7 @@ export function AppRouter() {
             <Route path="/status-pagamento" element={<StatusPagamentoPage />} />
             <Route path="/loja" element={<LojaPage />} />
             <Route path="/usuarios" element={<UsuariosPage />} />
+            <Route path="/minha-conta" element={<MinhaContaPage />} />
             <Route path="/relatorio/vendas" element={<RelatorioVendasPage />} />
             <Route path="/relatorio/cliente" element={<RelatorioClientePage />} />
             <Route path="/relatorio/data" element={<RelatorioDataPage />} />

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, Repository } from 'typeorm';
 import {
   CreateRefreshTokenData,
   RefreshTokenRepository,
@@ -26,5 +26,9 @@ export class RefreshTokenTypeOrmRepository implements RefreshTokenRepository {
 
   async revogar(id: number): Promise<void> {
     await this.repository.update(id, { revogadoEm: new Date() });
+  }
+
+  async revogarTodosDoUsuario(usuarioId: number): Promise<void> {
+    await this.repository.update({ usuarioId, revogadoEm: IsNull() }, { revogadoEm: new Date() });
   }
 }

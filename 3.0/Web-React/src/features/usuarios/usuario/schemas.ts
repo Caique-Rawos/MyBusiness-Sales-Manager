@@ -8,3 +8,15 @@ export const usuarioSchema = z.object({
 })
 
 export type UsuarioFormData = z.infer<typeof usuarioSchema>
+
+export const redefinirSenhaSchema = z
+  .object({
+    novaSenha: z.string().min(6, 'A senha deve ter ao menos 6 caracteres'),
+    confirmacao: z.string(),
+  })
+  .refine(data => data.novaSenha === data.confirmacao, {
+    message: 'As senhas não coincidem',
+    path: ['confirmacao'],
+  })
+
+export type RedefinirSenhaFormData = z.infer<typeof redefinirSenhaSchema>
