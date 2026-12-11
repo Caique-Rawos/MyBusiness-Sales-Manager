@@ -2,6 +2,7 @@ import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PERMISSOES } from '../../auth/application/permission-catalog';
 import { RequirePermission } from '../../auth/presentation/decorators/require-permission.decorator';
+import { AutenticarPorChaveApi } from '../../chave_api/presentation/decorators/autenticar-por-chave-api.decorator';
 import { BaterPontoDto } from '../application/dto/bater-ponto.dto';
 import { ConsultarPontoDto } from '../application/dto/consultar-ponto.dto';
 import { ControlePontoService } from '../application/controle_ponto.service';
@@ -22,7 +23,7 @@ export class ControlePontoController {
   constructor(private readonly controlePontoService: ControlePontoService) {}
 
   @ApiOperation({ summary: 'Bater ponto a partir do hash do crachá' })
-  @RequirePermission(PERMISSOES.CONTROLE_PONTO.criar)
+  @AutenticarPorChaveApi()
   @Post()
   async baterPonto(@Body() data: BaterPontoDto): Promise<BaterPontoResposta> {
     const { id, idCracha, timestamp } = await this.controlePontoService.baterPonto(data.hash);

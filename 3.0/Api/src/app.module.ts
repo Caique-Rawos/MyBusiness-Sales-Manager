@@ -9,6 +9,7 @@ import { catalogEntities } from './shared/entities/catalog-entities';
 import { TenantConnectionModule } from './shared/tenant/tenant.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CategoriaModule } from './modules/categoria/categoria.module';
+import { ChaveApiModule } from './modules/chave_api/chave_api.module';
 import { ClienteModule } from './modules/cliente/cliente.module';
 import { ContasPagarModule } from './modules/contas_pagar/contas_pagar.module';
 import { ContasReceberModule } from './modules/contas_receber/contas_receber.module';
@@ -45,6 +46,7 @@ import { CrachaRfidModule } from './modules/cracha_rfid/cracha_rfid.module';
     } as TypeOrmModuleOptions),
     TenantConnectionModule,
     AuthModule,
+    ChaveApiModule,
     EstoqueModule,
     ProdutoModule,
     CategoriaModule,

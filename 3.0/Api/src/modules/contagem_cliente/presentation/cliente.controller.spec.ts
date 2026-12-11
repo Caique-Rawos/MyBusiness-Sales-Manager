@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ChaveApiGuard } from '../../chave_api/presentation/guards/chave-api.guard';
 import { ContagemClienteService } from '../application/contagem_cliente.service';
 import { ContagemClienteController } from './cliente.controller';
 
@@ -18,7 +19,10 @@ describe('ContagemClienteController', () => {
           },
         },
       ],
-    }).compile();
+    })
+      .overrideGuard(ChaveApiGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     controller = module.get<ContagemClienteController>(
       ContagemClienteController,

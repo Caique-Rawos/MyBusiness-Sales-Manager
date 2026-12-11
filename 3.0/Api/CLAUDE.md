@@ -250,10 +250,13 @@ export class VendaItemModule {}
 | Módulo | Propósito | Dependências |
 |---|---|---|
 | `categoria` | Categorias de produto | — |
+| `chave_api` | Chave de API da loja para os POSTs externos (schema catalog) | tenant |
 | `cliente` | Clientes | venda (via VendaModule para delete check) |
-| `contagem_cliente` | Contagem de visitantes (IoT) | — |
+| `contagem_cliente` | Contagem de visitantes (IoT) | chave_api |
 | `contas_pagar` | Contas a pagar | pagamento, status_pagamento |
 | `contas_receber` | Contas a receber | pagamento, status_pagamento; fila `contas-receber` |
+| `controle_ponto` | Registro de ponto por crachá (IoT) | chave_api, cracha_rfid |
+| `cracha_rfid` | Crachás RFID (IoT) | chave_api |
 | `estoque` | Movimentação de estoque | TypeORM direto (ProdutoOrmEntity) |
 | `loja` | Dados da loja | — |
 | `pagamento` | Formas de pagamento | — |

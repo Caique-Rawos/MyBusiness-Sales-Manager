@@ -28,4 +28,15 @@ describe('lojaApi', () => {
     mock.onPut('/loja/1').reply(200, { id: 1 })
     await expect(lojaApi.update(1, { nomeFantasia: 'Novo' })).resolves.toEqual({ id: 1 })
   })
+
+  it('getChaveApi should GET /chave-api and normalize the empty body to null', async () => {
+    mock.onGet('/chave-api').replyOnce(200, { prefixo: 'mbk_1' }).onGet('/chave-api').replyOnce(200, '')
+    await expect(lojaApi.getChaveApi()).resolves.toEqual({ prefixo: 'mbk_1' })
+    await expect(lojaApi.getChaveApi()).resolves.toBeNull()
+  })
+
+  it('gerarChaveApi should POST /chave-api', async () => {
+    mock.onPost('/chave-api').reply(201, { chave: 'mbk_1' })
+    await expect(lojaApi.gerarChaveApi()).resolves.toEqual({ chave: 'mbk_1' })
+  })
 })
