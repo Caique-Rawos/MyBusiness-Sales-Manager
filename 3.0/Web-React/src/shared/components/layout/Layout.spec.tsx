@@ -7,7 +7,7 @@ import type { AuthUser } from '../../lib/auth-session'
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }))
 
-const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false }
+const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false, isConvidado: false }
 
 function renderLayout() {
   return render(

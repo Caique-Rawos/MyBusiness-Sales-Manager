@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { LojaModule } from '../loja/loja.module';
 import { TenantModule } from '../tenant/tenant.module';
 import { AuthService } from './application/auth.service';
+import { ConvidadoSeedService } from './application/convidado-seed.service';
 import { PapelService } from './application/papel.service';
 import { PermissionSeedService } from './application/permission-seed.service';
 import { TenantProvisioningService } from './application/tenant-provisioning.service';
@@ -51,6 +52,7 @@ import { PermissionGuard } from './presentation/guards/permission.guard';
     AuthService,
     PermissionSeedService,
     TenantProvisioningService,
+    ConvidadoSeedService,
     UsuarioService,
     PapelService,
     {

@@ -25,6 +25,19 @@ export class AuthController {
   }
 
   @Public()
+  @ApiOperation({ summary: 'Login como convidado (loja de demonstração, sem senha)' })
+  @Post('convidado')
+  async loginConvidado(@Res({ passthrough: true }) res: Response) {
+    const result = await this.authService.loginConvidado();
+    setRefreshCookie(res, result.refreshToken);
+    return {
+      accessToken: result.accessToken,
+      usuario: result.usuario,
+      tenant: result.tenant,
+    };
+  }
+
+  @Public()
   @ApiOperation({ summary: 'Renovar access token via refresh token (cookie httpOnly)' })
   @Post('refresh')
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {

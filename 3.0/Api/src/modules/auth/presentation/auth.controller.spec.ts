@@ -17,7 +17,7 @@ describe('AuthController', () => {
       providers: [
         {
           provide: AuthService,
-          useValue: { login: jest.fn(), refresh: jest.fn(), logout: jest.fn() },
+          useValue: { login: jest.fn(), loginConvidado: jest.fn(), refresh: jest.fn(), logout: jest.fn() },
         },
       ],
     }).compile();
@@ -41,6 +41,22 @@ describe('AuthController', () => {
     expect(authService.login).toHaveBeenCalledWith('a@a.com', 'senha123');
     expect(res.cookie).toHaveBeenCalledWith('refresh_token', 'refresh', expect.objectContaining({ httpOnly: true }));
     expect(response).toEqual({ accessToken: 'access', usuario: { id: 1 }, tenant: result.tenant });
+  });
+
+  it('should login as convidado and set the refresh cookie', async () => {
+    const result = {
+      accessToken: 'access',
+      refreshToken: 'refresh',
+      usuario: { id: 1, isConvidado: true },
+      tenant: { id: 1, schema: 'tenant_1' },
+    } as any;
+    authService.loginConvidado.mockResolvedValue(result);
+    const res = mockResponse();
+
+    const response = await controller.loginConvidado(res);
+
+    expect(res.cookie).toHaveBeenCalledWith('refresh_token', 'refresh', expect.objectContaining({ httpOnly: true }));
+    expect(response).toEqual({ accessToken: 'access', usuario: result.usuario, tenant: result.tenant });
   });
 
   it('should refresh using the cookie token and rotate the refresh cookie', async () => {

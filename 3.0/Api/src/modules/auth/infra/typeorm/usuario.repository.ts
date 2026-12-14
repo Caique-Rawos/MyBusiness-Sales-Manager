@@ -37,6 +37,14 @@ export class UsuarioTypeOrmRepository implements UsuarioRepository {
     return this.toUsuarioComPermissoes(usuario);
   }
 
+  async findConvidadoComPermissoes(): Promise<UsuarioComPermissoes | null> {
+    const usuario = await this.repository.findOne({
+      where: { isConvidado: true },
+      relations: ['papeis', 'papeis.permissoes'],
+    });
+    return this.toUsuarioComPermissoes(usuario);
+  }
+
   async findAllByTenantId(tenantId: number): Promise<UsuarioComPapeis[]> {
     const usuarios = await this.repository.find({
       where: { tenantId },

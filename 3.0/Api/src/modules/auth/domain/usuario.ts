@@ -6,6 +6,7 @@ export interface Usuario {
   tenantId: number;
   ativo: boolean;
   isOwner: boolean;
+  isConvidado: boolean;
   criadoEm: Date;
 }
 

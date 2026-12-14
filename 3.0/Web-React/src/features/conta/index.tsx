@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { isAxiosError } from 'axios'
 import { useAuth } from '../../shared/context/AuthContext'
 import Button from '../../shared/components/ui/Button'
+import { Card } from '../../shared/components/ui/Card'
 import { useAlterarSenha } from './hooks'
 import { AlterarSenhaForm } from './AlterarSenhaForm'
 import type { AlterarSenhaFormData } from './schemas'
@@ -50,7 +51,15 @@ export function MinhaContaPage() {
           Sair
         </Button>
       </div>
-      <AlterarSenhaForm onSubmit={handleSubmit} isPending={alterarSenhaMutation.isPending} />
+      {user?.isConvidado ? (
+        <Card>
+          <p className="text-sm text-gray-500">
+            Você está usando a conta de convidado. A senha desta conta não pode ser alterada.
+          </p>
+        </Card>
+      ) : (
+        <AlterarSenhaForm onSubmit={handleSubmit} isPending={alterarSenhaMutation.isPending} />
+      )}
     </div>
   )
 }

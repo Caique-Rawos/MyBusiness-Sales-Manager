@@ -5,7 +5,7 @@ import { Sidebar } from './Sidebar'
 import { useAuth } from '../../context/AuthContext'
 import type { AuthUser } from '../../lib/auth-session'
 
-const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false }
+const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false, isConvidado: false }
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }))
 

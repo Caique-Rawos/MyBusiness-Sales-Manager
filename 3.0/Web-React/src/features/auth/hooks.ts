@@ -9,6 +9,11 @@ export function useLogin() {
   })
 }
 
+export function useLoginConvidado() {
+  const { loginConvidado } = useAuth()
+  return useMutation({ mutationFn: () => loginConvidado() })
+}
+
 export function useSignup() {
   const { signup } = useAuth()
   return useMutation({

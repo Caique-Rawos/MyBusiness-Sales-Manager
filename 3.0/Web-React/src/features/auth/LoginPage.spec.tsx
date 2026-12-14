@@ -16,8 +16,8 @@ vi.mock('react-router-dom', async (importOriginal) => {
   return { ...actual, useNavigate: () => navigateMock }
 })
 
-function renderPage(login: (email: string, senha: string) => Promise<void>) {
-  vi.mocked(useAuth).mockReturnValue({ login } as unknown as ReturnType<typeof useAuth>)
+function renderPage(login: (email: string, senha: string) => Promise<void>, loginConvidado = vi.fn()) {
+  vi.mocked(useAuth).mockReturnValue({ login, loginConvidado } as unknown as ReturnType<typeof useAuth>)
   const { queryClient } = createQueryWrapper()
   return render(
     <MemoryRouter>
@@ -53,6 +53,33 @@ describe('LoginPage', () => {
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('E-mail ou senha inválidos.'))
     expect(navigateMock).not.toHaveBeenCalled()
+  })
+
+  it('should login as convidado and navigate to / on success', async () => {
+    const loginConvidado = vi.fn().mockResolvedValue(undefined)
+    renderPage(vi.fn(), loginConvidado)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar como convidado' }))
+
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/', { replace: true }))
+    expect(loginConvidado).toHaveBeenCalledTimes(1)
+  })
+
+  it('should show an error toast when the convidado login fails', async () => {
+    renderPage(vi.fn(), vi.fn().mockRejectedValue(new Error('401')))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar como convidado' }))
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Não foi possível entrar como convidado.'))
+    expect(navigateMock).not.toHaveBeenCalled()
+  })
+
+  it('should disable the convidado button while logging in', async () => {
+    renderPage(vi.fn(), vi.fn().mockReturnValue(new Promise(() => {})))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar como convidado' }))
+
+    expect(await screen.findByRole('button', { name: 'Entrando como convidado...' })).toBeDisabled()
   })
 
   it('should link to the signup page', () => {

@@ -4,6 +4,7 @@ export interface AuthUser {
   email: string
   permissions: string[]
   isOwner: boolean
+  isConvidado: boolean
 }
 
 export interface AuthTenant {

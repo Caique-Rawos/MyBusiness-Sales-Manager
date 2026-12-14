@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, Index, JoinTable, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { PapelOrmEntity } from './papel.entity';
 
 @Entity({ name: 'usuario' })
@@ -23,6 +23,10 @@ export class UsuarioOrmEntity {
 
   @Column({ name: 'isOwner', type: 'boolean', default: false })
   isOwner!: boolean;
+
+  @Index('UQ_usuario_convidado', { unique: true, where: '"isConvidado"' })
+  @Column({ name: 'isConvidado', type: 'boolean', default: false })
+  isConvidado!: boolean;
 
   @CreateDateColumn({ name: 'criadoEm' })
   criadoEm!: Date;
