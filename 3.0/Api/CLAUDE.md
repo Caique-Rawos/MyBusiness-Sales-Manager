@@ -478,7 +478,9 @@ Configuradas via `.env` (não versionar). Ver `.env.example` para o template. Li
 
 ### Forecasting com ML externo
 
-`venda_relatorio` integra com um serviço Python externo via HTTP (axios) para previsão de vendas. Endpoint configurado como URL hardcoded no service — candidato a variável de ambiente.
+`VendaService.findVendasFuturas()` (`GET /venda/previsao-venda`) obtém a previsão do serviço Python em `../Api-python` via **gRPC**. O port é `PrevisaoVendaGateway` (`venda/domain/`) e o adapter fica em `venda/infra/grpc/`. Endereço em `PREVISAO_GRPC_URL` (`host:porta`, sem `http://`; default `localhost:50051`).
+
+O contrato `previsao.proto` existe nos dois projetos, que são publicados separadamente; um teste falha se as cópias divergirem. O `.proto` vai para o `dist` pelos `assets` do `nest-cli.json`.
 
 ### Linguagem do domínio
 
@@ -512,7 +514,6 @@ Estas são lacunas identificadas em relação às melhores práticas de DDD. **N
 |---|---|
 | Value Objects | Encapsular `Money`, `Quantidade`, `Percentual` como classes com validação própria |
 | Filtros de exceção | Criar `HttpExceptionFilter` global para padronizar respostas de erro |
-| URL do serviço ML | Mover URL hardcoded do forecasting para variável de ambiente |
 | Testes e2e | Expandir cobertura além do health check |
 | Entrada de estoque | `EstoqueModule` já suporta `TipoMovimento.ENTRADA` — implementar endpoint e job |
 

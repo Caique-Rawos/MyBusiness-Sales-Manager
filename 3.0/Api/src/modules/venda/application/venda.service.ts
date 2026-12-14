@@ -1,10 +1,10 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
-import axios from 'axios';
 import { VendaItemService } from 'src/modules/venda_item/application/venda_item.service';
 import { JOB_NAMES, QUEUE_NAMES } from 'src/shared/queue-names';
 import { TenantContextService } from 'src/shared/tenant/tenant-context.service';
+import { PREVISAO_VENDA_GATEWAY, PrevisaoVendaGateway } from '../domain/previsao_venda.gateway';
 import { Venda } from '../domain/venda';
 import { IVendaPrevisao } from '../domain/venda_previsao';
 import { VENDA_REPOSITORY, VendaRepository } from '../domain/venda.repository';
@@ -20,6 +20,8 @@ export class VendaService {
     @InjectQueue(QUEUE_NAMES.ESTOQUE) private readonly estoqueQueue: Queue,
     @InjectQueue(QUEUE_NAMES.CONTAS_RECEBER) private readonly contasReceberQueue: Queue,
     private readonly tenantContext: TenantContextService,
+    @Inject(PREVISAO_VENDA_GATEWAY)
+    private readonly previsaoVendaGateway: PrevisaoVendaGateway,
   ) {}
 
   async create(data: CreateVendaDto): Promise<Venda> {
@@ -76,29 +78,15 @@ export class VendaService {
   async findVendasFuturas(): Promise<IVendaPrevisao[]> {
     const vendas = await this.repository.findVendasFuturasBase();
 
-    const payload = {
-      vendas: vendas.map(
-        (v) =>
-          ({
-            mes: v.mes,
-            valorTotal: Number(v.valorTotal),
-            quantidadeVendas: Number(v.quantidadeVendas),
-            isPrevisao: false,
-          }) as IVendaPrevisao,
-      ),
-    };
+    const historico: IVendaPrevisao[] = vendas.map((v) => ({
+      mes: v.mes,
+      valorTotal: Number(v.valorTotal),
+      quantidadeVendas: Number(v.quantidadeVendas),
+      isPrevisao: false,
+    }));
 
-    let previsoes: IVendaPrevisao[] = [];
+    const previsoes = historico.length > 2 ? await this.previsaoVendaGateway.prever(historico) : [];
 
-    if (payload.vendas.length > 2) {
-      const response = await axios.post(
-        'https://my-business-sales-manager-api-py.dlti3g.easypanel.host/forecast',
-        payload,
-      );
-
-      previsoes = response.data as IVendaPrevisao[];
-    }
-
-    return [...payload.vendas, ...previsoes];
+    return [...historico, ...previsoes];
   }
 }
