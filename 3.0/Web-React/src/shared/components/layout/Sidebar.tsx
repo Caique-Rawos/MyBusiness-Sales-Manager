@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Users, Package, ShoppingCart,
   TrendingDown, TrendingUp, CreditCard, CheckSquare,
   FileText, Store, ShoppingBag, ChevronDown, ChevronRight,
-  Boxes, Wallet, Tag, WarehouseIcon, UserCog, CircleUser,
+  Boxes, Wallet, Tag, WarehouseIcon, UserCog, CircleUser, Clock,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { useAuth } from '../../context/AuthContext'
@@ -95,6 +95,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   const visibleProdutosNav = produtosNav.filter(item => hasPermission(item.permission))
   const visibleFinanceiroNav = financeiroNav.filter(item => hasPermission(item.permission))
   const showVendas = hasPermission('venda:listar')
+  const showControlePonto = hasPermission('controle-ponto:listar') && hasPermission('cracha-rfid:listar')
   const showLoja = hasPermission('loja:listar')
   const showUsuarios = hasPermission('usuario:listar')
 
@@ -130,6 +131,9 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             <NavGroup label="Produtos" icon={Boxes} items={visibleProdutosNav} onNavigate={onClose} />
             {showVendas && <NavItem to="/vendas" icon={ShoppingCart} label="Vendas" onNavigate={onClose} />}
             <NavGroup label="Financeiro" icon={Wallet} items={visibleFinanceiroNav} onNavigate={onClose} />
+            {showControlePonto && (
+              <NavItem to="/controle-ponto" icon={Clock} label="Controle de Ponto" onNavigate={onClose} />
+            )}
           </div>
 
           <div className="space-y-1 border-t border-gray-800 pt-3 mt-3">
