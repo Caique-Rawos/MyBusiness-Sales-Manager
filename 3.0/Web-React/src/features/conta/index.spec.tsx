@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import MockAdapter from 'axios-mock-adapter'
 import toast from 'react-hot-toast'
@@ -18,6 +18,22 @@ function preencher(senhaAtual: string, novaSenha: string, confirmacao: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Alterar senha' }))
 }
 
+function renderPage(isConvidado: boolean, logout = vi.fn()) {
+  vi.mocked(useAuth).mockReturnValue({
+    user: { nome: 'Fulano', email: 'fulano@teste.com', isConvidado },
+    logout,
+  } as unknown as ReturnType<typeof useAuth>)
+  render(
+    <MemoryRouter initialEntries={['/minha-conta']}>
+      <Routes>
+        <Route path="/minha-conta" element={<MinhaContaPage />} />
+        <Route path="/login" element={<p>Tela de login</p>} />
+      </Routes>
+    </MemoryRouter>,
+    { wrapper: createQueryWrapper().Wrapper },
+  )
+}
+
 describe('MinhaContaPage', () => {
   let mock: MockAdapter
   const logout = vi.fn()
@@ -25,19 +41,7 @@ describe('MinhaContaPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mock = new MockAdapter(http)
-    vi.mocked(useAuth).mockReturnValue({
-      user: { nome: 'Fulano', email: 'fulano@teste.com' },
-      logout,
-    } as unknown as ReturnType<typeof useAuth>)
-    render(
-      <MemoryRouter initialEntries={['/minha-conta']}>
-        <Routes>
-          <Route path="/minha-conta" element={<MinhaContaPage />} />
-          <Route path="/login" element={<p>Tela de login</p>} />
-        </Routes>
-      </MemoryRouter>,
-      { wrapper: createQueryWrapper().Wrapper },
-    )
+    renderPage(false, logout)
   })
 
   afterEach(() => mock.restore())
@@ -47,6 +51,14 @@ describe('MinhaContaPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sair' }))
     expect(await screen.findByText('Tela de login')).toBeInTheDocument()
     expect(logout).toHaveBeenCalledTimes(1)
+  })
+
+  it('should not offer the password form to the convidado', () => {
+    cleanup()
+    renderPage(true)
+    expect(screen.queryByLabelText('Nova senha')).not.toBeInTheDocument()
+    expect(screen.getByText(/A senha desta conta não pode ser alterada/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sair' })).toBeInTheDocument()
   })
 
   it('should change the password and clear the form', async () => {

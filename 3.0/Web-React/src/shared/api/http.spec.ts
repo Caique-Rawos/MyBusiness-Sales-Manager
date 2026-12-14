@@ -8,7 +8,7 @@ vi.mock('../lib/refresh-session', () => ({ refreshSession: vi.fn() }))
 
 const oldSession = {
   accessToken: 'old-token',
-  usuario: { id: 1, nome: 'Fulano', email: 'a@a.com', permissions: [], isOwner: false },
+  usuario: { id: 1, nome: 'Fulano', email: 'a@a.com', permissions: [], isOwner: false, isConvidado: false },
   tenant: { id: 1, schema: 'tenant_1' },
 }
 

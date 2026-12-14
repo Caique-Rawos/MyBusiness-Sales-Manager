@@ -1,19 +1,29 @@
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingBag, UserRound } from 'lucide-react'
 import { Card } from '../../shared/components/ui/Card'
-import { useLogin } from './hooks'
+import Button from '../../shared/components/ui/Button'
+import { useLogin, useLoginConvidado } from './hooks'
 import { LoginForm } from './LoginForm'
 import type { LoginFormData } from './schemas'
 
 export function LoginPage() {
   const navigate = useNavigate()
   const loginMutation = useLogin()
+  const convidadoMutation = useLoginConvidado()
+  const isPending = loginMutation.isPending || convidadoMutation.isPending
 
   function handleSubmit(data: LoginFormData) {
     loginMutation.mutate(data, {
       onSuccess: () => navigate('/', { replace: true }),
       onError: () => toast.error('E-mail ou senha inválidos.'),
+    })
+  }
+
+  function handleConvidado() {
+    convidadoMutation.mutate(undefined, {
+      onSuccess: () => navigate('/', { replace: true }),
+      onError: () => toast.error('Não foi possível entrar como convidado.'),
     })
   }
 
@@ -29,6 +39,16 @@ export function LoginPage() {
         <Card>
           <LoginForm onSubmit={handleSubmit} isPending={loginMutation.isPending} />
         </Card>
+        <Button
+          type="button"
+          variant="secondary"
+          className="w-full border border-gray-300 bg-white"
+          disabled={isPending}
+          onClick={handleConvidado}
+        >
+          <UserRound size={16} />
+          {convidadoMutation.isPending ? 'Entrando como convidado...' : 'Entrar como convidado'}
+        </Button>
         <p className="text-center text-sm text-gray-500">
           Ainda não tem uma loja?{' '}
           <Link to="/signup" className="font-medium text-blue-600 hover:underline">

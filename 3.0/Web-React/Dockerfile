@@ -3,7 +3,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 
-ARG VITE_API_URL
+ARG VITE_API_URL=https://mybusiness-api.caiquerawos.com/
 ENV VITE_API_URL=$VITE_API_URL
 
 COPY package.json package-lock.json ./

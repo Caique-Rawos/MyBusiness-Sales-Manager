@@ -1,4 +1,9 @@
-import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { AuthService } from './auth.service';
 
@@ -19,6 +24,7 @@ describe('AuthService', () => {
     tenantId: 10,
     ativo: true,
     isOwner: false,
+    isConvidado: false,
     permissions: ['venda:listar'],
   } as any;
 
@@ -29,6 +35,7 @@ describe('AuthService', () => {
     usuarioRepository = {
       findByEmailComPermissoes: jest.fn(),
       findByIdComPermissoes: jest.fn(),
+      findConvidadoComPermissoes: jest.fn(),
       findByIdAndTenantId: jest.fn(),
       updateSenhaHash: jest.fn(),
     };
@@ -59,6 +66,7 @@ describe('AuthService', () => {
         email: 'fulano@teste.com',
         permissions: ['venda:listar'],
         isOwner: false,
+        isConvidado: false,
       });
       expect(result.tenant).toEqual({ id: 10, schema: 'tenant_10' });
       expect(jwtService.signAsync).toHaveBeenCalledWith({
@@ -101,6 +109,32 @@ describe('AuthService', () => {
       (bcrypt.compare as jest.Mock).mockResolvedValue(true);
       tenantRepository.findById.mockResolvedValue({ ...tenant, ativo: false });
       await expect(service.login('fulano@teste.com', 'senha123')).rejects.toThrow(UnauthorizedException);
+    });
+  });
+
+  describe('loginConvidado', () => {
+    const convidado = { ...usuario, isOwner: true, isConvidado: true };
+
+    it('should issue tokens without a password', async () => {
+      usuarioRepository.findConvidadoComPermissoes.mockResolvedValue(convidado);
+      tenantRepository.findById.mockResolvedValue(tenant);
+
+      const result = await service.loginConvidado();
+
+      expect(result.accessToken).toBe('signed.jwt');
+      expect(result.usuario.isConvidado).toBe(true);
+      expect(bcrypt.compare).not.toHaveBeenCalled();
+    });
+
+    it.each([null, { ...convidado, ativo: false }])('should reject a missing or inactive convidado', async (valor) => {
+      usuarioRepository.findConvidadoComPermissoes.mockResolvedValue(valor);
+      await expect(service.loginConvidado()).rejects.toThrow(UnauthorizedException);
+    });
+
+    it.each([null, { ...tenant, ativo: false }])('should reject a missing or inactive tenant', async (valor) => {
+      usuarioRepository.findConvidadoComPermissoes.mockResolvedValue(convidado);
+      tenantRepository.findById.mockResolvedValue(valor);
+      await expect(service.loginConvidado()).rejects.toThrow(UnauthorizedException);
     });
   });
 
@@ -176,6 +210,13 @@ describe('AuthService', () => {
       expect(result.refreshToken).toEqual(expect.any(String));
     });
 
+    it('should never change the password of the convidado', async () => {
+      usuarioRepository.findByIdComPermissoes.mockResolvedValue({ ...usuario, isConvidado: true });
+      await expect(service.alterarSenha(1, 'atual', 'nova123')).rejects.toThrow(ForbiddenException);
+      expect(usuarioRepository.updateSenhaHash).not.toHaveBeenCalled();
+      expect(refreshTokenRepository.revogarTodosDoUsuario).not.toHaveBeenCalled();
+    });
+
     it('should reject a wrong current password without changing anything', async () => {
       (bcrypt.compare as jest.Mock).mockResolvedValue(false);
       await expect(service.alterarSenha(1, 'errada', 'nova123')).rejects.toThrow(BadRequestException);
@@ -202,6 +243,12 @@ describe('AuthService', () => {
       expect(usuarioRepository.findByIdAndTenantId).toHaveBeenCalledWith(2, 10);
       expect(usuarioRepository.updateSenhaHash).toHaveBeenCalledWith(2, 'novo-hash');
       expect(refreshTokenRepository.revogarTodosDoUsuario).toHaveBeenCalledWith(2);
+    });
+
+    it('should never reset the password of the convidado', async () => {
+      usuarioRepository.findByIdAndTenantId.mockResolvedValue({ id: 2, isConvidado: true });
+      await expect(service.redefinirSenha(2, 10, 1, 'nova123')).rejects.toThrow(ForbiddenException);
+      expect(usuarioRepository.updateSenhaHash).not.toHaveBeenCalled();
     });
 
     it('should not reach a usuario of another tenant', async () => {

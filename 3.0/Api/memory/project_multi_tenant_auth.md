@@ -61,6 +61,14 @@ Access token JWT (15min, payload `{sub, tenantId, schema, permissions[]}`) + ref
 
 `POST /tenants/signup` (público): valida e-mail único → cria `tenant` → `CREATE SCHEMA` → migra → cria a primeira `Loja` (reaproveita `LojaService.create()` sem nenhuma mudança, rodando dentro do contexto do novo schema) → cria usuário (`isOwner: true`) + papel "Administrador" com todas as permissões → devolve já logado.
 
+## Convidado (loja de demonstração)
+
+`POST /auth/convidado` (público, sem senha) entra na conta com `usuario.isConvidado = true`. Só existe uma, garantida por índice único parcial, dona de um tenant próprio.
+
+- `ConvidadoSeedService` cria a conta e a loja no boot se não existirem; num banco vazio, é o tenant 1. A senha é aleatória e descartada: ninguém entra por `/auth/login`.
+- A senha nunca muda: `AuthService.trocarSenha`, por onde passa toda troca, responde 403. O front só esconde o formulário em Minha conta.
+- É `isOwner`, então vê o sistema inteiro e não pode ser excluído. Todos os convidados compartilham os mesmos dados.
+
 ## Onde as coisas vivem
 
 - `src/shared/tenant/` — `TenantConnectionRegistryService`, `TenantContextService`, `TenantConnectionModule` (infra de roteamento)

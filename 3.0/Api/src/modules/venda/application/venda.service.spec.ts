@@ -1,16 +1,13 @@
 import { NotFoundException } from '@nestjs/common';
-import axios from 'axios';
 import { JOB_NAMES } from 'src/shared/queue-names';
 import { VendaService } from './venda.service';
-
-jest.mock('axios');
-const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 let repository: any;
 let vendaItemService: any;
 let estoqueQueue: any;
 let contasReceberQueue: any;
 let tenantContext: any;
+let previsaoVendaGateway: any;
 let service: VendaService;
 
 describe('VendaService', () => {
@@ -30,12 +27,14 @@ describe('VendaService', () => {
     estoqueQueue = { add: jest.fn().mockResolvedValue(undefined) };
     contasReceberQueue = { add: jest.fn().mockResolvedValue(undefined) };
     tenantContext = { getTenant: jest.fn().mockReturnValue({ schema: 'public', tenantId: 0 }) };
+    previsaoVendaGateway = { prever: jest.fn() };
     service = new VendaService(
       repository,
       vendaItemService,
       estoqueQueue,
       contasReceberQueue,
       tenantContext,
+      previsaoVendaGateway,
     );
   });
 
@@ -121,6 +120,7 @@ describe('VendaService', () => {
     repository.findVendasFuturasBase.mockResolvedValue(baseData);
     await expect(service.findVendasFuturas()).resolves.toEqual(expected);
     expect(repository.findVendasFuturasBase).toHaveBeenCalled();
+    expect(previsaoVendaGateway.prever).not.toHaveBeenCalled();
   });
 
   it('should include forecast data when more than two months exist', async () => {
@@ -131,7 +131,7 @@ describe('VendaService', () => {
     ];
     const forecast = [{ mes: '2024-04', valorTotal: 160, quantidadeVendas: 4, isPrevisao: true }];
     repository.findVendasFuturasBase.mockResolvedValue(baseData);
-    mockedAxios.post.mockResolvedValue({ data: forecast });
+    previsaoVendaGateway.prever.mockResolvedValue(forecast);
 
     await expect(service.findVendasFuturas()).resolves.toEqual([
       { mes: '2024-01', valorTotal: 100, quantidadeVendas: 1, isPrevisao: false },
@@ -139,15 +139,10 @@ describe('VendaService', () => {
       { mes: '2024-03', valorTotal: 140, quantidadeVendas: 3, isPrevisao: false },
       ...forecast,
     ]);
-    expect(mockedAxios.post).toHaveBeenCalledWith(
-      'https://my-business-sales-manager-api-py.dlti3g.easypanel.host/forecast',
-      {
-        vendas: [
-          { mes: '2024-01', valorTotal: 100, quantidadeVendas: 1, isPrevisao: false },
-          { mes: '2024-02', valorTotal: 120, quantidadeVendas: 2, isPrevisao: false },
-          { mes: '2024-03', valorTotal: 140, quantidadeVendas: 3, isPrevisao: false },
-        ],
-      },
-    );
+    expect(previsaoVendaGateway.prever).toHaveBeenCalledWith([
+      { mes: '2024-01', valorTotal: 100, quantidadeVendas: 1, isPrevisao: false },
+      { mes: '2024-02', valorTotal: 120, quantidadeVendas: 2, isPrevisao: false },
+      { mes: '2024-03', valorTotal: 140, quantidadeVendas: 3, isPrevisao: false },
+    ]);
   });
 });

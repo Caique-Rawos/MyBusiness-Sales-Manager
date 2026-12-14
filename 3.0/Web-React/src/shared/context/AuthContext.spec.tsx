@@ -11,7 +11,14 @@ vi.mock('../lib/refresh-session', () => ({ refreshSession: vi.fn() }))
 
 const session = {
   accessToken: 'access-token',
-  usuario: { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: ['venda:listar'], isOwner: false },
+  usuario: {
+    id: 1,
+    nome: 'Fulano',
+    email: 'fulano@teste.com',
+    permissions: ['venda:listar'],
+    isOwner: false,
+    isConvidado: false,
+  },
   tenant: { id: 1, schema: 'tenant_1' },
 }
 
@@ -25,6 +32,7 @@ function TestConsumer() {
       <span>hasVendaListar:{String(auth.hasPermission('venda:listar'))}</span>
       <span>hasVendaDeletar:{String(auth.hasPermission('venda:deletar'))}</span>
       <button onClick={() => auth.login('fulano@teste.com', 'senha123')}>login</button>
+      <button onClick={() => auth.loginConvidado()}>convidado</button>
       <button
         onClick={() =>
           auth.signup({
@@ -99,6 +107,20 @@ describe('AuthContext', () => {
 
     await waitFor(() => expect(screen.getByText('isAuthenticated:true')).toBeInTheDocument())
     expect(http.post).toHaveBeenCalledWith('/auth/login', { email: 'fulano@teste.com', senha: 'senha123' })
+    expect(clearSpy).toHaveBeenCalled()
+  })
+
+  it('should login as convidado, store the session and clear the query cache', async () => {
+    vi.mocked(refreshSession).mockResolvedValue(null)
+    vi.mocked(http.post).mockResolvedValue({ data: session })
+
+    const { clearSpy } = renderWithProvider()
+    await waitFor(() => expect(screen.getByText('isLoading:false')).toBeInTheDocument())
+
+    fireEvent.click(screen.getByText('convidado'))
+
+    await waitFor(() => expect(screen.getByText('isAuthenticated:true')).toBeInTheDocument())
+    expect(http.post).toHaveBeenCalledWith('/auth/convidado')
     expect(clearSpy).toHaveBeenCalled()
   })
 

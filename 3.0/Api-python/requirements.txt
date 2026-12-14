@@ -1,0 +1,6 @@
+grpcio==1.76.0
+grpcio-tools==1.76.0
+pandas==2.3.3
+numpy==2.2.6
+prophet==1.1.7
+cmdstanpy==1.2.5

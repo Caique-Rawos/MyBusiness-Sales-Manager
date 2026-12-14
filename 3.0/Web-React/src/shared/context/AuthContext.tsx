@@ -27,6 +27,7 @@ interface AuthContextValue {
   isAuthenticated: boolean
   isLoading: boolean
   login: (email: string, senha: string) => Promise<void>
+  loginConvidado: () => Promise<void>
   signup: (data: SignupPayload) => Promise<void>
   logout: () => Promise<void>
   hasPermission: (permission: string) => boolean
@@ -54,6 +55,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear()
   }
 
+  async function loginConvidado() {
+    const res = await http.post<AuthSession>('/auth/convidado')
+    setSession(res.data)
+    setSessionState(res.data)
+    queryClient.clear()
+  }
+
   async function signup(data: SignupPayload) {
     const res = await http.post<AuthSession>('/tenants/signup', data)
     setSession(res.data)
@@ -74,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated: !!session,
     isLoading,
     login,
+    loginConvidado,
     signup,
     logout,
     hasPermission: (permission) =>

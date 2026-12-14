@@ -37,6 +37,11 @@ export class TenantProvisioningService {
       throw new ConflictException('E-mail já está em uso');
     }
 
+    await this.provisionar(dto);
+    return this.authService.login(dto.email, dto.senha);
+  }
+
+  async provisionar(dto: SignupDto, isConvidado = false): Promise<void> {
     const tenant = await this.tenantRepository.create({ schemaName: 'pending' });
     const schemaName = `tenant_${tenant.id}`;
 
@@ -61,6 +66,7 @@ export class TenantProvisioningService {
         senhaHash,
         tenantId: tenant.id,
         isOwner: true,
+        isConvidado,
       });
 
       const permissoes = await this.permissaoRepository.findAll();
@@ -70,8 +76,6 @@ export class TenantProvisioningService {
         permissaoIds: permissoes.map((permissao) => permissao.id),
       });
       await this.usuarioRepository.attachPapel(usuario.id, papel.id);
-
-      return this.authService.login(dto.email, dto.senha);
     } catch (error) {
       await this.defaultDataSource
         .query(`DROP SCHEMA IF EXISTS "${schemaName}" CASCADE`)

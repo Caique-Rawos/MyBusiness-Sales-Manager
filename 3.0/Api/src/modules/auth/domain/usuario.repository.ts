@@ -8,6 +8,7 @@ export interface CreateUsuarioData {
   senhaHash: string;
   tenantId: number;
   isOwner?: boolean;
+  isConvidado?: boolean;
 }
 
 export interface UsuarioRepository {
@@ -15,6 +16,7 @@ export interface UsuarioRepository {
   findById(id: number): Promise<Usuario | null>;
   findByEmailComPermissoes(email: string): Promise<UsuarioComPermissoes | null>;
   findByIdComPermissoes(id: number): Promise<UsuarioComPermissoes | null>;
+  findConvidadoComPermissoes(): Promise<UsuarioComPermissoes | null>;
   findAllByTenantId(tenantId: number): Promise<UsuarioComPapeis[]>;
   findByIdAndTenantId(id: number, tenantId: number): Promise<Usuario | null>;
   findByIdComPapeis(id: number): Promise<UsuarioComPapeis | null>;

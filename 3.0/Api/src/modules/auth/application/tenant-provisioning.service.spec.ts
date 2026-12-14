@@ -94,6 +94,7 @@ describe('TenantProvisioningService', () => {
       senhaHash: 'hashed-senha',
       tenantId: 7,
       isOwner: true,
+      isConvidado: false,
     });
     expect(papelRepository.create).toHaveBeenCalledWith({
       nome: 'Administrador',
@@ -103,6 +104,15 @@ describe('TenantProvisioningService', () => {
     expect(usuarioRepository.attachPapel).toHaveBeenCalledWith(1, 2);
     expect(authService.login).toHaveBeenCalledWith(dto.email, dto.senha);
     expect(result).toEqual({ accessToken: 'token' });
+  });
+
+  it('should provision the convidado without logging in', async () => {
+    await service.provisionar(dto, true);
+
+    expect(usuarioRepository.create).toHaveBeenCalledWith(
+      expect.objectContaining({ isOwner: true, isConvidado: true }),
+    );
+    expect(authService.login).not.toHaveBeenCalled();
   });
 
   it('should drop the tenant schema and rethrow when provisioning fails', async () => {

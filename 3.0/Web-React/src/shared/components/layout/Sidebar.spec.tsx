@@ -5,7 +5,7 @@ import { Sidebar } from './Sidebar'
 import { useAuth } from '../../context/AuthContext'
 import type { AuthUser } from '../../lib/auth-session'
 
-const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false }
+const fulano: AuthUser = { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false, isConvidado: false }
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: vi.fn() }))
 
@@ -43,6 +43,20 @@ describe('Sidebar', () => {
     mockAuth({ user: fulano, hasPermission: () => false })
     renderSidebar(true)
     expect(screen.getByRole('link', { name: 'Fulano' })).toHaveAttribute('href', '/minha-conta')
+  })
+
+  it('should only link to controle de ponto when the user can list both pontos and crachas', () => {
+    mockAuth({ user: fulano, hasPermission: (permission: string) => permission === 'controle-ponto:listar' })
+    const { unmount } = renderSidebar(true)
+    expect(screen.queryByText('Controle de Ponto')).not.toBeInTheDocument()
+    unmount()
+
+    mockAuth({
+      user: fulano,
+      hasPermission: (permission: string) => ['controle-ponto:listar', 'cracha-rfid:listar'].includes(permission),
+    })
+    renderSidebar(true)
+    expect(screen.getByRole('link', { name: 'Controle de Ponto' })).toHaveAttribute('href', '/controle-ponto')
   })
 
   it('should not render the backdrop when closed', () => {

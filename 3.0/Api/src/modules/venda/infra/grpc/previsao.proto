@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package previsao;
+
+service PrevisaoVendas {
+  rpc Prever (PreverRequest) returns (PreverResponse);
+}
+
+message VendaMensal {
+  string mes = 1; // MM-YYYY
+  double valor_total = 2;
+  int32 quantidade_vendas = 3;
+}
+
+message PreverRequest {
+  repeated VendaMensal vendas = 1;
+}
+
+message PreverResponse {
+  repeated VendaMensal previsoes = 1;
+}

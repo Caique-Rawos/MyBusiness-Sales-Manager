@@ -19,6 +19,7 @@ import {
   PagamentoPage,
   StatusPagamentoPage,
 } from '../features/financeiro'
+import { ControlePontoPage } from '../features/controle-ponto'
 import { LojaPage } from '../features/loja'
 import { UsuariosPage } from '../features/usuarios'
 import { MinhaContaPage } from '../features/conta'
@@ -44,6 +45,7 @@ export function AppRouter() {
             <Route path="/contas-receber" element={<ContasReceberPage />} />
             <Route path="/pagamentos" element={<PagamentoPage />} />
             <Route path="/status-pagamento" element={<StatusPagamentoPage />} />
+            <Route path="/controle-ponto" element={<ControlePontoPage />} />
             <Route path="/loja" element={<LojaPage />} />
             <Route path="/usuarios" element={<UsuariosPage />} />
             <Route path="/minha-conta" element={<MinhaContaPage />} />

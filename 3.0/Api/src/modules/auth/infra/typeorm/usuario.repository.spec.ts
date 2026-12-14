@@ -58,6 +58,15 @@ describe('UsuarioTypeOrmRepository', () => {
     expect(result?.permissions).toEqual([]);
   });
 
+  it('should find the convidado with permissoes', async () => {
+    typeOrmRepository.findOne.mockResolvedValue({ id: 1, papeis: [] });
+    const result = await repository.findConvidadoComPermissoes();
+    expect(result?.permissions).toEqual([]);
+    expect(typeOrmRepository.findOne).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { isConvidado: true } }),
+    );
+  });
+
   it('should map papeis to {id, nome} when listing by tenant', async () => {
     typeOrmRepository.find.mockResolvedValue([
       { id: 1, papeis: [{ id: 1, nome: 'Admin', extra: 'x' }] },
