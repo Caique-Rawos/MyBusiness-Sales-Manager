@@ -14,26 +14,36 @@ export class ClienteTypeOrmRepository implements ContagemClienteRepository {
   }
 
   async findToday(): Promise<ContagemCliente | null> {
-    const start = new Date();
-    start.setHours(0, 0, 0, 0);
+    const { inicio, fim } = this.intervaloDeHoje();
+    return this.repository.findOne({ where: { data: Between(inicio, fim) } });
+  }
 
-    const end = new Date();
-    end.setHours(23, 59, 59, 999);
+  async incrementarHoje(): Promise<void> {
+    const { inicio, fim } = this.intervaloDeHoje();
 
-    return this.repository.findOne({
-      where: {
-        data: Between(start, end),
-      },
+    await this.repository.manager.transaction(async (manager) => {
+      await manager.query(
+        `SELECT pg_advisory_xact_lock(hashtext(current_schema() || '.contagem_cliente'))`,
+      );
+      const { affected } = await manager.increment(
+        ContagemClienteOrmEntity,
+        { data: Between(inicio, fim) },
+        'contagem',
+        1,
+      );
+      if (!affected) {
+        await manager.insert(ContagemClienteOrmEntity, { contagem: 1, data: inicio });
+      }
     });
   }
 
-  async update(data: ContagemCliente): Promise<void> {
-    await this.repository.update(data.id, data);
-  }
+  private intervaloDeHoje(): { inicio: Date; fim: Date } {
+    const inicio = new Date();
+    inicio.setHours(0, 0, 0, 0);
 
-  async create(): Promise<void> {
-    const data = new Date();
-    data.setHours(0, 0, 0, 0);
-    await this.repository.save({ contagem: 1, data });
+    const fim = new Date();
+    fim.setHours(23, 59, 59, 999);
+
+    return { inicio, fim };
   }
 }

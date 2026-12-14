@@ -1,31 +1,41 @@
+import { ContagemClienteOrmEntity } from './contagem_cliente.entity';
 import { ClienteTypeOrmRepository } from './contagem_cliente.repository';
 
 describe('ClienteTypeOrmRepository', () => {
   let typeOrmRepository: any;
+  let manager: any;
   let repository: ClienteTypeOrmRepository;
 
   beforeEach(() => {
+    manager = { query: jest.fn(), increment: jest.fn(), insert: jest.fn() };
     typeOrmRepository = {
-      create: jest.fn(),
-      save: jest.fn(),
-      find: jest.fn(),
       findOne: jest.fn(),
-      update: jest.fn(),
-      delete: jest.fn(),
-      getCupomItens: jest.fn(),
+      manager: { transaction: jest.fn((fn: any) => fn(manager)) },
     };
     const tenantContext: any = { getRepository: jest.fn().mockReturnValue(typeOrmRepository) };
     repository = new ClienteTypeOrmRepository(tenantContext);
   });
 
-  it('should create an entity', async () => {
-    await expect(repository.create()).resolves.toBeUndefined();
+  it('should lock and increment the entry of today', async () => {
+    manager.increment.mockResolvedValue({ affected: 1 });
+    await repository.incrementarHoje();
+    expect(manager.query).toHaveBeenCalledWith(expect.stringContaining('pg_advisory_xact_lock'));
+    expect(manager.increment).toHaveBeenCalledWith(
+      ContagemClienteOrmEntity,
+      { data: expect.anything() },
+      'contagem',
+      1,
+    );
+    expect(manager.insert).not.toHaveBeenCalled();
   });
 
-  it('should update an entity', async () => {
-    typeOrmRepository.update.mockResolvedValue(undefined);
-    await expect(repository.update({ id: 1 } as any)).resolves.toBeUndefined();
-    expect(typeOrmRepository.update).toHaveBeenCalledWith(1, { id: 1 } as any);
+  it('should create the entry when it is the first of the day', async () => {
+    manager.increment.mockResolvedValue({ affected: 0 });
+    await repository.incrementarHoje();
+    expect(manager.insert).toHaveBeenCalledWith(ContagemClienteOrmEntity, {
+      contagem: 1,
+      data: expect.any(Date),
+    });
   });
 
   it('should findToday entity', async () => {

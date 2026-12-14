@@ -2,6 +2,7 @@ import { Body, Controller, Get, Post } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { PERMISSOES } from '../../auth/application/permission-catalog';
 import { RequirePermission } from '../../auth/presentation/decorators/require-permission.decorator';
+import { AutenticarPorChaveApi } from '../../chave_api/presentation/decorators/autenticar-por-chave-api.decorator';
 import { CrachaRfidService } from '../application/cracha_rfid.service';
 import { CreateCrachaRfidDto } from '../application/dto/create-cracha_rfid.dto';
 
@@ -16,7 +17,7 @@ export class CrachaRfidController {
   constructor(private readonly crachaRfidService: CrachaRfidService) {}
 
   @ApiOperation({ summary: 'Cadastrar crachá RFID' })
-  @RequirePermission(PERMISSOES.CRACHA_RFID.criar)
+  @AutenticarPorChaveApi()
   @Post()
   async create(@Body() data: CreateCrachaRfidDto): Promise<CrachaRfidResposta> {
     const { id, nome } = await this.crachaRfidService.create(data);

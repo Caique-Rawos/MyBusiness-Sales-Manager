@@ -25,6 +25,12 @@ export function useUpdateUsuarioPapeis() {
   })
 }
 
+export function useRedefinirSenha() {
+  return useMutation({
+    mutationFn: ({ id, novaSenha }: { id: number; novaSenha: string }) => usuarioApi.redefinirSenha(id, novaSenha),
+  })
+}
+
 export function useDeleteUsuario() {
   const qc = useQueryClient()
   return useMutation({

@@ -1,12 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { createQueryWrapper } from '../../../test/query-wrapper'
-import { useUsuarios, useCreateUsuario, useUpdateUsuarioPapeis, useDeleteUsuario } from './hooks'
+import { useUsuarios, useCreateUsuario, useUpdateUsuarioPapeis, useRedefinirSenha, useDeleteUsuario } from './hooks'
 import { usuarioApi } from './api'
 import type { Usuario } from './types'
 
 vi.mock('./api', () => ({
-  usuarioApi: { getAll: vi.fn(), create: vi.fn(), updatePapeis: vi.fn(), delete: vi.fn() },
+  usuarioApi: { getAll: vi.fn(), create: vi.fn(), updatePapeis: vi.fn(), redefinirSenha: vi.fn(), delete: vi.fn() },
 }))
 
 const usuario: Usuario = {
@@ -60,6 +60,17 @@ describe('usuario hooks', () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(usuarioApi.updatePapeis).toHaveBeenCalledWith(1, [2, 3])
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['usuarios'] })
+  })
+
+  it('useRedefinirSenha should call the api with id and novaSenha', async () => {
+    vi.mocked(usuarioApi.redefinirSenha).mockResolvedValue(undefined)
+    const { Wrapper } = createQueryWrapper()
+    const { result } = renderHook(() => useRedefinirSenha(), { wrapper: Wrapper })
+
+    result.current.mutate({ id: 1, novaSenha: 'nova123' })
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(usuarioApi.redefinirSenha).toHaveBeenCalledWith(1, 'nova123')
   })
 
   it('useDeleteUsuario should call the api and invalidate the list', async () => {

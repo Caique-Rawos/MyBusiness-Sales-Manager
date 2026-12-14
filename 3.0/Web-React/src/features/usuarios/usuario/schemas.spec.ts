@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { usuarioSchema } from './schemas'
+import { redefinirSenhaSchema, usuarioSchema } from './schemas'
 
 describe('usuarioSchema', () => {
   const valid = { nome: 'Fulano', email: 'a@a.com', senha: '123456', papelIds: [] }
@@ -24,5 +24,20 @@ describe('usuarioSchema', () => {
     const result = usuarioSchema.safeParse({ ...valid, senha: '123' })
     expect(result.success).toBe(false)
     if (!result.success) expect(result.error.issues[0].message).toBe('A senha deve ter ao menos 6 caracteres')
+  })
+})
+
+describe('redefinirSenhaSchema', () => {
+  it('should accept matching passwords', () => {
+    expect(redefinirSenhaSchema.safeParse({ novaSenha: 'nova123', confirmacao: 'nova123' }).success).toBe(true)
+  })
+
+  it.each([
+    ['123', '123', 'A senha deve ter ao menos 6 caracteres'],
+    ['nova123', 'outra123', 'As senhas não coincidem'],
+  ])('should reject %s / %s', (novaSenha, confirmacao, mensagem) => {
+    const result = redefinirSenhaSchema.safeParse({ novaSenha, confirmacao })
+    expect(result.success).toBe(false)
+    if (!result.success) expect(result.error.issues[0].message).toBe(mensagem)
   })
 })

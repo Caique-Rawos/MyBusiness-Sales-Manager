@@ -3,6 +3,8 @@ import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import cookieParser = require('cookie-parser');
 import { AppModule } from './app.module';
+import { CHAVE_API_SECURITY } from './modules/chave_api/presentation/decorators/autenticar-por-chave-api.decorator';
+import { CHAVE_API_HEADER } from './modules/chave_api/presentation/guards/chave-api.guard';
 import { ensureSchemaExists } from './shared/database/ensure-schema';
 import { CATALOG_SCHEMA } from './shared/database/typeorm-options';
 
@@ -20,6 +22,7 @@ async function bootstrap() {
     .setTitle('MyBusiness Sales Manager API')
     .setDescription('API de gestão de vendas')
     .setVersion('2.0')
+    .addApiKey({ type: 'apiKey', in: 'header', name: CHAVE_API_HEADER }, CHAVE_API_SECURITY)
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);

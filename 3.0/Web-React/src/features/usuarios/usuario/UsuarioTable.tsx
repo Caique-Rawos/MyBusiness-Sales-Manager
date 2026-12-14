@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pencil, Crown, Trash2 } from 'lucide-react'
+import { Pencil, Crown, KeyRound, Trash2 } from 'lucide-react'
 import type { Usuario } from './types'
 import type { PapelResumo } from '../papel/types'
 import { Card } from '../../../shared/components/ui/Card'
@@ -13,11 +13,24 @@ interface UsuarioTableProps {
   papeis: PapelResumo[]
   isLoading: boolean
   isSaving: boolean
+  podeEditarPapeis: (usuario: Usuario) => boolean
+  podeRedefinirSenha: boolean
   onUpdatePapeis: (usuarioId: number, papelIds: number[]) => void
+  onRedefinirSenha: (usuario: Usuario) => void
   onDelete: (usuario: Usuario) => void
 }
 
-export function UsuarioTable({ usuarios, papeis, isLoading, isSaving, onUpdatePapeis, onDelete }: UsuarioTableProps) {
+export function UsuarioTable({
+  usuarios,
+  papeis,
+  isLoading,
+  isSaving,
+  podeEditarPapeis,
+  podeRedefinirSenha,
+  onUpdatePapeis,
+  onRedefinirSenha,
+  onDelete,
+}: UsuarioTableProps) {
   const [editing, setEditing] = useState<Usuario | null>(null)
   const [selectedPapelIds, setSelectedPapelIds] = useState<number[]>([])
 
@@ -79,9 +92,21 @@ export function UsuarioTable({ usuarios, papeis, isLoading, isSaving, onUpdatePa
                   <Td>
                     {!usuario.isOwner && (
                       <div className="flex gap-1">
-                        <Button size="sm" variant="ghost" onClick={() => openEdit(usuario)} title="Editar papéis">
-                          <Pencil size={14} />
-                        </Button>
+                        {podeEditarPapeis(usuario) && (
+                          <Button size="sm" variant="ghost" onClick={() => openEdit(usuario)} title="Editar papéis">
+                            <Pencil size={14} />
+                          </Button>
+                        )}
+                        {podeRedefinirSenha && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => onRedefinirSenha(usuario)}
+                            title="Redefinir senha"
+                          >
+                            <KeyRound size={14} />
+                          </Button>
+                        )}
                         <Button
                           size="sm"
                           variant="ghost"

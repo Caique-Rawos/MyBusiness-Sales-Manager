@@ -8,11 +8,12 @@ import { Card } from '../../../shared/components/ui/Card'
 
 interface UsuarioFormProps {
   papeis: PapelResumo[]
+  podeAtribuirPapeis: boolean
   onSubmit: (data: UsuarioFormData) => void
   isPending: boolean
 }
 
-export function UsuarioForm({ papeis, onSubmit, isPending }: UsuarioFormProps) {
+export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }: UsuarioFormProps) {
   const {
     register,
     handleSubmit,
@@ -46,7 +47,9 @@ export function UsuarioForm({ papeis, onSubmit, isPending }: UsuarioFormProps) {
             <div>
               <span className="text-sm font-medium text-gray-700">Papéis</span>
               <div className="mt-1 flex flex-wrap gap-3">
-                {papeis.length === 0 ? (
+                {!podeAtribuirPapeis ? (
+                  <span className="text-sm text-gray-400">Você não tem permissão para definir papéis.</span>
+                ) : papeis.length === 0 ? (
                   <span className="text-sm text-gray-400">Nenhum papel cadastrado ainda.</span>
                 ) : (
                   papeis.map(papel => (

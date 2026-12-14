@@ -61,6 +61,10 @@ export class UsuarioTypeOrmRepository implements UsuarioRepository {
     return { ...usuario, papeis: usuario.papeis.map((papel) => ({ id: papel.id, nome: papel.nome })) };
   }
 
+  async updateSenhaHash(id: number, senhaHash: string): Promise<void> {
+    await this.repository.update(id, { senhaHash });
+  }
+
   async attachPapel(usuarioId: number, papelId: number): Promise<void> {
     await this.repository
       .createQueryBuilder()

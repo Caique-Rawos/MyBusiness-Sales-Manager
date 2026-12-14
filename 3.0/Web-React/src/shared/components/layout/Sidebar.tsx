@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Users, Package, ShoppingCart,
   TrendingDown, TrendingUp, CreditCard, CheckSquare,
   FileText, Store, ShoppingBag, ChevronDown, ChevronRight,
-  Boxes, Wallet, Tag, WarehouseIcon, LogOut, UserCog,
+  Boxes, Wallet, Tag, WarehouseIcon, UserCog, CircleUser,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { useAuth } from '../../context/AuthContext'
@@ -43,8 +43,8 @@ function NavItem({
         )
       }
     >
-      <Icon size={18} />
-      {label}
+      <Icon size={18} className="shrink-0" />
+      <span className="truncate">{label}</span>
     </NavLink>
   )
 }
@@ -89,20 +89,14 @@ interface SidebarProps {
 }
 
 export function Sidebar({ open, onClose }: SidebarProps) {
-  const { user, hasPermission, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user, hasPermission } = useAuth()
 
   const visibleTopNav = topNav.filter(item => !item.permission || hasPermission(item.permission))
   const visibleProdutosNav = produtosNav.filter(item => hasPermission(item.permission))
   const visibleFinanceiroNav = financeiroNav.filter(item => hasPermission(item.permission))
   const showVendas = hasPermission('venda:listar')
   const showLoja = hasPermission('loja:listar')
-  const showUsuarios = hasPermission('usuario:listar') || hasPermission('papel:listar')
-
-  async function handleLogout() {
-    await logout()
-    navigate('/login', { replace: true })
-  }
+  const showUsuarios = hasPermission('usuario:listar')
 
   return (
     <>
@@ -141,16 +135,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           <div className="space-y-1 border-t border-gray-800 pt-3 mt-3">
             {showLoja && <NavItem to="/loja" icon={Store} label="Loja" onNavigate={onClose} />}
             {showUsuarios && <NavItem to="/usuarios" icon={UserCog} label="Usuários" onNavigate={onClose} />}
-            <div className="px-3 py-1 text-xs text-gray-500 truncate" title={user?.nome}>
-              {user?.nome}
-            </div>
-            <button
-              onClick={handleLogout}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 transition-colors hover:bg-gray-800 hover:text-white"
-            >
-              <LogOut size={18} />
-              Sair
-            </button>
+            <NavItem to="/minha-conta" icon={CircleUser} label={user?.nome ?? 'Minha conta'} onNavigate={onClose} />
           </div>
         </nav>
       </aside>

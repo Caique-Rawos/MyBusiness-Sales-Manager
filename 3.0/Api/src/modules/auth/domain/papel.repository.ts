@@ -17,6 +17,7 @@ export interface PapelRepository {
   create(data: CreatePapelData): Promise<Papel>;
   findAllByTenantId(tenantId: number): Promise<PapelComPermissoes[]>;
   findByIdAndTenantId(id: number, tenantId: number): Promise<PapelComPermissoes | null>;
+  countByIdsAndTenantId(ids: number[], tenantId: number): Promise<number>;
   update(id: number, data: UpdatePapelData): Promise<Papel>;
   delete(id: number): Promise<void>;
 }

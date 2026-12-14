@@ -1,3 +1,4 @@
+import { In } from 'typeorm';
 import { NotFoundException } from '@nestjs/common';
 import { PapelTypeOrmRepository } from './papel.repository';
 
@@ -161,5 +162,11 @@ describe('PapelTypeOrmRepository', () => {
       expect(typeOrmRepository.createQueryBuilder).not.toHaveBeenCalled();
       expect(typeOrmRepository.delete).toHaveBeenCalledWith(1);
     });
+  });
+
+  it('should count only the papeis of the tenant', async () => {
+    typeOrmRepository.count = jest.fn().mockResolvedValue(2);
+    await expect(repository.countByIdsAndTenantId([1, 2], 10)).resolves.toBe(2);
+    expect(typeOrmRepository.count).toHaveBeenCalledWith({ where: { id: In([1, 2]), tenantId: 10 } });
   });
 });

@@ -4,9 +4,7 @@ import { Request, Response } from 'express';
 import { AuthService } from '../application/auth.service';
 import { LoginDto } from '../application/dto/login.dto';
 import { Public } from './decorators/public.decorator';
-
-const REFRESH_COOKIE_NAME = 'refresh_token';
-const REFRESH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+import { clearRefreshCookie, REFRESH_COOKIE_NAME, setRefreshCookie } from './refresh-cookie';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -18,7 +16,7 @@ export class AuthController {
   @Post('login')
   async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const result = await this.authService.login(dto.email, dto.senha);
-    this.setRefreshCookie(res, result.refreshToken);
+    setRefreshCookie(res, result.refreshToken);
     return {
       accessToken: result.accessToken,
       usuario: result.usuario,
@@ -36,7 +34,7 @@ export class AuthController {
     }
 
     const result = await this.authService.refresh(token);
-    this.setRefreshCookie(res, result.refreshToken);
+    setRefreshCookie(res, result.refreshToken);
     return {
       accessToken: result.accessToken,
       usuario: result.usuario,
@@ -52,17 +50,7 @@ export class AuthController {
     if (token) {
       await this.authService.logout(token);
     }
-    res.clearCookie(REFRESH_COOKIE_NAME, { path: '/auth' });
+    clearRefreshCookie(res);
     return { success: true };
-  }
-
-  private setRefreshCookie(res: Response, token: string): void {
-    res.cookie(REFRESH_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: REFRESH_COOKIE_MAX_AGE_MS,
-      path: '/auth',
-    });
   }
 }

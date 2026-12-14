@@ -9,8 +9,8 @@ export function usePapeis() {
   return useQuery({ queryKey: QUERY_KEY, queryFn: papelApi.getAll })
 }
 
-export function usePermissoes() {
-  return useQuery({ queryKey: PERMISSOES_QUERY_KEY, queryFn: permissaoApi.getAll })
+export function usePermissoes(enabled = true) {
+  return useQuery({ queryKey: PERMISSOES_QUERY_KEY, queryFn: permissaoApi.getAll, enabled })
 }
 
 export function useCreatePapel() {

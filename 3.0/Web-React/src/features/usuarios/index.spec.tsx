@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import toast from 'react-hot-toast'
 import { AxiosError } from 'axios'
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -13,7 +13,7 @@ import type { Papel } from './papel/types'
 
 vi.mock('../../shared/context/AuthContext', () => ({ useAuth: vi.fn() }))
 vi.mock('./usuario/api', () => ({
-  usuarioApi: { getAll: vi.fn(), create: vi.fn(), updatePapeis: vi.fn(), delete: vi.fn() },
+  usuarioApi: { getAll: vi.fn(), create: vi.fn(), updatePapeis: vi.fn(), redefinirSenha: vi.fn(), delete: vi.fn() },
 }))
 vi.mock('./papel/api', () => ({
   papelApi: { getAll: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
@@ -36,8 +36,8 @@ const permissao = { id: 1, chave: 'venda:listar', descricao: 'Listar - Venda' }
 const papel: Papel = { id: 1, nome: 'Vendedor', tenantId: 1, permissoes: [] }
 const papelComPermissao: Papel = { id: 1, nome: 'Vendedor', tenantId: 1, permissoes: [permissao] }
 
-function mockAuth(hasPermission: (permission: string) => boolean) {
-  vi.mocked(useAuth).mockReturnValue({ hasPermission } as unknown as ReturnType<typeof useAuth>)
+function mockAuth(hasPermission: (permission: string) => boolean, isOwner = true) {
+  vi.mocked(useAuth).mockReturnValue({ user: { id: 99, isOwner }, hasPermission } as unknown as ReturnType<typeof useAuth>)
 }
 
 function renderPage() {
@@ -275,13 +275,69 @@ describe('UsuariosPage', () => {
     await waitFor(() => expect(screen.getByLabelText('Nome do papel')).toHaveValue(''))
   })
 
-  it('should not open the papel editor when the user lacks edit permission', async () => {
-    mockAuth(perm => perm !== 'papel:editar')
+  const eu: Usuario = { ...usuario, id: 99, nome: 'Eu', papeis: [{ id: 2, nome: 'Gerente' }] }
+  const linhaDe = (nome: string) => within(screen.getByRole('cell', { name: nome }).closest('tr')!)
+
+  it('should let a permitted user assign papeis to others, without the papeis tab or password reset', async () => {
+    mockAuth(() => true, false)
+    vi.mocked(usuarioApi.getAll).mockResolvedValue([usuario, eu])
     renderPage()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Papéis' }))
-    fireEvent.click(screen.getByTitle('Editar'))
+    await screen.findByRole('cell', { name: 'Fulano' })
+    expect(linhaDe('Fulano').getByTitle('Editar papéis')).toBeInTheDocument()
+    expect(linhaDe('Eu').queryByTitle('Editar papéis')).not.toBeInTheDocument()
+    expect(await screen.findByLabelText('Vendedor')).toBeInTheDocument()
+    expect(screen.queryByTitle('Redefinir senha')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Papéis' })).not.toBeInTheDocument()
+    expect(permissaoApi.getAll).not.toHaveBeenCalled()
+  })
 
-    expect(screen.queryByRole('button', { name: 'Atualizar' })).not.toBeInTheDocument()
+  it.each(['usuario:editar', 'papel:listar'])('should not offer papeis without %s', async faltando => {
+    mockAuth(permission => permission !== faltando, false)
+    renderPage()
+
+    await screen.findByRole('cell', { name: 'Fulano' })
+    expect(screen.queryByTitle('Editar papéis')).not.toBeInTheDocument()
+    expect(screen.getByText('Você não tem permissão para definir papéis.')).toBeInTheDocument()
+  })
+
+  async function submeterNovaSenha(confirmacao = 'nova123') {
+    fireEvent.click(await screen.findByTitle('Redefinir senha'))
+    expect(screen.getByText('Redefinir senha de Fulano')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Nova senha'), { target: { value: 'nova123' } })
+    fireEvent.change(screen.getByLabelText('Confirmar nova senha'), { target: { value: confirmacao } })
+    fireEvent.click(screen.getAllByRole('button', { name: 'Redefinir senha' }).at(-1)!)
+  }
+
+  it('should let the owner reset the password of a usuario', async () => {
+    mockAuth(() => true)
+    vi.mocked(usuarioApi.redefinirSenha).mockResolvedValue(undefined)
+    renderPage()
+    await submeterNovaSenha()
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Senha redefinida!'))
+    expect(usuarioApi.redefinirSenha).toHaveBeenCalledWith(1, 'nova123')
+    await waitFor(() => expect(screen.queryByText('Redefinir senha de Fulano')).not.toBeInTheDocument())
+  })
+
+  it('should keep the password modal open when the reset fails', async () => {
+    mockAuth(() => true)
+    vi.mocked(usuarioApi.redefinirSenha).mockRejectedValue(new Error('falhou'))
+    renderPage()
+    await submeterNovaSenha()
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao redefinir a senha.'))
+    expect(screen.getByText('Redefinir senha de Fulano')).toBeInTheDocument()
+  })
+
+  it('should not reset the password when the confirmation differs, and close on cancel', async () => {
+    mockAuth(() => true)
+    renderPage()
+    await submeterNovaSenha('outra123')
+
+    expect(await screen.findByText('As senhas não coincidem')).toBeInTheDocument()
+    expect(usuarioApi.redefinirSenha).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(screen.queryByText('Redefinir senha de Fulano')).not.toBeInTheDocument()
   })
 })

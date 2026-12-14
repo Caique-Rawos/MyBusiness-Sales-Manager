@@ -8,6 +8,7 @@ interface ConfirmModalProps {
   description?: string
   confirmLabel?: string
   cancelLabel?: string
+  pendingLabel?: string
   isPending?: boolean
   onConfirm: () => void
   onCancel: () => void
@@ -19,6 +20,7 @@ export function ConfirmModal({
   description = 'Esta ação não pode ser desfeita.',
   confirmLabel = 'Excluir',
   cancelLabel = 'Cancelar',
+  pendingLabel = 'Excluindo...',
   isPending = false,
   onConfirm,
   onCancel,
@@ -38,7 +40,7 @@ export function ConfirmModal({
             {cancelLabel}
           </Button>
           <Button variant="danger" className="flex-1" onClick={onConfirm} disabled={isPending}>
-            {isPending ? 'Excluindo...' : confirmLabel}
+            {isPending ? pendingLabel : confirmLabel}
           </Button>
         </div>
       </div>

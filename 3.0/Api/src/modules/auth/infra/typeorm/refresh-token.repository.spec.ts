@@ -1,3 +1,4 @@
+import { IsNull } from 'typeorm';
 import { RefreshTokenTypeOrmRepository } from './refresh-token.repository';
 
 describe('RefreshTokenTypeOrmRepository', () => {
@@ -28,5 +29,13 @@ describe('RefreshTokenTypeOrmRepository', () => {
     typeOrmRepository.update.mockResolvedValue(undefined);
     await repository.revogar(1);
     expect(typeOrmRepository.update).toHaveBeenCalledWith(1, { revogadoEm: expect.any(Date) });
+  });
+
+  it('should revoke every active refresh token of a usuario', async () => {
+    await repository.revogarTodosDoUsuario(7);
+    expect(typeOrmRepository.update).toHaveBeenCalledWith(
+      { usuarioId: 7, revogadoEm: IsNull() },
+      { revogadoEm: expect.any(Date) },
+    );
   });
 });

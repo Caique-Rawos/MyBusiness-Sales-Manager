@@ -37,6 +37,7 @@ Features com **múltiplos sub-domínios** usam subpastas. Features com **domíni
 | `dashboard/` | flat | domínio único |
 | `clientes/` | flat | domínio único |
 | `loja/` | flat | domínio único |
+| `conta/` | flat | domínio único |
 | `produtos/` | subpastas | produto + categoria + regra-fiscal |
 | `vendas/` | subpastas | venda + venda-item + cupom + relatorios |
 | `financeiro/` | subpastas | contas-pagar + contas-receber + pagamento + status-pagamento |
@@ -197,7 +198,8 @@ import { ClientesPage } from '../features/clientes/ClientesPage'
 |---------|-----------|--------|
 | `dashboard` | flat | Gráfico de vendas + cards de métricas |
 | `clientes` | flat | CRUD de clientes |
-| `loja` | flat | Dados cadastrais da loja |
+| `loja` | flat | Dados cadastrais da loja + chave de API (só o dono) |
+| `conta` | flat | Conta do usuário logado: alterar senha + sair |
 | `produtos` | subpastas | `produto/` + `categoria/` + `regra-fiscal/` |
 | `vendas` | subpastas | `venda/` + `venda-item/` + `cupom/` + `relatorios/` |
 | `financeiro` | subpastas | `contas-pagar/` + `contas-receber/` + `pagamento/` + `status-pagamento/` |

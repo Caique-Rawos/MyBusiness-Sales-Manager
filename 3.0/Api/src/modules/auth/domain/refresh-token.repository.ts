@@ -12,4 +12,5 @@ export interface RefreshTokenRepository {
   create(data: CreateRefreshTokenData): Promise<RefreshToken>;
   findByTokenHash(tokenHash: string): Promise<RefreshToken | null>;
   revogar(id: number): Promise<void>;
+  revogarTodosDoUsuario(usuarioId: number): Promise<void>;
 }

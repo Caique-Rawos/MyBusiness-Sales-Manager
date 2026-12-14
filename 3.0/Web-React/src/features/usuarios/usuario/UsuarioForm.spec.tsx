@@ -10,12 +10,18 @@ const papeis: PapelResumo[] = [
 
 describe('UsuarioForm', () => {
   it('should show a message when there are no papeis registered', () => {
-    render(<UsuarioForm papeis={[]} onSubmit={vi.fn()} isPending={false} />)
+    render(<UsuarioForm podeAtribuirPapeis papeis={[]} onSubmit={vi.fn()} isPending={false} />)
     expect(screen.getByText('Nenhum papel cadastrado ainda.')).toBeInTheDocument()
   })
 
+  it('should not offer papeis when the user cannot assign them', () => {
+    render(<UsuarioForm podeAtribuirPapeis={false} papeis={papeis} onSubmit={vi.fn()} isPending={false} />)
+    expect(screen.queryByLabelText('Vendedor')).not.toBeInTheDocument()
+    expect(screen.getByText('Você não tem permissão para definir papéis.')).toBeInTheDocument()
+  })
+
   it('should show validation errors for nome, email and senha', async () => {
-    render(<UsuarioForm papeis={papeis} onSubmit={vi.fn()} isPending={false} />)
+    render(<UsuarioForm podeAtribuirPapeis papeis={papeis} onSubmit={vi.fn()} isPending={false} />)
 
     fireEvent.click(screen.getByRole('button', { name: 'Cadastrar usuário' }))
 
@@ -26,7 +32,7 @@ describe('UsuarioForm', () => {
 
   it('should toggle papeis and submit the selected ids, resetting the form after', async () => {
     const onSubmit = vi.fn()
-    render(<UsuarioForm papeis={papeis} onSubmit={onSubmit} isPending={false} />)
+    render(<UsuarioForm podeAtribuirPapeis papeis={papeis} onSubmit={onSubmit} isPending={false} />)
 
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Fulano' } })
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'fulano@teste.com' } })
@@ -47,7 +53,7 @@ describe('UsuarioForm', () => {
   })
 
   it('should uncheck a previously selected papel', () => {
-    render(<UsuarioForm papeis={papeis} onSubmit={vi.fn()} isPending={false} />)
+    render(<UsuarioForm podeAtribuirPapeis papeis={papeis} onSubmit={vi.fn()} isPending={false} />)
 
     fireEvent.click(screen.getByLabelText('Vendedor'))
     fireEvent.click(screen.getByLabelText('Administrador'))
@@ -58,7 +64,7 @@ describe('UsuarioForm', () => {
   })
 
   it('should show "Cadastrando..." when pending', () => {
-    render(<UsuarioForm papeis={papeis} onSubmit={vi.fn()} isPending={true} />)
+    render(<UsuarioForm podeAtribuirPapeis papeis={papeis} onSubmit={vi.fn()} isPending={true} />)
     expect(screen.getByRole('button', { name: 'Cadastrando...' })).toBeInTheDocument()
   })
 })

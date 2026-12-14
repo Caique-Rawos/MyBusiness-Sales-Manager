@@ -47,4 +47,9 @@ describe('ConfirmModal', () => {
     expect(screen.getByRole('button', { name: 'Excluindo...' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Cancelar' })).toBeDisabled()
   })
+
+  it('should accept a custom pending label', () => {
+    render(<ConfirmModal open isPending pendingLabel="Gerando..." onConfirm={vi.fn()} onCancel={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Gerando...' })).toBeDisabled()
+  })
 })
