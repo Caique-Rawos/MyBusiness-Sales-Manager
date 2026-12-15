@@ -1,23 +1,39 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import axios from 'axios';
-import { ContasReceberService } from '../../contas_receber/application/contas_receber.service';
+import { InjectQueue } from '@nestjs/bullmq';
+import { Queue } from 'bullmq';
+import { VendaItemService } from 'src/modules/venda_item/application/venda_item.service';
+import { JOB_NAMES, QUEUE_NAMES } from 'src/shared/queue-names';
+import { TenantContextService } from 'src/shared/tenant/tenant-context.service';
+import { PREVISAO_VENDA_GATEWAY, PrevisaoVendaGateway } from '../domain/previsao_venda.gateway';
 import { Venda } from '../domain/venda';
 import { IVendaPrevisao } from '../domain/venda_previsao';
 import { VENDA_REPOSITORY, VendaRepository } from '../domain/venda.repository';
 import { CreateVendaDto } from './dto/create-venda.dto';
 import { UpdateVendaDto } from './dto/update-venda.dto';
-import { VendaUpdateDto } from './dto/atualizaTotalVenda.dto';
 
 @Injectable()
 export class VendaService {
   constructor(
     @Inject(VENDA_REPOSITORY)
     private readonly repository: VendaRepository,
-    private readonly contasReceberService: ContasReceberService,
+    private readonly vendaItemService: VendaItemService,
+    @InjectQueue(QUEUE_NAMES.ESTOQUE) private readonly estoqueQueue: Queue,
+    @InjectQueue(QUEUE_NAMES.CONTAS_RECEBER) private readonly contasReceberQueue: Queue,
+    private readonly tenantContext: TenantContextService,
+    @Inject(PREVISAO_VENDA_GATEWAY)
+    private readonly previsaoVendaGateway: PrevisaoVendaGateway,
   ) {}
 
-  create(data: CreateVendaDto): Promise<Venda> {
-    return this.repository.create(data);
+  async create(data: CreateVendaDto): Promise<Venda> {
+    const venda = await this.repository.create(data);
+    const { schema, tenantId } = this.tenantContext.getTenant();
+    await this.contasReceberQueue.add(JOB_NAMES.CONTAS_RECEBER.CRIAR, {
+      idVenda: venda.id,
+      descricao: 'Lançamento de Venda',
+      schema,
+      tenantId,
+    });
+    return venda;
   }
 
   findAll(): Promise<Venda[]> {
@@ -45,45 +61,32 @@ export class VendaService {
     if (!exists) {
       throw new NotFoundException('Venda not found');
     }
+
+    const items = await this.vendaItemService.findByIdVenda(id);
+    const { schema, tenantId } = this.tenantContext.getTenant();
+    for (const item of items) {
+      await this.estoqueQueue.add(JOB_NAMES.ESTOQUE.ESTORNO, { idVendaItem: item.id, schema, tenantId });
+    }
+
     await this.repository.delete(id);
+  }
+
+  async existsByClienteId(idCliente: number): Promise<boolean> {
+    return this.repository.existsByClienteId(idCliente);
   }
 
   async findVendasFuturas(): Promise<IVendaPrevisao[]> {
     const vendas = await this.repository.findVendasFuturasBase();
 
-    const payload = {
-      vendas: vendas.map(
-        (v) =>
-          ({
-            mes: v.mes,
-            valorTotal: Number(v.valorTotal),
-            quantidadeVendas: Number(v.quantidadeVendas),
-            isPrevisao: false,
-          }) as IVendaPrevisao,
-      ),
-    };
+    const historico: IVendaPrevisao[] = vendas.map((v) => ({
+      mes: v.mes,
+      valorTotal: Number(v.valorTotal),
+      quantidadeVendas: Number(v.quantidadeVendas),
+      isPrevisao: false,
+    }));
 
-    let previsoes: IVendaPrevisao[] = [];
+    const previsoes = historico.length > 2 ? await this.previsaoVendaGateway.prever(historico) : [];
 
-    if (payload.vendas.length > 2) {
-      const response = await axios.post(
-        'https://my-business-sales-manager-api-py.dlti3g.easypanel.host/forecast',
-        payload,
-      );
-
-      previsoes = response.data as IVendaPrevisao[];
-    }
-
-    return [...payload.vendas, ...previsoes];
-  }
-
-  async atualizaTotal(vendaUpdateDto: VendaUpdateDto): Promise<void> {
-    const venda = await this.repository.findById(vendaUpdateDto.id_venda);
-    if (!venda) {
-      throw new NotFoundException('Venda not found');
-    }
-
-    await this.repository.update(venda.id, { totalVenda: vendaUpdateDto.total });
-    await this.contasReceberService.atualizaTotal(vendaUpdateDto);
+    return [...historico, ...previsoes];
   }
 }

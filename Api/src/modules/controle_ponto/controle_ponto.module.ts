@@ -1,19 +1,13 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { ChaveApiModule } from '../chave_api/chave_api.module';
 import { CrachaRfidModule } from '../cracha_rfid/cracha_rfid.module';
 import { ControlePontoService } from './application/controle_ponto.service';
 import { CONTROLE_PONTO_REPOSITORY } from './domain/controle_ponto.repository';
-import { ControlePontoOrmEntity } from './infra/typeorm/controle_ponto.entity';
 import { ControlePontoTypeOrmRepository } from './infra/typeorm/controle_ponto.repository';
 import { ControlePontoController } from './presentation/controle_ponto.controller';
-import { ContagemClienteModule } from '../contagem_cliente/contagem_cliente.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([ControlePontoOrmEntity]),
-    CrachaRfidModule,
-    ContagemClienteModule,
-  ],
+  imports: [ChaveApiModule, CrachaRfidModule],
   controllers: [ControlePontoController],
   providers: [
     ControlePontoService,

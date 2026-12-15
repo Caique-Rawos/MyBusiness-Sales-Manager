@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { TenantContextService } from '../../../../shared/tenant/tenant-context.service';
 import { CreateCrachaRfidDto } from '../../application/dto/create-cracha_rfid.dto';
 import { CrachaRfid } from '../../domain/cracha_rfid';
 import { CrachaRfidRepository } from '../../domain/cracha_rfid.repository';
@@ -8,10 +8,11 @@ import { CrachaRfidOrmEntity } from './cracha_rfid.entity';
 
 @Injectable()
 export class CrachaRfidTypeOrmRepository implements CrachaRfidRepository {
-  constructor(
-    @InjectRepository(CrachaRfidOrmEntity)
-    private readonly repository: Repository<CrachaRfidOrmEntity>,
-  ) {}
+  constructor(private readonly tenantContext: TenantContextService) {}
+
+  private get repository(): Repository<CrachaRfidOrmEntity> {
+    return this.tenantContext.getRepository(CrachaRfidOrmEntity);
+  }
 
   async create(data: CreateCrachaRfidDto): Promise<CrachaRfid> {
     const object = this.repository.create(data);

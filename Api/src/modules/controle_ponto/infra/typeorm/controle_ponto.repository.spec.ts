@@ -11,7 +11,8 @@ describe('ControlePontoTypeOrmRepository', () => {
       save: jest.fn(),
       find: jest.fn(),
     };
-    repository = new ControlePontoTypeOrmRepository(typeOrmRepository as any);
+    const tenantContext: any = { getRepository: jest.fn().mockReturnValue(typeOrmRepository) };
+    repository = new ControlePontoTypeOrmRepository(tenantContext);
   });
 
   it('should create a punch for the badge', async () => {
