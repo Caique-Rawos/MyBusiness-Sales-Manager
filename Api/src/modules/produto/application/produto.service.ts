@@ -41,7 +41,7 @@ export class ProdutoService {
   async findById(id: number): Promise<Produto> {
     const produto = await this.repository.findById(id);
     if (!produto) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
     return produto;
   }
@@ -49,7 +49,7 @@ export class ProdutoService {
   async update(id: number, data: UpdateProdutoDto): Promise<Produto> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
     return this.repository.update(id, data);
   }
@@ -57,12 +57,12 @@ export class ProdutoService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
 
     const referenced = await this.vendaItemService.existsByProdutoId(id);
     if (referenced) {
-      throw new ConflictException('Produto possui itens de venda vinculados e não pode ser removido');
+      throw new ConflictException('Product has linked sale items and cannot be removed');
     }
 
     await this.repository.delete(id);

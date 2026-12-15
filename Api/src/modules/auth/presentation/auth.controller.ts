@@ -43,7 +43,7 @@ export class AuthController {
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const token = req.cookies?.[REFRESH_COOKIE_NAME];
     if (!token) {
-      throw new UnauthorizedException('Refresh token não informado');
+      throw new UnauthorizedException('Refresh token not provided');
     }
 
     const result = await this.authService.refresh(token);

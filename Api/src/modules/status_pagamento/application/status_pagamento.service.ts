@@ -29,7 +29,7 @@ export class StatusPagamentoService {
   async findById(id: number): Promise<StatusPagamento> {
     const status = await this.repository.findById(id);
     if (!status) {
-      throw new NotFoundException('StatusPagamento not found');
+      throw new NotFoundException('Payment status not found');
     }
     return status;
   }
@@ -37,7 +37,7 @@ export class StatusPagamentoService {
   async update(id: number, data: UpdateStatusPagamentoDto): Promise<StatusPagamento> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('StatusPagamento not found');
+      throw new NotFoundException('Payment status not found');
     }
     return this.repository.update(id, data);
   }
@@ -45,7 +45,7 @@ export class StatusPagamentoService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('StatusPagamento not found');
+      throw new NotFoundException('Payment status not found');
     }
 
     const [emReceber, emPagar] = await Promise.all([
@@ -55,7 +55,7 @@ export class StatusPagamentoService {
 
     if (emReceber || emPagar) {
       throw new ConflictException(
-        'Status de pagamento possui contas vinculadas e não pode ser removido',
+        'Payment status has linked accounts and cannot be removed',
       );
     }
 

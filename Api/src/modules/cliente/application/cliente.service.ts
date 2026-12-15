@@ -27,7 +27,7 @@ export class ClienteService {
   async findById(id: number): Promise<Cliente> {
     const cliente = await this.repository.findById(id);
     if (!cliente) {
-      throw new NotFoundException('Cliente not found');
+      throw new NotFoundException('Customer not found');
     }
     return cliente;
   }
@@ -35,7 +35,7 @@ export class ClienteService {
   async update(id: number, data: UpdateClienteDto): Promise<Cliente> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Cliente not found');
+      throw new NotFoundException('Customer not found');
     }
     return this.repository.update(id, data);
   }
@@ -43,12 +43,12 @@ export class ClienteService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Cliente not found');
+      throw new NotFoundException('Customer not found');
     }
 
     const referenced = await this.vendaService.existsByClienteId(id);
     if (referenced) {
-      throw new ConflictException('Cliente possui vendas vinculadas e não pode ser removido');
+      throw new ConflictException('Customer has linked sales and cannot be removed');
     }
 
     await this.repository.delete(id);

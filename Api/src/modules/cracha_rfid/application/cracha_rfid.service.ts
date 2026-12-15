@@ -13,7 +13,7 @@ export class CrachaRfidService {
   async create(data: CreateCrachaRfidDto): Promise<CrachaRfid> {
     const existente = await this.repository.findByHash(data.hash);
     if (existente) {
-      throw new ConflictException('Hash já cadastrado em outro crachá');
+      throw new ConflictException('Hash is already registered to another badge');
     }
     return this.repository.create(data);
   }
@@ -25,7 +25,7 @@ export class CrachaRfidService {
   async findById(id: number): Promise<CrachaRfid> {
     const cracha = await this.repository.findById(id);
     if (!cracha) {
-      throw new NotFoundException('Crachá não encontrado');
+      throw new NotFoundException('Badge not found');
     }
     return cracha;
   }
@@ -33,7 +33,7 @@ export class CrachaRfidService {
   async findByHash(hash: string): Promise<CrachaRfid> {
     const cracha = await this.repository.findByHash(hash);
     if (!cracha) {
-      throw new NotFoundException('Crachá não encontrado');
+      throw new NotFoundException('Badge not found');
     }
     return cracha;
   }

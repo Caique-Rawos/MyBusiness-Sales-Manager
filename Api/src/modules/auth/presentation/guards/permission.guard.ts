@@ -1,3 +1,4 @@
+import { userError } from '../../../../shared/errors/user-error';
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { PERMISSION_KEY } from '../decorators/require-permission.decorator';
@@ -22,7 +23,7 @@ export class PermissionGuard implements CanActivate {
 
     const permissions: string[] = request.user?.permissions ?? [];
     if (!permissions.includes(required)) {
-      throw new ForbiddenException('Permissão insuficiente para esta ação');
+      throw new ForbiddenException(userError('INSUFFICIENT_PERMISSION'));
     }
     return true;
   }

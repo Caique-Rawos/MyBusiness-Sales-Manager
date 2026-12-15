@@ -10,3 +10,4 @@
 - [TypeORM .set() quebra em many-to-many](project_typeorm_many_to_many_set_bug.md) — RelationQueryBuilder.set() só funciona em many-to-one/one-to-one; usar diff + add()/remove()
 - [Vazamento de campo sensível via spread de entidade ORM](project_orm_response_leak_prevention.md) — senhaHash vazou em GET /usuarios; sempre desestruturar e descartar segredo no controller antes de responder
 - [contas_receber: brecha só no create interno](project_contas_receber_interno_create.md) — DTO público (`idPagamento`/`idStatusPagamento`) continua obrigatório; opcional só via `CreateContasReceberInterno`, usado pela fila. `update` não muda
+- [Mensagens do backend e i18n](feedback_mensagens_backend_i18n.md) — Mensagem que o usuário pode ver sai com código (`userError`, `src/shared/errors/user-error.ts`) e é traduzida no front; o resto é em inglês

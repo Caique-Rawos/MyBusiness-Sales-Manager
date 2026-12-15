@@ -43,7 +43,7 @@ export class VendaService {
   async findById(id: number): Promise<Venda> {
     const venda = await this.repository.findById(id);
     if (!venda) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
     return venda;
   }
@@ -51,7 +51,7 @@ export class VendaService {
   async update(id: number, data: UpdateVendaDto): Promise<Venda> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
     return this.repository.update(id, data);
   }
@@ -59,7 +59,7 @@ export class VendaService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
 
     const items = await this.vendaItemService.findByIdVenda(id);

@@ -34,7 +34,7 @@ export class TenantProvisioningService {
   async signup(dto: SignupDto): Promise<AuthResult> {
     const existing = await this.usuarioRepository.findByEmailComPermissoes(dto.email);
     if (existing) {
-      throw new ConflictException('E-mail já está em uso');
+      throw new ConflictException('Email is already in use');
     }
 
     await this.provisionar(dto);

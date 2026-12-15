@@ -49,12 +49,12 @@ export class ChaveApiService {
   async autenticar(chave: string): Promise<Tenant> {
     const registro = await this.repository.findByHash(this.hashChave(chave));
     if (!registro) {
-      throw new UnauthorizedException('Chave de API inválida');
+      throw new UnauthorizedException('Invalid API key');
     }
 
     const tenant = await this.tenantRepository.findById(registro.tenantId);
     if (!tenant || !tenant.ativo) {
-      throw new UnauthorizedException('Loja inativa');
+      throw new UnauthorizedException('Store is inactive');
     }
     return tenant;
   }

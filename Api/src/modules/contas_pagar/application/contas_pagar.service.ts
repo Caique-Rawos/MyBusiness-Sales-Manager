@@ -25,7 +25,7 @@ export class ContasPagarService {
   async findById(id: number): Promise<ContasPagar> {
     const contas = await this.repository.findById(id);
     if (!contas) {
-      throw new NotFoundException('ContasPagar not found');
+      throw new NotFoundException('Accounts payable not found');
     }
     return contas;
   }
@@ -33,7 +33,7 @@ export class ContasPagarService {
   async update(id: number, data: UpdateContasPagarDto): Promise<ContasPagar> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('ContasPagar not found');
+      throw new NotFoundException('Accounts payable not found');
     }
     return this.repository.update(id, data);
   }
@@ -41,7 +41,7 @@ export class ContasPagarService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('ContasPagar not found');
+      throw new NotFoundException('Accounts payable not found');
     }
     await this.repository.delete(id);
   }

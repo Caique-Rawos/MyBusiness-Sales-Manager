@@ -68,7 +68,7 @@ export class PapelTypeOrmRepository implements PapelRepository {
 
     const updated = await this.repository.findOne({ where: { id } });
     if (!updated) {
-      throw new NotFoundException('Papel not found');
+      throw new NotFoundException('Role not found');
     }
     return { id: updated.id, nome: updated.nome, tenantId: updated.tenantId };
   }
