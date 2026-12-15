@@ -2,12 +2,12 @@ import { z } from 'zod'
 
 export const alterarSenhaSchema = z
   .object({
-    senhaAtual: z.string().min(1, 'Informe a senha atual'),
-    novaSenha: z.string().min(6, 'A senha deve ter ao menos 6 caracteres'),
+    senhaAtual: z.string().min(1, 'conta:validation.currentRequired'),
+    novaSenha: z.string().min(6, 'conta:validation.newMin'),
     confirmacao: z.string(),
   })
   .refine(data => data.novaSenha === data.confirmacao, {
-    message: 'As senhas não coincidem',
+    message: 'conta:validation.mismatch',
     path: ['confirmacao'],
   })
 

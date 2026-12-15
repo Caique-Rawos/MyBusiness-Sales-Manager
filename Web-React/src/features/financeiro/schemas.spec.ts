@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../shared/i18n'
 import { contaSchema } from './schemas'
 
 describe('contaSchema', () => {
@@ -20,7 +21,7 @@ describe('contaSchema', () => {
     const result = contaSchema.safeParse({ ...validData, idPagamento: '' })
     expect(result.success).toBe(false)
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Selecione a forma de pagamento')
+      expect(i18n.t(result.error.issues[0].message)).toBe('Selecione a forma de pagamento')
     }
   })
 
@@ -28,7 +29,7 @@ describe('contaSchema', () => {
     const result = contaSchema.safeParse({ ...validData, idStatusPagamento: '' })
     expect(result.success).toBe(false)
     if (!result.success) {
-      expect(result.error.issues[0].message).toBe('Selecione o status de pagamento')
+      expect(i18n.t(result.error.issues[0].message)).toBe('Selecione o status de pagamento')
     }
   })
 

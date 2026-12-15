@@ -1,0 +1,128 @@
+{
+  "form": {
+    "saving": "Salvando...",
+    "update": "Atualizar",
+    "create": "Cadastrar",
+    "new": "Novo",
+    "close": "Fechar",
+    "selectPlaceholder": "Selecione...",
+    "description": "Descrição"
+  },
+  "table": {
+    "code": "Código",
+    "description": "Descrição",
+    "actions": "Ações",
+    "edit": "Editar",
+    "delete": "Excluir"
+  },
+  "deleteTitle": "Excluir \"{{name}}\"?",
+  "validation": {
+    "descriptionRequired": "Descrição é obrigatória"
+  },
+  "produto": {
+    "title": "Produtos",
+    "listTitle": "Produtos Cadastrados",
+    "form": {
+      "newTitle": "Novo Produto",
+      "editTitle": "Editando Produto",
+      "descriptionPlaceholder": "Nome do produto",
+      "barcode": "Código de Barras",
+      "barcodePlaceholder": "EAN-13",
+      "costPrice": "Preço de Custo",
+      "salePrice": "Preço de Venda",
+      "stock": "Estoque",
+      "unit": "Unidade",
+      "unitPlaceholder": "UN, KG, LT...",
+      "category": "Categoria",
+      "newCategory": "Nova categoria",
+      "newCategoryTitle": "Nova Categoria",
+      "categoryPlaceholder": "Nome da categoria",
+      "taxRule": "Regra Fiscal"
+    },
+    "columns": {
+      "cost": "Custo",
+      "sale": "Venda",
+      "stock": "Estoque",
+      "category": "Categoria"
+    },
+    "validation": {
+      "categoryRequired": "Categoria é obrigatória",
+      "taxRuleRequired": "Regra fiscal é obrigatória"
+    },
+    "toast": {
+      "updated": "Produto atualizado!",
+      "updateError": "Erro ao atualizar produto.",
+      "created": "Produto cadastrado!",
+      "createError": "Erro ao cadastrar produto.",
+      "deleted": "Produto excluído!",
+      "deleteError": "Erro ao excluir produto.",
+      "categoryCreated": "Categoria criada!",
+      "categoryCreateError": "Erro ao criar categoria."
+    },
+    "deleteDescription": "Esta ação não pode ser desfeita. O produto será removido permanentemente."
+  },
+  "categoria": {
+    "title": "Categorias",
+    "listTitle": "Categorias Cadastradas",
+    "form": {
+      "newTitle": "Nova Categoria",
+      "editTitle": "Editando: {{name}}",
+      "descriptionPlaceholder": "Nome da categoria"
+    },
+    "toast": {
+      "updated": "Categoria atualizada!",
+      "updateError": "Erro ao atualizar categoria.",
+      "created": "Categoria cadastrada!",
+      "createError": "Erro ao cadastrar categoria.",
+      "deleted": "Categoria excluída!",
+      "deleteError": "Erro ao excluir categoria."
+    },
+    "deleteDescription": "Esta ação não pode ser desfeita."
+  },
+  "estoque": {
+    "title": "Consulta de Estoque",
+    "filters": "Filtros",
+    "startDate": "Data Início",
+    "endDate": "Data Fim",
+    "product": "Produto",
+    "allProducts": "Todos os produtos",
+    "movementsTitle": "Movimentações",
+    "columns": {
+      "product": "Produto",
+      "type": "Tipo",
+      "quantity": "Quantidade",
+      "sale": "Venda",
+      "date": "Data"
+    },
+    "types": {
+      "entrada": "Entrada",
+      "saida": "Saída",
+      "estornoSaida": "Estorno"
+    }
+  },
+  "regraFiscal": {
+    "title": "Regras Fiscais",
+    "listTitle": "Regras Fiscais Cadastradas",
+    "form": {
+      "newTitle": "Nova Regra Fiscal",
+      "editTitle": "Editando Regra Fiscal",
+      "descriptionPlaceholder": "Ex: Tributado, Isento..."
+    },
+    "validation": {
+      "ncmRequired": "NCM é obrigatório",
+      "icmsRequired": "ICMS é obrigatório",
+      "pisRequired": "PIS é obrigatório",
+      "cofinsRequired": "COFINS é obrigatório",
+      "ipiRequired": "IPI é obrigatório"
+    },
+    "toast": {
+      "updated": "Regra fiscal atualizada!",
+      "updateError": "Erro ao atualizar.",
+      "created": "Regra fiscal cadastrada!",
+      "createError": "Erro ao cadastrar.",
+      "deleted": "Regra fiscal excluída!",
+      "deleteError": "Erro ao excluir regra fiscal."
+    },
+    "deleteDescription": "Esta ação não pode ser desfeita. A regra fiscal será removida permanentemente."
+  }
+}

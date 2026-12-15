@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useVendas, useCreateVenda, useDeleteVenda } from './hooks'
 import { useClientes } from '../../clientes/hooks'
 import { VendaForm } from './VendaForm'
 import { VendaTable } from './VendaTable'
 import { RelatorioModal } from './RelatorioModal'
+import { getApiErrorMessage } from '../../../shared/lib/api-error'
 import { ConfirmModal } from '../../../shared/components/ui/ConfirmModal'
 import type { Venda } from './types'
 import type { VendaFormData } from './schemas'
 
 export function VendasPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation('vendas')
   const [relatorioModal, setRelatorioModal] = useState(false)
   const [deleting, setDeleting] = useState<Venda | null>(null)
 
@@ -24,8 +27,8 @@ export function VendasPage() {
     createVendaMutation.mutate(
       { idCliente: Number(data.selecionarCliente), dataVenda: data.dataVenda },
       {
-        onSuccess: () => toast.success('Venda cadastrada!'),
-        onError: () => toast.error('Erro ao cadastrar venda.'),
+        onSuccess: () => toast.success(t('venda.created')),
+        onError: error => toast.error(getApiErrorMessage(error, t('venda.createError'))),
       },
     )
   }
@@ -44,11 +47,11 @@ export function VendasPage() {
     if (!deleting) return
     deleteVendaMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Venda excluída!')
+        toast.success(t('venda.deleted'))
         setDeleting(null)
       },
-      onError: () => {
-        toast.error('Erro ao excluir venda.')
+      onError: error => {
+        toast.error(getApiErrorMessage(error, t('venda.deleteError')))
         setDeleting(null)
       },
     })
@@ -56,7 +59,7 @@ export function VendasPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Vendas</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('venda.title')}</h1>
       <VendaForm
         clientes={clientes}
         onSubmit={handleSubmit}
@@ -77,8 +80,8 @@ export function VendasPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir venda #${deleting?.id}?`}
-        description="Os itens e a conta a receber vinculados serão removidos automaticamente."
+        title={t('venda.deleteTitle', { id: deleting?.id })}
+        description={t('venda.deleteDescription')}
         isPending={deleteVendaMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

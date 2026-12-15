@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { clienteSchema, type ClienteFormData } from './schemas'
 import type { Cliente } from './types'
 import Input from '../../shared/components/ui/Input'
@@ -16,6 +17,7 @@ interface ClienteFormProps {
 }
 
 export function ClienteForm({ editing, onSubmit, onNew, isPending }: ClienteFormProps) {
+  const { t } = useTranslation('clientes')
   const { register, handleSubmit, reset, control, formState: { errors } } = useForm<ClienteFormData>({
     resolver: zodResolver(clienteSchema),
   })
@@ -29,19 +31,19 @@ export function ClienteForm({ editing, onSubmit, onNew, isPending }: ClienteForm
   }, [editing, reset])
 
   return (
-    <Card title={editing ? `Editando cliente #${editing.id}` : 'Novo Cliente'}>
+    <Card title={editing ? t('form.editingTitle', { id: editing.id }) : t('form.newTitle')}>
       <form onSubmit={handleSubmit(data => {
           onSubmit(data)
           if (!editing) reset({ nome: '', cpfCnpj: '', observacao: '' })
         })} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Input label="Nome" placeholder="Nome do cliente" error={errors.nome?.message} {...register('nome')} />
+          <Input label={t('form.name')} placeholder={t('form.namePlaceholder')} error={errors.nome?.message} {...register('nome')} />
           <Controller
             name="cpfCnpj"
             control={control}
             render={({ field }) => (
               <Input
-                label="CPF/CNPJ"
+                label={t('form.document')}
                 placeholder="000.000.000-00"
                 error={errors.cpfCnpj?.message}
                 value={field.value}
@@ -52,13 +54,13 @@ export function ClienteForm({ editing, onSubmit, onNew, isPending }: ClienteForm
             )}
           />
         </div>
-        <Input label="Observação" placeholder="Observação sobre o cliente" {...register('observacao')} />
+        <Input label={t('form.notes')} placeholder={t('form.notesPlaceholder')} {...register('observacao')} />
         <div className="flex gap-3">
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Salvando...' : editing ? 'Atualizar' : 'Cadastrar'}
+            {isPending ? t('form.saving') : editing ? t('form.update') : t('form.submit')}
           </Button>
           {editing && (
-            <Button type="button" variant="secondary" onClick={onNew}>Novo</Button>
+            <Button type="button" variant="secondary" onClick={onNew}>{t('form.new')}</Button>
           )}
         </div>
       </form>

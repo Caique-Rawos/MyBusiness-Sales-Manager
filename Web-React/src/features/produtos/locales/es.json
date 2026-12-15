@@ -1,0 +1,128 @@
+{
+  "form": {
+    "saving": "Guardando...",
+    "update": "Actualizar",
+    "create": "Registrar",
+    "new": "Nuevo",
+    "close": "Cerrar",
+    "selectPlaceholder": "Seleccione...",
+    "description": "Descripción"
+  },
+  "table": {
+    "code": "Código",
+    "description": "Descripción",
+    "actions": "Acciones",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "deleteTitle": "¿Eliminar \"{{name}}\"?",
+  "validation": {
+    "descriptionRequired": "La descripción es obligatoria"
+  },
+  "produto": {
+    "title": "Productos",
+    "listTitle": "Productos registrados",
+    "form": {
+      "newTitle": "Nuevo producto",
+      "editTitle": "Editando producto",
+      "descriptionPlaceholder": "Nombre del producto",
+      "barcode": "Código de barras",
+      "barcodePlaceholder": "EAN-13",
+      "costPrice": "Precio de costo",
+      "salePrice": "Precio de venta",
+      "stock": "Inventario",
+      "unit": "Unidad",
+      "unitPlaceholder": "UN, KG, LT...",
+      "category": "Categoría",
+      "newCategory": "Nueva categoría",
+      "newCategoryTitle": "Nueva categoría",
+      "categoryPlaceholder": "Nombre de la categoría",
+      "taxRule": "Regla fiscal"
+    },
+    "columns": {
+      "cost": "Costo",
+      "sale": "Venta",
+      "stock": "Inventario",
+      "category": "Categoría"
+    },
+    "validation": {
+      "categoryRequired": "La categoría es obligatoria",
+      "taxRuleRequired": "La regla fiscal es obligatoria"
+    },
+    "toast": {
+      "updated": "¡Producto actualizado!",
+      "updateError": "Error al actualizar el producto.",
+      "created": "¡Producto registrado!",
+      "createError": "Error al registrar el producto.",
+      "deleted": "¡Producto eliminado!",
+      "deleteError": "Error al eliminar el producto.",
+      "categoryCreated": "¡Categoría creada!",
+      "categoryCreateError": "Error al crear la categoría."
+    },
+    "deleteDescription": "Esta acción no se puede deshacer. El producto se eliminará de forma permanente."
+  },
+  "categoria": {
+    "title": "Categorías",
+    "listTitle": "Categorías registradas",
+    "form": {
+      "newTitle": "Nueva categoría",
+      "editTitle": "Editando: {{name}}",
+      "descriptionPlaceholder": "Nombre de la categoría"
+    },
+    "toast": {
+      "updated": "¡Categoría actualizada!",
+      "updateError": "Error al actualizar la categoría.",
+      "created": "¡Categoría registrada!",
+      "createError": "Error al registrar la categoría.",
+      "deleted": "¡Categoría eliminada!",
+      "deleteError": "Error al eliminar la categoría."
+    },
+    "deleteDescription": "Esta acción no se puede deshacer."
+  },
+  "estoque": {
+    "title": "Consulta de inventario",
+    "filters": "Filtros",
+    "startDate": "Fecha inicial",
+    "endDate": "Fecha final",
+    "product": "Producto",
+    "allProducts": "Todos los productos",
+    "movementsTitle": "Movimientos",
+    "columns": {
+      "product": "Producto",
+      "type": "Tipo",
+      "quantity": "Cantidad",
+      "sale": "Venta",
+      "date": "Fecha"
+    },
+    "types": {
+      "entrada": "Entrada",
+      "saida": "Salida",
+      "estornoSaida": "Devolución"
+    }
+  },
+  "regraFiscal": {
+    "title": "Reglas fiscales",
+    "listTitle": "Reglas fiscales registradas",
+    "form": {
+      "newTitle": "Nueva regla fiscal",
+      "editTitle": "Editando regla fiscal",
+      "descriptionPlaceholder": "Ej.: Gravado, Exento..."
+    },
+    "validation": {
+      "ncmRequired": "El NCM es obligatorio",
+      "icmsRequired": "El ICMS es obligatorio",
+      "pisRequired": "El PIS es obligatorio",
+      "cofinsRequired": "El COFINS es obligatorio",
+      "ipiRequired": "El IPI es obligatorio"
+    },
+    "toast": {
+      "updated": "¡Regla fiscal actualizada!",
+      "updateError": "Error al actualizar.",
+      "created": "¡Regla fiscal registrada!",
+      "createError": "Error al registrar.",
+      "deleted": "¡Regla fiscal eliminada!",
+      "deleteError": "Error al eliminar la regla fiscal."
+    },
+    "deleteDescription": "Esta acción no se puede deshacer. La regla fiscal se eliminará de forma permanente."
+  }
+}

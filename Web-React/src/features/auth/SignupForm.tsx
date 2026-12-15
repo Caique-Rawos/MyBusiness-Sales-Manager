@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import Input from '../../shared/components/ui/Input'
 import Button from '../../shared/components/ui/Button'
 import { signupSchema, type SignupFormData } from './schemas'
@@ -10,6 +11,7 @@ interface SignupFormProps {
 }
 
 export function SignupForm({ onSubmit, isPending }: SignupFormProps) {
+  const { t } = useTranslation('auth')
   const { register, handleSubmit, formState: { errors } } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
   })
@@ -17,45 +19,45 @@ export function SignupForm({ onSubmit, isPending }: SignupFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <Input
-        label="Nome da loja"
-        placeholder="Minha Loja"
+        label={t('signup.storeName')}
+        placeholder={t('signup.storeNamePlaceholder')}
         error={errors.nomeFantasia?.message}
         {...register('nomeFantasia')}
       />
       <Input
-        label="CPF/CNPJ"
-        placeholder="000.000.000-00"
+        label={t('signup.document')}
+        placeholder={t('signup.documentPlaceholder')}
         error={errors.cpfCnpj?.message}
         {...register('cpfCnpj')}
       />
       <Input
-        label="Endereço"
-        placeholder="Rua Principal, 123 - Centro"
+        label={t('signup.address')}
+        placeholder={t('signup.addressPlaceholder')}
         error={errors.endereco?.message}
         {...register('endereco')}
       />
       <Input
-        label="Seu nome"
-        placeholder="Como você se chama"
+        label={t('signup.name')}
+        placeholder={t('signup.namePlaceholder')}
         error={errors.nome?.message}
         {...register('nome')}
       />
       <Input
-        label="E-mail"
+        label={t('email')}
         type="email"
         autoComplete="email"
         error={errors.email?.message}
         {...register('email')}
       />
       <Input
-        label="Senha"
+        label={t('password')}
         type="password"
         autoComplete="new-password"
         error={errors.senha?.message}
         {...register('senha')}
       />
       <Button type="submit" disabled={isPending} className="w-full justify-center">
-        {isPending ? 'Criando...' : 'Criar minha loja'}
+        {isPending ? t('signup.submitting') : t('signup.submit')}
       </Button>
     </form>
   )

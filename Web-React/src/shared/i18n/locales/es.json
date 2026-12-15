@@ -1,0 +1,52 @@
+{
+  "loading": "Cargando...",
+  "openMenu": "Abrir menú",
+  "ownerOnly": "Exclusivo del dueño de la tienda",
+  "preferences": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "table": {
+    "empty": "No se encontraron registros."
+  },
+  "confirmDelete": {
+    "title": "Confirmar eliminación",
+    "description": "Esta acción no se puede deshacer.",
+    "confirm": "Eliminar",
+    "cancel": "Cancelar",
+    "pending": "Eliminando..."
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "customers": "Clientes",
+    "products": "Productos",
+    "categories": "Categorías",
+    "stock": "Inventario",
+    "taxRules": "Reglas Fiscales",
+    "sales": "Ventas",
+    "finance": "Finanzas",
+    "accountsPayable": "Cuentas por Pagar",
+    "accountsReceivable": "Cuentas por Cobrar",
+    "paymentMethods": "Formas de Pago",
+    "paymentStatus": "Estados de Pago",
+    "timeClock": "Control de Asistencia",
+    "store": "Tienda",
+    "users": "Usuarios",
+    "myAccount": "Mi cuenta"
+  },
+  "apiErrors": {
+    "CURRENT_PASSWORD_INCORRECT": "La contraseña actual es incorrecta",
+    "CURRENT_PASSWORD_REQUIRED": "Para cambiar tu propia contraseña, introduce la contraseña actual",
+    "GUEST_PASSWORD_LOCKED": "La contraseña de la cuenta de invitado no se puede cambiar",
+    "USER_NOT_FOUND": "Usuario no encontrado",
+    "ROLE_NOT_FOUND": "Rol no encontrado",
+    "ROLE_IN_USE": "El rol está asignado a usuarios y no se puede eliminar",
+    "INVALID_ROLE": "Rol no válido",
+    "CANNOT_CHANGE_OWN_ROLES": "No puedes cambiar tus propios roles",
+    "INSUFFICIENT_PERMISSION": "No tienes permiso para esta acción",
+    "OWNER_ONLY": "Solo el dueño de la tienda puede realizar esta acción"
+  }
+}

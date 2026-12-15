@@ -5,19 +5,20 @@ export const TEMA_STORAGE_KEY = 'tema'
 
 const TEMAS: Tema[] = ['claro', 'escuro', 'sistema']
 
+export const TEMA_PADRAO: Tema = 'claro'
+
 export function lerTema(): Tema {
   try {
     const salvo = localStorage.getItem(TEMA_STORAGE_KEY)
-    return TEMAS.includes(salvo as Tema) ? (salvo as Tema) : 'sistema'
+    return TEMAS.includes(salvo as Tema) ? (salvo as Tema) : TEMA_PADRAO
   } catch {
-    return 'sistema'
+    return TEMA_PADRAO
   }
 }
 
 export function salvarTema(tema: Tema): void {
   try {
-    if (tema === 'sistema') localStorage.removeItem(TEMA_STORAGE_KEY)
-    else localStorage.setItem(TEMA_STORAGE_KEY, tema)
+    localStorage.setItem(TEMA_STORAGE_KEY, tema)
   } catch {
     return
   }

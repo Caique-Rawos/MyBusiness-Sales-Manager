@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Pencil, KeyRound, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Usuario } from './types'
 import type { PapelResumo } from '../papel/types'
 import { Card } from '../../../shared/components/ui/Card'
@@ -32,6 +33,7 @@ export function UsuarioTable({
   onRedefinirSenha,
   onDelete,
 }: UsuarioTableProps) {
+  const { t } = useTranslation('usuarios')
   const [editing, setEditing] = useState<Usuario | null>(null)
   const [selectedPapelIds, setSelectedPapelIds] = useState<number[]>([])
 
@@ -47,7 +49,7 @@ export function UsuarioTable({
   }
 
   return (
-    <Card title="Usuários da loja">
+    <Card title={t('usuario.tableTitle')}>
       {isLoading ? (
         <div className="flex justify-center py-8">
           <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -56,10 +58,10 @@ export function UsuarioTable({
         <Table>
           <Thead>
             <tr>
-              <Th>Nome</Th>
-              <Th>E-mail</Th>
-              <Th>Papéis</Th>
-              <Th className="whitespace-nowrap">Ações</Th>
+              <Th>{t('usuario.tableName')}</Th>
+              <Th>{t('usuario.tableEmail')}</Th>
+              <Th>{t('usuario.tableRoles')}</Th>
+              <Th className="whitespace-nowrap">{t('usuario.tableActions')}</Th>
             </tr>
           </Thead>
           <Tbody>
@@ -71,16 +73,16 @@ export function UsuarioTable({
                   <Td className="font-medium text-fg">
                     <div className="flex items-center gap-1.5">
                       {usuario.nome}
-                      {usuario.isOwner && <OwnerCrown title="Dono da loja" />}
+                      {usuario.isOwner && <OwnerCrown title={t('usuario.owner')} />}
                     </div>
                   </Td>
                   <Td>{usuario.email}</Td>
                   <Td>
                     <div className="flex flex-wrap gap-1">
                       {usuario.isOwner ? (
-                        <Badge color="#d97706">Acesso total</Badge>
+                        <Badge color="#d97706">{t('usuario.fullAccess')}</Badge>
                       ) : usuario.papeis.length === 0 ? (
-                        <span className="text-sm text-fg-faint">Sem papel</span>
+                        <span className="text-sm text-fg-faint">{t('usuario.noRole')}</span>
                       ) : (
                         usuario.papeis.map(papel => <Badge key={papel.id}>{papel.nome}</Badge>)
                       )}
@@ -90,7 +92,7 @@ export function UsuarioTable({
                     {!usuario.isOwner && (
                       <div className="flex gap-1">
                         {podeEditarPapeis(usuario) && (
-                          <Button size="sm" variant="ghost" onClick={() => openEdit(usuario)} title="Editar papéis">
+                          <Button size="sm" variant="ghost" onClick={() => openEdit(usuario)} title={t('usuario.editRoles')}>
                             <Pencil size={14} />
                           </Button>
                         )}
@@ -98,7 +100,7 @@ export function UsuarioTable({
                           size="sm"
                           variant="ghost"
                           onClick={() => onDelete(usuario)}
-                          title="Excluir"
+                          title={t('actions.delete')}
                           className="text-red-500 hover:text-red-700 dark:hover:text-red-400"
                         >
                           <Trash2 size={14} />
@@ -108,7 +110,7 @@ export function UsuarioTable({
                             size="sm"
                             variant="ghost"
                             onClick={() => onRedefinirSenha(usuario)}
-                            title="Redefinir senha"
+                            title={t('usuario.resetPassword')}
                             className="gap-1 ring-1 ring-inset ring-amber-300 bg-surface-muted hover:bg-surface-strong"
                           >
                             <KeyRound size={14} />
@@ -125,11 +127,11 @@ export function UsuarioTable({
         </Table>
       )}
 
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={`Papéis de ${editing?.nome}`}>
+      <Modal open={!!editing} onClose={() => setEditing(null)} title={t('usuario.rolesOf', { name: editing?.nome })}>
         <div className="space-y-4">
           <div className="flex flex-wrap gap-3">
             {papeis.length === 0 ? (
-              <span className="text-sm text-fg-faint">Nenhum papel cadastrado ainda.</span>
+              <span className="text-sm text-fg-faint">{t('usuario.noRoles')}</span>
             ) : (
               papeis.map(papel => (
                 <label key={papel.id} className="flex items-center gap-1.5 text-sm text-fg-secondary">
@@ -149,10 +151,10 @@ export function UsuarioTable({
           </div>
           <div className="flex gap-3">
             <Button className="flex-1" onClick={handleSave} disabled={isSaving}>
-              {isSaving ? 'Salvando...' : 'Salvar'}
+              {isSaving ? t('actions.saving') : t('actions.save')}
             </Button>
             <Button variant="secondary" className="flex-1" onClick={() => setEditing(null)}>
-              Cancelar
+              {t('actions.cancel')}
             </Button>
           </div>
         </div>

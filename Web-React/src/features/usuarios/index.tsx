@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { isAxiosError } from 'axios'
+import { useTranslation } from 'react-i18next'
+import { getApiErrorMessage } from '../../shared/lib/api-error'
 import { useAuth } from '../../shared/context/AuthContext'
 import { Tabs } from '../../shared/components/ui/Tabs'
 import { Modal } from '../../shared/components/ui/Modal'
@@ -24,20 +25,9 @@ import type { Usuario } from './usuario/types'
 import type { RedefinirSenhaFormData, UsuarioFormData } from './usuario/schemas'
 import type { PapelFormData } from './papel/schemas'
 
-function extractErrorMessage(error: unknown, fallback: string): string {
-  if (isAxiosError(error) && typeof error.response?.data?.message === 'string') {
-    return error.response.data.message
-  }
-  return fallback
-}
-
-const TABS = [
-  { value: 'usuarios', label: 'Usuários' },
-  { value: 'papeis', label: 'Papéis', icon: <OwnerCrown /> },
-]
-
 export function UsuariosPage() {
   const { user, hasPermission } = useAuth()
+  const { t } = useTranslation('usuarios')
   const isOwner = user?.isOwner ?? false
   const [activeTab, setActiveTab] = useState('usuarios')
   const [editingPapel, setEditingPapel] = useState<Papel | null>(null)
@@ -59,8 +49,8 @@ export function UsuariosPage() {
 
   function handleCreateUsuario(data: UsuarioFormData) {
     createUsuarioMutation.mutate(data, {
-      onSuccess: () => toast.success('Usuário cadastrado com sucesso!'),
-      onError: () => toast.error('Erro ao cadastrar usuário.'),
+      onSuccess: () => toast.success(t('usuario.created')),
+      onError: () => toast.error(t('usuario.createError')),
     })
   }
 
@@ -68,8 +58,8 @@ export function UsuariosPage() {
     updatePapeisMutation.mutate(
       { id: usuarioId, papelIds },
       {
-        onSuccess: () => toast.success('Papéis atualizados!'),
-        onError: error => toast.error(extractErrorMessage(error, 'Erro ao atualizar papéis.')),
+        onSuccess: () => toast.success(t('usuario.rolesUpdated')),
+        onError: error => toast.error(getApiErrorMessage(error, t('usuario.rolesUpdateError'))),
       },
     )
   }
@@ -80,10 +70,10 @@ export function UsuariosPage() {
       { id: redefinindoSenha.id, novaSenha },
       {
         onSuccess: () => {
-          toast.success('Senha redefinida!')
+          toast.success(t('usuario.passwordReset'))
           setRedefinindoSenha(null)
         },
-        onError: error => toast.error(extractErrorMessage(error, 'Erro ao redefinir a senha.')),
+        onError: error => toast.error(getApiErrorMessage(error, t('usuario.passwordResetError'))),
       },
     )
   }
@@ -92,11 +82,11 @@ export function UsuariosPage() {
     if (!deletingUsuario) return
     deleteUsuarioMutation.mutate(deletingUsuario.id, {
       onSuccess: () => {
-        toast.success('Usuário excluído!')
+        toast.success(t('usuario.deleted'))
         setDeletingUsuario(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir usuário.')
+        toast.error(t('usuario.deleteError'))
         setDeletingUsuario(null)
       },
     })
@@ -106,11 +96,11 @@ export function UsuariosPage() {
     if (!deletingPapel) return
     deletePapelMutation.mutate(deletingPapel.id, {
       onSuccess: () => {
-        toast.success('Papel excluído!')
+        toast.success(t('papel.deleted'))
         setDeletingPapel(null)
       },
       onError: error => {
-        toast.error(extractErrorMessage(error, 'Erro ao excluir papel.'))
+        toast.error(getApiErrorMessage(error, t('papel.deleteError')))
         setDeletingPapel(null)
       },
     })
@@ -121,17 +111,22 @@ export function UsuariosPage() {
       updatePapelMutation.mutate(
         { id: editingPapel.id, data },
         {
-          onSuccess: () => { toast.success('Papel atualizado!'); setEditingPapel(null) },
-          onError: error => toast.error(extractErrorMessage(error, 'Erro ao atualizar papel.')),
+          onSuccess: () => { toast.success(t('papel.updated')); setEditingPapel(null) },
+          onError: error => toast.error(getApiErrorMessage(error, t('papel.updateError'))),
         },
       )
     } else {
       createPapelMutation.mutate(data, {
-        onSuccess: () => toast.success('Papel criado!'),
-        onError: () => toast.error('Erro ao criar papel.'),
+        onSuccess: () => toast.success(t('papel.created')),
+        onError: () => toast.error(t('papel.createError')),
       })
     }
   }
+
+  const tabs = [
+    { value: 'usuarios', label: t('tabs.users') },
+    { value: 'papeis', label: t('tabs.roles'), icon: <OwnerCrown /> },
+  ]
 
   const canListUsuarios = hasPermission('usuario:listar')
   const canCreateUsuario = hasPermission('usuario:criar')
@@ -139,9 +134,9 @@ export function UsuariosPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">{isOwner ? 'Usuários e Papéis' : 'Usuários'}</h1>
+      <h1 className="text-2xl font-bold text-fg">{isOwner ? t('title') : t('titleUsersOnly')}</h1>
 
-      {isOwner && <Tabs tabs={TABS} value={activeTab} onChange={setActiveTab} />}
+      {isOwner && <Tabs tabs={tabs} value={activeTab} onChange={setActiveTab} />}
 
       {activeTab === 'usuarios' && (
         <div className="space-y-6">
@@ -192,7 +187,7 @@ export function UsuariosPage() {
       <Modal
         open={!!redefinindoSenha}
         onClose={() => setRedefinindoSenha(null)}
-        title={`Redefinir senha de ${redefinindoSenha?.nome}`}
+        title={t('usuario.resetPasswordOf', { name: redefinindoSenha?.nome })}
       >
         <RedefinirSenhaForm
           onSubmit={handleRedefinirSenha}
@@ -203,8 +198,8 @@ export function UsuariosPage() {
 
       <ConfirmModal
         open={!!deletingUsuario}
-        title={`Excluir "${deletingUsuario?.nome}"?`}
-        description="Esta ação não pode ser desfeita. O usuário perderá o acesso imediatamente."
+        title={t('usuario.deleteTitle', { name: deletingUsuario?.nome })}
+        description={t('usuario.deleteDescription')}
         isPending={deleteUsuarioMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeletingUsuario(null)}
@@ -212,8 +207,8 @@ export function UsuariosPage() {
 
       <ConfirmModal
         open={!!deletingPapel}
-        title={`Excluir "${deletingPapel?.nome}"?`}
-        description="Esta ação não pode ser desfeita. Não é possível excluir um papel atribuído a usuários."
+        title={t('papel.deleteTitle', { name: deletingPapel?.nome })}
+        description={t('papel.deleteDescription')}
         isPending={deletePapelMutation.isPending}
         onConfirm={handleConfirmDeletePapel}
         onCancel={() => setDeletingPapel(null)}

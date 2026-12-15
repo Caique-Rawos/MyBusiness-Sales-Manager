@@ -1,0 +1,48 @@
+{
+  "title": "My Store",
+  "form": {
+    "title": "Store Information",
+    "tradeName": "Trade name",
+    "tradeNamePlaceholder": "Trade name",
+    "document": "CPF/CNPJ",
+    "stateRegistration": "State registration",
+    "stateRegistrationPlaceholder": "State registration (IE)",
+    "address": "Address",
+    "addressPlaceholder": "Street, number, neighborhood, city",
+    "submit": "Save",
+    "update": "Update",
+    "saving": "Saving..."
+  },
+  "toast": {
+    "saved": "Store details saved!",
+    "saveError": "Could not save.",
+    "keyGenerated": "Key generated!",
+    "keyGenerateError": "Could not generate the key.",
+    "keyCopied": "Key copied!",
+    "keyCopyError": "Could not copy. Select the key and copy it manually."
+  },
+  "apiKey": {
+    "title": "External integration",
+    "description": "Key used by external devices to register badges, clock in and out, and count customers. It does not expire and must be sent in the <code>X-API-Key</code> header.",
+    "loadError": "Could not load the current key.",
+    "none": "No key generated.",
+    "active": "Active key: <code>{{prefix}}…</code>, created on {{date}}",
+    "copyWarning": "Copy the key now. For security reasons, it will not be shown again.",
+    "newKey": "New key",
+    "copy": "Copy",
+    "generating": "Generating...",
+    "generateNew": "Generate new key",
+    "generate": "Generate key"
+  },
+  "regenerate": {
+    "title": "Generate a new key?",
+    "description": "The current key will be revoked automatically and a new one will be created. Devices using the current key will stop working until they receive the new one.",
+    "confirm": "Revoke and generate",
+    "pending": "Generating..."
+  },
+  "validation": {
+    "tradeNameRequired": "Trade name is required",
+    "documentInvalid": "Invalid CPF/CNPJ",
+    "addressRequired": "Address is required"
+  }
+}

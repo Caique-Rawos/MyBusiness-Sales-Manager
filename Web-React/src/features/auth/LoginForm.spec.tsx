@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { LoginForm } from './LoginForm'
+import i18n from '../../shared/i18n'
 
 describe('LoginForm', () => {
   it('should validate email and senha', async () => {
@@ -32,5 +33,16 @@ describe('LoginForm', () => {
   it('should show a pending label and disable the button while submitting', () => {
     render(<LoginForm onSubmit={vi.fn()} isPending />)
     expect(screen.getByRole('button', { name: 'Entrando...' })).toBeDisabled()
+  })
+
+  it('should show labels and validation messages in the active language', async () => {
+    await i18n.changeLanguage('en')
+    render(<LoginForm onSubmit={vi.fn()} isPending={false} />)
+
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: '123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+
+    expect(await screen.findByText('Invalid email')).toBeInTheDocument()
+    expect(screen.getByText('Password must be at least 6 characters')).toBeInTheDocument()
   })
 })

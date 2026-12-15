@@ -1,0 +1,33 @@
+{
+  "title": "Mi cuenta",
+  "logout": "Cerrar sesión",
+  "guestNotice": "Estás usando la cuenta de invitado. La contraseña de esta cuenta no se puede cambiar.",
+  "changePassword": {
+    "title": "Cambiar contraseña",
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "newPlaceholder": "Mínimo 6 caracteres",
+    "confirm": "Confirmar nueva contraseña",
+    "sessionsNotice": "Se cerrarán tus sesiones en otros dispositivos.",
+    "submit": "Cambiar contraseña",
+    "submitting": "Guardando...",
+    "success": "¡Contraseña cambiada!",
+    "error": "No se pudo cambiar la contraseña."
+  },
+  "validation": {
+    "currentRequired": "Introduce la contraseña actual",
+    "newMin": "La contraseña debe tener al menos 6 caracteres",
+    "mismatch": "Las contraseñas no coinciden"
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "description": "Con \"Sistema\", el tema sigue la configuración de tu computadora o celular.",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Idioma usado en todo el sistema en este navegador."
+  }
+}

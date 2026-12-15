@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Menu } from 'lucide-react'
 import { Outlet } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Sidebar } from './Sidebar'
 
 export function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const { t } = useTranslation()
 
   return (
     <div className="flex min-h-screen bg-page">
@@ -14,7 +16,7 @@ export function Layout() {
           <button
             onClick={() => setSidebarOpen(true)}
             className="rounded-lg p-2 text-fg-muted hover:bg-surface-muted"
-            aria-label="Abrir menu"
+            aria-label={t('openMenu')}
           >
             <Menu size={22} />
           </button>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../../shared/i18n'
 import { produtoSchema } from './schemas'
 
 describe('produtoSchema', () => {
@@ -22,18 +23,18 @@ describe('produtoSchema', () => {
   it('should require descricao', () => {
     const result = produtoSchema.safeParse({ ...valid, descricao: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Descrição é obrigatória')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Descrição é obrigatória')
   })
 
   it('should require idCategoria', () => {
     const result = produtoSchema.safeParse({ ...valid, idCategoria: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Categoria é obrigatória')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Categoria é obrigatória')
   })
 
   it('should require idRegraFiscal', () => {
     const result = produtoSchema.safeParse({ ...valid, idRegraFiscal: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Regra fiscal é obrigatória')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Regra fiscal é obrigatória')
   })
 })

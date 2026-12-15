@@ -9,7 +9,7 @@
     <script>
       try {
         var tema = localStorage.getItem('tema')
-        if (tema === 'escuro' || (tema !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (tema === 'escuro' || (tema === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark')
         }
       } catch (e) {}

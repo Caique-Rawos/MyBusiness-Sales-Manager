@@ -1,12 +1,12 @@
 import { z } from 'zod'
 
 export const regraFiscalSchema = z.object({
-  descricao: z.string().min(1, 'Descrição é obrigatória'),
-  ncm: z.string().min(1, 'NCM é obrigatório'),
-  icms: z.string().min(1, 'ICMS é obrigatório'),
-  pis: z.string().min(1, 'PIS é obrigatório'),
-  cofins: z.string().min(1, 'COFINS é obrigatório'),
-  ipi: z.string().min(1, 'IPI é obrigatório'),
+  descricao: z.string().min(1, 'produtos:validation.descriptionRequired'),
+  ncm: z.string().min(1, 'produtos:regraFiscal.validation.ncmRequired'),
+  icms: z.string().min(1, 'produtos:regraFiscal.validation.icmsRequired'),
+  pis: z.string().min(1, 'produtos:regraFiscal.validation.pisRequired'),
+  cofins: z.string().min(1, 'produtos:regraFiscal.validation.cofinsRequired'),
+  ipi: z.string().min(1, 'produtos:regraFiscal.validation.ipiRequired'),
 })
 
 export type RegraFiscalFormData = z.infer<typeof regraFiscalSchema>

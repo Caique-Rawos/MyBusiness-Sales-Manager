@@ -6,15 +6,16 @@ A pasta `memory/` na raiz deste diretório contém o histórico de decisões, pa
 
 ## Stack
 
-- **Vite** + **React 18** + **TypeScript**
+- **Vite** + **React 19** + **TypeScript**
 - **Tailwind CSS v4** (plugin nativo Vite, sem tailwind.config.js)
-- **React Router v6** (SPA)
+- **React Router v7** (SPA)
 - **TanStack Query v5** (server state, cache, loading states)
 - **React Hook Form** + **Zod** (formulários e validação)
 - **Axios** (HTTP client)
 - **react-hot-toast** (notificações)
-- **react-chartjs-2** + **chart.js** (gráficos)
+- **Recharts** (gráficos)
 - **lucide-react** (ícones)
+- **i18next** + **react-i18next** (traduções: pt-BR, en, es)
 
 ## API
 
@@ -192,6 +193,46 @@ import { ClientesPage } from '../features/clientes'
 // ❌ Errado — importa arquivo interno da feature
 import { ClientesPage } from '../features/clientes/ClientesPage'
 ```
+
+### 7. Todo texto visível passa pelo i18n
+
+O app tem três idiomas: **português (`pt-BR`, padrão), inglês (`en`) e espanhol (`es`)**, com **i18next + react-i18next**. Sem escolha salva, o app abre **sempre em português**, independente do idioma do navegador. A escolha fica salva no navegador (`localStorage.idioma`).
+
+**Onde o usuário escolhe idioma e tema:** em "Minha conta" (cards "Idioma" e "Aparência") e, antes de entrar, no canto superior direito do login e do cadastro (`shared/components/layout/PreferenciasRapidas.tsx`). A sidebar não tem esses controles.
+
+- **Onde ficam as traduções:** texto compartilhado em `src/shared/i18n/locales/{pt-BR,en,es}.json` (namespace `common`); texto de uma feature em `src/features/<feature>/locales/{pt-BR,en,es}.json` (namespace = nome da pasta da feature). Os arquivos são carregados automaticamente por `import.meta.glob`, sem registro manual.
+- **No componente:** `const { t } = useTranslation('<feature>')` e `t('chave')`. Nada de texto fixo em JSX, `label`, `placeholder`, `title`, toast ou `aria-label`.
+- **Validação (Zod):** a mensagem do schema é a chave com namespace, ex.: `z.string().email('auth:validation.emailInvalid')`. `Input` e `Select` traduzem o `error` sozinhos.
+- **Os três idiomas sempre juntos:** toda chave nova vai nos três arquivos. O teste `src/shared/i18n/i18n.spec.ts` falha se algum idioma tiver chaves diferentes do `pt-BR`.
+- **Testes rodam em português** (`src/test/setup.ts` força `pt-BR` antes de cada teste), então as asserções continuam com o texto em português.
+- **Nomes de idioma** no seletor ficam sempre no próprio idioma ("Português", "English", "Español").
+- **Datas e números seguem o idioma:** `formatCurrency` e `formatDate` (`shared/lib/utils.ts`) já usam o idioma ativo. Em outras formatações (`toLocaleDateString`, `Intl`...), usar `i18n.language`, nunca `'pt-BR'` fixo. A moeda continua sempre **BRL**, em qualquer idioma.
+- **Não traduzir:** marca (MyBusiness Sales Manager), dados do usuário e o cupom fiscal (documento fiscal brasileiro, sempre em português).
+
+### 8. Cores pelo tema (modo claro/escuro)
+
+O app tem modo **claro (padrão)**, **escuro** e **sistema** (segue o sistema operacional). Sem escolha salva, abre sempre no claro. A escolha fica em `localStorage.tema`; `ThemeProvider` (`shared/context/ThemeContext.tsx`) aplica a classe `dark` no `<html>`, e um script em `index.html` faz isso antes do React para não piscar branco.
+
+- **Não usar cinzas/branco fixos** (`bg-white`, `text-gray-900`, `border-gray-200`...). Usar as cores por função definidas em `src/index.css`, que já trocam no escuro:
+
+| Uso | Classe |
+|---|---|
+| Fundo da página | `bg-page` |
+| Cards, tabelas, inputs | `bg-surface` (`-subtle`, `-muted`, `-strong`, `-stronger` para variações) |
+| Texto principal / secundário | `text-fg`, `text-fg-soft`, `text-fg-secondary`, `text-fg-muted`, `text-fg-faint` |
+| Bordas | `border-line` (`-subtle`, `-strong`, `-stronger`) |
+
+- Cores de destaque com fundo claro (ex.: `bg-amber-50`, `bg-red-100`) precisam de uma variante `dark:` (ex.: `dark:bg-amber-500/10`).
+- **Exceções:** a sidebar é escura nos dois modos (cinzas fixos) e o cupom fiscal é sempre branco com texto preto (papel).
+
+### 9. Erro da API é traduzido pelo código, nunca exibido cru
+
+O app é traduzido (português, inglês e espanhol). Quando o backend manda uma mensagem que pode aparecer para o usuário, ela vem com um código: `{ code, message }`. O `message` é sempre em inglês e serve só de fallback/log.
+
+- Exibir com `getApiErrorMessage(error, t('mensagemGenerica'))` (`src/shared/lib/api-error.ts`): traduz `apiErrors.<CODIGO>` (namespace `common`) e, sem código conhecido, usa a mensagem genérica da própria tela.
+- Nunca mostrar `error.response.data.message` diretamente.
+- Lista de códigos: `../Api/src/shared/errors/user-error.ts` (`USER_ERRORS`). Código novo lá exige a tradução nos três idiomas aqui.
+- Se uma tela passar a exibir uma mensagem da API que hoje não exibe (ex.: os 409 de exclusão com vínculo), o backend precisa criar o código antes.
 
 ## Agrupamento de Features (decisão de design)
 

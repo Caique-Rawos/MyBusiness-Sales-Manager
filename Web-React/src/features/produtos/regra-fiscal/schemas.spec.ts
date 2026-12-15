@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../../shared/i18n'
 import { regraFiscalSchema } from './schemas'
 
 describe('regraFiscalSchema', () => {
@@ -18,6 +19,6 @@ describe('regraFiscalSchema', () => {
   ])('should require %s', (field, message) => {
     const result = regraFiscalSchema.safeParse({ ...valid, [field]: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe(message)
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe(message)
   })
 })

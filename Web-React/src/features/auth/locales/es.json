@@ -1,0 +1,38 @@
+{
+  "email": "Correo electrónico",
+  "password": "Contraseña",
+  "login": {
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "guest": "Entrar como invitado",
+    "guestPending": "Entrando como invitado...",
+    "noStore": "¿Todavía no tienes una tienda?",
+    "createStore": "Crear mi tienda",
+    "invalidCredentials": "Correo electrónico o contraseña no válidos.",
+    "guestError": "No se pudo entrar como invitado."
+  },
+  "signup": {
+    "title": "Crear mi tienda",
+    "storeName": "Nombre de la tienda",
+    "storeNamePlaceholder": "Mi Tienda",
+    "document": "CPF/CNPJ",
+    "documentPlaceholder": "000.000.000-00",
+    "address": "Dirección",
+    "addressPlaceholder": "Calle Principal, 123 - Centro",
+    "name": "Tu nombre",
+    "namePlaceholder": "¿Cómo te llamas?",
+    "submit": "Crear mi tienda",
+    "submitting": "Creando...",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "login": "Entrar",
+    "error": "No se pudo crear tu tienda. Revisa los datos e inténtalo de nuevo."
+  },
+  "validation": {
+    "emailInvalid": "Correo electrónico no válido",
+    "passwordMin": "La contraseña debe tener al menos 6 caracteres",
+    "storeNameRequired": "El nombre de la tienda es obligatorio",
+    "documentInvalid": "CPF/CNPJ no válido",
+    "addressRequired": "La dirección es obligatoria",
+    "nameRequired": "Tu nombre es obligatorio"
+  }
+}

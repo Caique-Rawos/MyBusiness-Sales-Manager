@@ -9,8 +9,8 @@ describe('theme', () => {
   })
 
   describe('lerTema', () => {
-    it('should default to sistema when nothing is saved', () => {
-      expect(lerTema()).toBe('sistema')
+    it('should default to claro when nothing is saved', () => {
+      expect(lerTema()).toBe('claro')
     })
 
     it('should return the saved theme', () => {
@@ -20,20 +20,16 @@ describe('theme', () => {
 
     it('should ignore an invalid saved value', () => {
       localStorage.setItem(TEMA_STORAGE_KEY, 'roxo')
-      expect(lerTema()).toBe('sistema')
+      expect(lerTema()).toBe('claro')
     })
   })
 
   describe('salvarTema', () => {
-    it('should save claro and escuro', () => {
-      salvarTema('claro')
-      expect(localStorage.getItem(TEMA_STORAGE_KEY)).toBe('claro')
-    })
-
-    it('should remove the saved value for sistema', () => {
-      localStorage.setItem(TEMA_STORAGE_KEY, 'escuro')
+    it('should save every choice, including sistema', () => {
+      salvarTema('escuro')
+      expect(localStorage.getItem(TEMA_STORAGE_KEY)).toBe('escuro')
       salvarTema('sistema')
-      expect(localStorage.getItem(TEMA_STORAGE_KEY)).toBeNull()
+      expect(localStorage.getItem(TEMA_STORAGE_KEY)).toBe('sistema')
     })
   })
 

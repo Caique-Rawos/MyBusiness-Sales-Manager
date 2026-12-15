@@ -1,0 +1,19 @@
+{
+  "title": "Time Clock",
+  "filters": "Filters",
+  "employee": "Employee",
+  "loadingEmployees": "Loading employees...",
+  "noEmployees": "No employees registered",
+  "selectEmployee": "Select an employee",
+  "loadEmployeesError": "Could not load the employees.",
+  "registerEmployee": "Register an employee to view records.",
+  "selectEmployeeToView": "Select an employee to view records.",
+  "loadPunchesError": "Could not load the time records.",
+  "loading": "Loading",
+  "weekOf": "Week of",
+  "weekRange": "{{start}} to {{end}}",
+  "lastDaysNotice": "Showing the time records from the last 7 days.",
+  "punches": "Time records",
+  "clockIn": "Clock in",
+  "clockOut": "Clock out"
+}

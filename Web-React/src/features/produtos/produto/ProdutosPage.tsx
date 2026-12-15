@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useProdutos, useCreateProduto, useUpdateProduto, useDeleteProduto } from './hooks'
 import { useCategorias, useCreateCategoria } from '../categoria/hooks'
 import { useRegrasFiscais } from '../regra-fiscal/hooks'
@@ -10,6 +11,7 @@ import type { Produto } from './types'
 import type { ProdutoFormData } from './schemas'
 
 export function ProdutosPage() {
+  const { t } = useTranslation('produtos')
   const [editing, setEditing] = useState<Produto | null>(null)
   const [deleting, setDeleting] = useState<Produto | null>(null)
 
@@ -42,14 +44,14 @@ export function ProdutosPage() {
       updateMutation.mutate(
         { id: editing.id, data: payload },
         {
-          onSuccess: () => { toast.success('Produto atualizado!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar produto.'),
+          onSuccess: () => { toast.success(t('produto.toast.updated')); setEditing(null) },
+          onError: () => toast.error(t('produto.toast.updateError')),
         },
       )
     } else {
       createMutation.mutate(buildPayload(data), {
-        onSuccess: () => toast.success('Produto cadastrado!'),
-        onError: () => toast.error('Erro ao cadastrar produto.'),
+        onSuccess: () => toast.success(t('produto.toast.created')),
+        onError: () => toast.error(t('produto.toast.createError')),
       })
     }
   }
@@ -63,12 +65,12 @@ export function ProdutosPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Produto excluído!')
+        toast.success(t('produto.toast.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir produto.')
+        toast.error(t('produto.toast.deleteError'))
         setDeleting(null)
       },
     })
@@ -78,15 +80,15 @@ export function ProdutosPage() {
     createCategoriaMutation.mutate(
       { descricao },
       {
-        onSuccess: (data) => { toast.success('Categoria criada!'); onSuccess(data.id) },
-        onError: () => toast.error('Erro ao criar categoria.'),
+        onSuccess: (data) => { toast.success(t('produto.toast.categoryCreated')); onSuccess(data.id) },
+        onError: () => toast.error(t('produto.toast.categoryCreateError')),
       },
     )
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Produtos</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('produto.title')}</h1>
       <ProdutoForm
         editing={editing}
         categorias={categorias}
@@ -104,8 +106,8 @@ export function ProdutosPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.descricao}"?`}
-        description="Esta ação não pode ser desfeita. O produto será removido permanentemente."
+        title={t('deleteTitle', { name: deleting?.descricao })}
+        description={t('produto.deleteDescription')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

@@ -1,0 +1,52 @@
+{
+  "loading": "Carregando...",
+  "openMenu": "Abrir menu",
+  "ownerOnly": "Exclusivo do dono da loja",
+  "preferences": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "table": {
+    "empty": "Nenhum registro encontrado."
+  },
+  "confirmDelete": {
+    "title": "Confirmar exclusão",
+    "description": "Esta ação não pode ser desfeita.",
+    "confirm": "Excluir",
+    "cancel": "Cancelar",
+    "pending": "Excluindo..."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Clientes",
+    "products": "Produtos",
+    "categories": "Categorias",
+    "stock": "Estoque",
+    "taxRules": "Regras Fiscais",
+    "sales": "Vendas",
+    "finance": "Financeiro",
+    "accountsPayable": "Contas a Pagar",
+    "accountsReceivable": "Contas a Receber",
+    "paymentMethods": "Formas de Pagamento",
+    "paymentStatus": "Status de Pagamento",
+    "timeClock": "Controle de Ponto",
+    "store": "Loja",
+    "users": "Usuários",
+    "myAccount": "Minha conta"
+  },
+  "apiErrors": {
+    "CURRENT_PASSWORD_INCORRECT": "Senha atual incorreta",
+    "CURRENT_PASSWORD_REQUIRED": "Para alterar a própria senha, informe a senha atual",
+    "GUEST_PASSWORD_LOCKED": "A senha da conta de convidado não pode ser alterada",
+    "USER_NOT_FOUND": "Usuário não encontrado",
+    "ROLE_NOT_FOUND": "Papel não encontrado",
+    "ROLE_IN_USE": "Papel está atribuído a usuários e não pode ser removido",
+    "INVALID_ROLE": "Papel inválido",
+    "CANNOT_CHANGE_OWN_ROLES": "Não é possível alterar seus próprios papéis",
+    "INSUFFICIENT_PERMISSION": "Permissão insuficiente para esta ação",
+    "OWNER_ONLY": "Apenas o dono da loja pode realizar esta ação"
+  }
+}

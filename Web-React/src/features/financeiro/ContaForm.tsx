@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { contaSchema, type ContaFormData } from './schemas'
 import type { Pagamento } from './pagamento/types'
 import type { StatusPagamento } from './status-pagamento/types'
@@ -22,6 +23,7 @@ interface ContaFormProps {
 }
 
 export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPending, editing, onNew }: ContaFormProps) {
+  const { t } = useTranslation('financeiro')
   const { register, handleSubmit, reset, formState: { errors } } = useForm<ContaFormData>({
     resolver: zodResolver(contaSchema),
   })
@@ -58,17 +60,17 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
   }
 
   return (
-    <Card title={editing ? `Editando: ${editing.descricao}` : title}>
+    <Card title={editing ? t('common.editing', { name: editing.descricao }) : title}>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
-            label="Descrição"
-            placeholder="Descrição da conta"
+            label={t('common.description')}
+            placeholder={t('conta.form.descriptionPlaceholder')}
             error={errors.descricao?.message}
             {...register('descricao')}
           />
           <Input
-            label="Data de Vencimento"
+            label={t('conta.form.dueDate')}
             type="date"
             error={errors.dataVencimento?.message}
             {...register('dataVencimento')}
@@ -77,39 +79,39 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <Input
-              label="Valor Total"
+              label={t('conta.form.totalAmount')}
               type="number"
               step="0.01"
-              placeholder="0,00"
+              placeholder={t('conta.form.amountPlaceholder')}
               error={errors.valorTotal?.message}
               readOnly={valorTotalBloqueado}
               className={valorTotalBloqueado ? 'bg-surface-muted cursor-not-allowed' : ''}
               {...register('valorTotal')}
             />
             {valorTotalBloqueado && (
-              <p className="mt-1 text-xs text-fg-muted">Gerenciado automaticamente pela venda vinculada.</p>
+              <p className="mt-1 text-xs text-fg-muted">{t('conta.form.totalAmountLocked')}</p>
             )}
           </div>
           <Input
-            label="Valor Pago"
+            label={t('conta.form.paidAmount')}
             type="number"
             step="0.01"
-            placeholder="0,00"
+            placeholder={t('conta.form.amountPlaceholder')}
             error={errors.valorPago?.message}
             {...register('valorPago')}
           />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select
-            label="Forma de Pagamento"
-            placeholder="Selecione..."
+            label={t('conta.form.paymentMethod')}
+            placeholder={t('conta.form.selectPlaceholder')}
             options={formasPagamento.map(p => ({ value: p.id, label: p.descricao }))}
             error={errors.idPagamento?.message}
             {...register('idPagamento')}
           />
           <Select
-            label="Status de Pagamento"
-            placeholder="Selecione..."
+            label={t('conta.form.paymentStatus')}
+            placeholder={t('conta.form.selectPlaceholder')}
             options={statusList.map(s => ({ value: s.id, label: s.descricao }))}
             error={errors.idStatusPagamento?.message}
             {...register('idStatusPagamento')}
@@ -117,10 +119,10 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
         </div>
         <div className="flex gap-3">
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Salvando...' : editing ? 'Atualizar' : 'Cadastrar'}
+            {isPending ? t('common.saving') : editing ? t('common.update') : t('common.create')}
           </Button>
           {editing && onNew && (
-            <Button type="button" variant="secondary" onClick={onNew}>Novo</Button>
+            <Button type="button" variant="secondary" onClick={onNew}>{t('common.new')}</Button>
           )}
         </div>
       </form>

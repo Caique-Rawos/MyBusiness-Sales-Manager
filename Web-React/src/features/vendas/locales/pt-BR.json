@@ -1,0 +1,122 @@
+{
+  "venda": {
+    "title": "Vendas",
+    "created": "Venda cadastrada!",
+    "createError": "Erro ao cadastrar venda.",
+    "deleted": "Venda excluída!",
+    "deleteError": "Erro ao excluir venda.",
+    "deleteTitle": "Excluir venda #{{id}}?",
+    "deleteDescription": "Os itens e a conta a receber vinculados serão removidos automaticamente.",
+    "form": {
+      "title": "Nova Venda",
+      "customer": "Cliente",
+      "customerPlaceholder": "Selecione um cliente...",
+      "date": "Data da Venda",
+      "total": "Valor Total",
+      "totalPlaceholder": "0,00",
+      "submit": "Cadastrar",
+      "submitting": "Cadastrando...",
+      "report": "Relatório"
+    },
+    "table": {
+      "title": "Vendas",
+      "code": "Código",
+      "customer": "Cliente",
+      "total": "Valor Total",
+      "date": "Data",
+      "actions": "Ações",
+      "items": "Itens",
+      "manageItems": "Gerenciar itens",
+      "viewReceipt": "Ver cupom fiscal",
+      "delete": "Excluir venda"
+    },
+    "reportModal": {
+      "title": "Gerar Relatório",
+      "startDate": "Data Início",
+      "endDate": "Data Final",
+      "type": "Tipo de Relatório",
+      "typeSales": "Relatório de Venda",
+      "typeCustomer": "Por Cliente",
+      "typeDate": "Por Data",
+      "cancel": "Cancelar",
+      "generate": "Gerar"
+    },
+    "validation": {
+      "customerRequired": "Selecione um cliente",
+      "dateRequired": "Data é obrigatória"
+    }
+  },
+  "vendaItem": {
+    "title": "Itens da Venda #{{id}}",
+    "back": "Voltar",
+    "added": "Item adicionado!",
+    "addError": "Erro ao adicionar item.",
+    "removed": "Item removido!",
+    "removeError": "Erro ao remover item.",
+    "removeTitle": "Remover item da venda?",
+    "removeDescription": "\"{{name}}\" será removido. O estoque será estornado automaticamente.",
+    "thisItem": "Este item",
+    "remove": "Remover",
+    "form": {
+      "title": "Novo Item",
+      "saleCode": "Código da Venda",
+      "product": "Produto",
+      "productPlaceholder": "Selecione um produto...",
+      "salePrice": "Valor Venda",
+      "unitDiscount": "Desconto Unit.",
+      "quantity": "Quantidade",
+      "subtotal": "Sub Total",
+      "amountPlaceholder": "0,00",
+      "submit": "Adicionar Item",
+      "submitting": "Adicionando..."
+    },
+    "table": {
+      "title": "Itens da Venda",
+      "code": "Código",
+      "product": "Produto",
+      "unitPrice": "Valor Unit.",
+      "unitDiscount": "Desconto Unit.",
+      "quantity": "Quantidade",
+      "subtotal": "Sub Total",
+      "actions": "Ações",
+      "delete": "Excluir"
+    },
+    "validation": {
+      "productRequired": "Selecione um produto",
+      "quantityRequired": "Quantidade é obrigatória"
+    }
+  },
+  "cupom": {
+    "back": "Voltar",
+    "print": "Imprimir",
+    "noItems": "Nenhum item encontrado nessa venda.",
+    "noStore": "Dados da loja não cadastrados.",
+    "loadError": "Erro ao carregar o cupom fiscal."
+  },
+  "relatorios": {
+    "print": "Imprimir",
+    "empty": "Nenhuma venda no período.",
+    "periodTotal": "Total do período: {{total}}",
+    "grandTotal": "Total geral: {{total}}",
+    "sales": {
+      "title": "Relatório de Vendas — {{start}} a {{end}}"
+    },
+    "customer": {
+      "title": "Relatório por Cliente — {{start}} a {{end}}",
+      "summary": "Resumo por Cliente"
+    },
+    "date": {
+      "title": "Relatório por Data — {{start}} a {{end}}",
+      "summary": "Resumo por Data"
+    },
+    "columns": {
+      "code": "Código",
+      "customer": "Cliente",
+      "totalValue": "Valor Total",
+      "date": "Data",
+      "salesCount": "Qtd. Vendas",
+      "customersCount": "Qtd. Clientes",
+      "total": "Total"
+    }
+  }
+}

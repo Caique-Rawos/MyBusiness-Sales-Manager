@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileText } from 'lucide-react'
@@ -16,6 +17,7 @@ interface VendaFormProps {
 }
 
 export function VendaForm({ clientes, onSubmit, isPending, onRelatorio }: VendaFormProps) {
+  const { t } = useTranslation('vendas')
   const { register, handleSubmit, reset, formState: { errors } } = useForm<VendaFormData>({
     resolver: zodResolver(vendaSchema),
   })
@@ -26,31 +28,31 @@ export function VendaForm({ clientes, onSubmit, isPending, onRelatorio }: VendaF
   }
 
   return (
-    <Card title="Nova Venda">
+    <Card title={t('venda.form.title')}>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Select
-            label="Cliente"
-            placeholder="Selecione um cliente..."
+            label={t('venda.form.customer')}
+            placeholder={t('venda.form.customerPlaceholder')}
             options={clientes.map(c => ({ value: c.id, label: c.nome }))}
             error={errors.selecionarCliente?.message}
             {...register('selecionarCliente')}
           />
           <Input
-            label="Data da Venda"
+            label={t('venda.form.date')}
             type="date"
             error={errors.dataVenda?.message}
             {...register('dataVenda')}
           />
-          <Input label="Valor Total" value="0,00" readOnly />
+          <Input label={t('venda.form.total')} value={t('venda.form.totalPlaceholder')} readOnly />
         </div>
         <div className="flex gap-3">
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Cadastrando...' : 'Cadastrar'}
+            {isPending ? t('venda.form.submitting') : t('venda.form.submit')}
           </Button>
           <Button type="button" variant="secondary" onClick={onRelatorio}>
             <FileText size={16} />
-            Relatório
+            {t('venda.form.report')}
           </Button>
         </div>
       </form>

@@ -92,11 +92,11 @@ describe('UsuariosPage', () => {
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Papel criado!'))
   })
 
-  it('should extract the backend error message when deleting a papel in use fails', async () => {
+  it('should translate the backend error code when deleting a papel in use fails', async () => {
     mockAuth(() => true)
     const axiosError = new AxiosError('Request failed')
     axiosError.response = {
-      data: { message: 'Papel está atribuído a usuários e não pode ser removido' },
+      data: { code: 'ROLE_IN_USE', message: 'Role is assigned to users and cannot be removed' },
       status: 409,
       statusText: 'Conflict',
       headers: {},

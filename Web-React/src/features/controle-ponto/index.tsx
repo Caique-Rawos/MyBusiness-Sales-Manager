@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useFuncionarios, usePontos } from './hooks'
 import { montarSemana } from './semana'
 import { PontoCalendario } from './PontoCalendario'
@@ -6,6 +7,7 @@ import { Card } from '../../shared/components/ui/Card'
 import Select from '../../shared/components/ui/Select'
 
 export function ControlePontoPage() {
+  const { t, i18n } = useTranslation('controle-ponto')
   const [idCracha, setIdCracha] = useState<number>()
 
   const funcionarios = useFuncionarios()
@@ -16,30 +18,30 @@ export function ControlePontoPage() {
   const dias = pontos.data && montarSemana(pontos.data)
 
   function getPlaceholder() {
-    if (funcionarios.isLoading) return 'Carregando funcionários...'
-    if (semFuncionarios) return 'Nenhum funcionário cadastrado'
-    return 'Selecione um funcionário'
+    if (funcionarios.isLoading) return t('loadingEmployees')
+    if (semFuncionarios) return t('noEmployees')
+    return t('selectEmployee')
   }
 
   function renderConteudo() {
     if (funcionarios.isError) {
-      return <p className="text-sm text-red-600">Não foi possível carregar os funcionários.</p>
+      return <p className="text-sm text-red-600">{t('loadEmployeesError')}</p>
     }
     if (semFuncionarios) {
-      return <p className="text-sm text-fg-muted">Cadastre um funcionário para consultar.</p>
+      return <p className="text-sm text-fg-muted">{t('registerEmployee')}</p>
     }
     if (idCracha === undefined) {
-      return <p className="text-sm text-fg-muted">Selecione um funcionário para consultar.</p>
+      return <p className="text-sm text-fg-muted">{t('selectEmployeeToView')}</p>
     }
     if (pontos.isError) {
-      return <p className="text-sm text-red-600">Não foi possível carregar os registros de ponto.</p>
+      return <p className="text-sm text-red-600">{t('loadPunchesError')}</p>
     }
     if (!dias) {
       return (
         <div className="flex justify-center py-8">
           <div
             role="status"
-            aria-label="Carregando"
+            aria-label={t('loading')}
             className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"
           />
         </div>
@@ -48,23 +50,26 @@ export function ControlePontoPage() {
     return (
       <div className="space-y-4">
         <p className="text-sm text-fg-soft">
-          <strong>Semana de</strong> {dias[0].data.toLocaleDateString('pt-BR')} a{' '}
-          {dias[dias.length - 1].data.toLocaleDateString('pt-BR')}
+          <strong>{t('weekOf')}</strong>{' '}
+          {t('weekRange', {
+            start: dias[0].data.toLocaleDateString(i18n.language),
+            end: dias[dias.length - 1].data.toLocaleDateString(i18n.language),
+          })}
         </p>
         <PontoCalendario dias={dias} />
-        <p className="text-sm text-fg-muted">Exibindo as marcações registradas nos últimos 7 dias.</p>
+        <p className="text-sm text-fg-muted">{t('lastDaysNotice')}</p>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Controle de Ponto</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('title')}</h1>
 
-      <Card title="Filtros">
+      <Card title={t('filters')}>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Select
-            label="Funcionário"
+            label={t('employee')}
             placeholder={getPlaceholder()}
             options={listaFuncionarios.map(f => ({ value: f.id, label: f.nome }))}
             value={idCracha ?? ''}
@@ -74,7 +79,7 @@ export function ControlePontoPage() {
         </div>
       </Card>
 
-      <Card title="Marcações">{renderConteudo()}</Card>
+      <Card title={t('punches')}>{renderConteudo()}</Card>
     </div>
   )
 }

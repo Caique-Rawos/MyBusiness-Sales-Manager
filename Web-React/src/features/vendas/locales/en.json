@@ -1,0 +1,122 @@
+{
+  "venda": {
+    "title": "Sales",
+    "created": "Sale created!",
+    "createError": "Error creating sale.",
+    "deleted": "Sale deleted!",
+    "deleteError": "Error deleting sale.",
+    "deleteTitle": "Delete sale #{{id}}?",
+    "deleteDescription": "The linked items and account receivable will be removed automatically.",
+    "form": {
+      "title": "New Sale",
+      "customer": "Customer",
+      "customerPlaceholder": "Select a customer...",
+      "date": "Sale Date",
+      "total": "Total Amount",
+      "totalPlaceholder": "0.00",
+      "submit": "Create",
+      "submitting": "Creating...",
+      "report": "Report"
+    },
+    "table": {
+      "title": "Sales",
+      "code": "Code",
+      "customer": "Customer",
+      "total": "Total Amount",
+      "date": "Date",
+      "actions": "Actions",
+      "items": "Items",
+      "manageItems": "Manage items",
+      "viewReceipt": "View receipt",
+      "delete": "Delete sale"
+    },
+    "reportModal": {
+      "title": "Generate Report",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "type": "Report Type",
+      "typeSales": "Sales Report",
+      "typeCustomer": "By Customer",
+      "typeDate": "By Date",
+      "cancel": "Cancel",
+      "generate": "Generate"
+    },
+    "validation": {
+      "customerRequired": "Select a customer",
+      "dateRequired": "Date is required"
+    }
+  },
+  "vendaItem": {
+    "title": "Sale #{{id}} Items",
+    "back": "Back",
+    "added": "Item added!",
+    "addError": "Error adding item.",
+    "removed": "Item removed!",
+    "removeError": "Error removing item.",
+    "removeTitle": "Remove item from sale?",
+    "removeDescription": "\"{{name}}\" will be removed. The stock will be restored automatically.",
+    "thisItem": "This item",
+    "remove": "Remove",
+    "form": {
+      "title": "New Item",
+      "saleCode": "Sale Code",
+      "product": "Product",
+      "productPlaceholder": "Select a product...",
+      "salePrice": "Sale Price",
+      "unitDiscount": "Unit Discount",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "amountPlaceholder": "0.00",
+      "submit": "Add Item",
+      "submitting": "Adding..."
+    },
+    "table": {
+      "title": "Sale Items",
+      "code": "Code",
+      "product": "Product",
+      "unitPrice": "Unit Price",
+      "unitDiscount": "Unit Discount",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "actions": "Actions",
+      "delete": "Delete"
+    },
+    "validation": {
+      "productRequired": "Select a product",
+      "quantityRequired": "Quantity is required"
+    }
+  },
+  "cupom": {
+    "back": "Back",
+    "print": "Print",
+    "noItems": "No items found for this sale.",
+    "noStore": "Store details not registered.",
+    "loadError": "Error loading the receipt."
+  },
+  "relatorios": {
+    "print": "Print",
+    "empty": "No sales in this period.",
+    "periodTotal": "Period total: {{total}}",
+    "grandTotal": "Grand total: {{total}}",
+    "sales": {
+      "title": "Sales Report — {{start}} to {{end}}"
+    },
+    "customer": {
+      "title": "Report by Customer — {{start}} to {{end}}",
+      "summary": "Summary by Customer"
+    },
+    "date": {
+      "title": "Report by Date — {{start}} to {{end}}",
+      "summary": "Summary by Date"
+    },
+    "columns": {
+      "code": "Code",
+      "customer": "Customer",
+      "totalValue": "Total Amount",
+      "date": "Date",
+      "salesCount": "Sales",
+      "customersCount": "Customers",
+      "total": "Total"
+    }
+  }
+}

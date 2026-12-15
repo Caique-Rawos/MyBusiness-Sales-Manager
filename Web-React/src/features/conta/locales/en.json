@@ -1,0 +1,33 @@
+{
+  "title": "My account",
+  "logout": "Sign out",
+  "guestNotice": "You are using the guest account. This account's password cannot be changed.",
+  "changePassword": {
+    "title": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "newPlaceholder": "At least 6 characters",
+    "confirm": "Confirm new password",
+    "sessionsNotice": "Your sessions on other devices will be signed out.",
+    "submit": "Change password",
+    "submitting": "Saving...",
+    "success": "Password changed!",
+    "error": "Could not change the password."
+  },
+  "validation": {
+    "currentRequired": "Enter your current password",
+    "newMin": "Password must be at least 6 characters",
+    "mismatch": "Passwords do not match"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "With \"System\", the theme follows your computer or phone settings.",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Language used across the system in this browser."
+  }
+}

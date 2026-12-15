@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useRegrasFiscais, useCreateRegraFiscal, useUpdateRegraFiscal, useDeleteRegraFiscal } from './hooks'
 import { RegraFiscalForm } from './RegraFiscalForm'
 import { RegraFiscalTable } from './RegraFiscalTable'
@@ -8,6 +9,7 @@ import type { RegraFiscal } from './types'
 import type { RegraFiscalFormData } from './schemas'
 
 export function RegraFiscalPage() {
+  const { t } = useTranslation('produtos')
   const [editing, setEditing] = useState<RegraFiscal | null>(null)
   const [deleting, setDeleting] = useState<RegraFiscal | null>(null)
 
@@ -34,14 +36,14 @@ export function RegraFiscalPage() {
       updateMutation.mutate(
         { id: editing.id, data: buildPayload(data) },
         {
-          onSuccess: () => { toast.success('Regra fiscal atualizada!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar.'),
+          onSuccess: () => { toast.success(t('regraFiscal.toast.updated')); setEditing(null) },
+          onError: () => toast.error(t('regraFiscal.toast.updateError')),
         },
       )
     } else {
       createMutation.mutate(buildPayload(data), {
-        onSuccess: () => toast.success('Regra fiscal cadastrada!'),
-        onError: () => toast.error('Erro ao cadastrar.'),
+        onSuccess: () => toast.success(t('regraFiscal.toast.created')),
+        onError: () => toast.error(t('regraFiscal.toast.createError')),
       })
     }
   }
@@ -55,12 +57,12 @@ export function RegraFiscalPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Regra fiscal excluída!')
+        toast.success(t('regraFiscal.toast.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir regra fiscal.')
+        toast.error(t('regraFiscal.toast.deleteError'))
         setDeleting(null)
       },
     })
@@ -68,13 +70,13 @@ export function RegraFiscalPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Regras Fiscais</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('regraFiscal.title')}</h1>
       <RegraFiscalForm editing={editing} onSubmit={handleSubmit} onNew={() => setEditing(null)} isPending={isPending} />
       <RegraFiscalTable regras={regras} isLoading={isLoading} onEdit={handleEdit} onDelete={setDeleting} />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.descricao}"?`}
-        description="Esta ação não pode ser desfeita. A regra fiscal será removida permanentemente."
+        title={t('deleteTitle', { name: deleting?.descricao })}
+        description={t('regraFiscal.deleteDescription')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

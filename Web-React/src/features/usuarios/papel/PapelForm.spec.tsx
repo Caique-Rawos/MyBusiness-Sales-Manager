@@ -131,9 +131,21 @@ describe('PapelForm', () => {
     expect(screen.getByRole('button', { name: 'Salvando...' })).toBeInTheDocument()
   })
 
+  it('should translate a known modulo by its key, ignoring the backend descricao', () => {
+    const estoque: PermissaoResumo[] = [{ id: 10, chave: 'estoque:listar', descricao: 'Listar - Outro nome' }]
+    render(<PapelForm editing={null} permissoes={estoque} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+    expect(screen.getByText('Estoque')).toBeInTheDocument()
+  })
+
+  it('should fall back to the backend label for an unknown modulo', () => {
+    const novo: PermissaoResumo[] = [{ id: 11, chave: 'modulo-novo:listar', descricao: 'Listar - Módulo novo' }]
+    render(<PapelForm editing={null} permissoes={novo} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+    expect(screen.getByText('Módulo novo')).toBeInTheDocument()
+  })
+
   it('should fall back to the modulo name when a descricao has no " - " separator', () => {
-    const semSeparador: PermissaoResumo[] = [{ id: 10, chave: 'estoque:listar', descricao: 'EstoqueSemSeparador' }]
+    const semSeparador: PermissaoResumo[] = [{ id: 12, chave: 'modulo-novo:listar', descricao: 'SemSeparador' }]
     render(<PapelForm editing={null} permissoes={semSeparador} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
-    expect(screen.getByText('estoque')).toBeInTheDocument()
+    expect(screen.getByText('modulo-novo')).toBeInTheDocument()
   })
 })

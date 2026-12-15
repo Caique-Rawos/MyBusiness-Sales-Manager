@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../../shared/i18n'
 import { redefinirSenhaSchema, usuarioSchema } from './schemas'
 
 describe('usuarioSchema', () => {
@@ -11,19 +12,19 @@ describe('usuarioSchema', () => {
   it('should require nome', () => {
     const result = usuarioSchema.safeParse({ ...valid, nome: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Nome é obrigatório')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Nome é obrigatório')
   })
 
   it('should reject an invalid email', () => {
     const result = usuarioSchema.safeParse({ ...valid, email: 'invalido' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('E-mail inválido')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('E-mail inválido')
   })
 
   it('should require a senha with at least 6 characters', () => {
     const result = usuarioSchema.safeParse({ ...valid, senha: '123' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('A senha deve ter ao menos 6 caracteres')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('A senha deve ter ao menos 6 caracteres')
   })
 })
 
@@ -38,6 +39,6 @@ describe('redefinirSenhaSchema', () => {
   ])('should reject %s / %s', (novaSenha, confirmacao, mensagem) => {
     const result = redefinirSenhaSchema.safeParse({ novaSenha, confirmacao })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe(mensagem)
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe(mensagem)
   })
 })

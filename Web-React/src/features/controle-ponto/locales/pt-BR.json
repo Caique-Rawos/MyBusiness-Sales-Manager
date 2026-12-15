@@ -1,0 +1,19 @@
+{
+  "title": "Controle de Ponto",
+  "filters": "Filtros",
+  "employee": "Funcionário",
+  "loadingEmployees": "Carregando funcionários...",
+  "noEmployees": "Nenhum funcionário cadastrado",
+  "selectEmployee": "Selecione um funcionário",
+  "loadEmployeesError": "Não foi possível carregar os funcionários.",
+  "registerEmployee": "Cadastre um funcionário para consultar.",
+  "selectEmployeeToView": "Selecione um funcionário para consultar.",
+  "loadPunchesError": "Não foi possível carregar os registros de ponto.",
+  "loading": "Carregando",
+  "weekOf": "Semana de",
+  "weekRange": "{{start}} a {{end}}",
+  "lastDaysNotice": "Exibindo as marcações registradas nos últimos 7 dias.",
+  "punches": "Marcações",
+  "clockIn": "Entrada",
+  "clockOut": "Saída"
+}

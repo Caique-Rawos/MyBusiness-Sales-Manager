@@ -1,0 +1,52 @@
+{
+  "loading": "Loading...",
+  "openMenu": "Open menu",
+  "ownerOnly": "Store owner only",
+  "preferences": {
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "table": {
+    "empty": "No records found."
+  },
+  "confirmDelete": {
+    "title": "Confirm deletion",
+    "description": "This action cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel",
+    "pending": "Deleting..."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "products": "Products",
+    "categories": "Categories",
+    "stock": "Stock",
+    "taxRules": "Tax Rules",
+    "sales": "Sales",
+    "finance": "Finance",
+    "accountsPayable": "Accounts Payable",
+    "accountsReceivable": "Accounts Receivable",
+    "paymentMethods": "Payment Methods",
+    "paymentStatus": "Payment Statuses",
+    "timeClock": "Time Clock",
+    "store": "Store",
+    "users": "Users",
+    "myAccount": "My account"
+  },
+  "apiErrors": {
+    "CURRENT_PASSWORD_INCORRECT": "Current password is incorrect",
+    "CURRENT_PASSWORD_REQUIRED": "To change your own password, enter your current password",
+    "GUEST_PASSWORD_LOCKED": "The guest account password cannot be changed",
+    "USER_NOT_FOUND": "User not found",
+    "ROLE_NOT_FOUND": "Role not found",
+    "ROLE_IN_USE": "This role is assigned to users and cannot be removed",
+    "INVALID_ROLE": "Invalid role",
+    "CANNOT_CHANGE_OWN_ROLES": "You cannot change your own roles",
+    "INSUFFICIENT_PERMISSION": "You don't have permission for this action",
+    "OWNER_ONLY": "Only the store owner can perform this action"
+  }
+}

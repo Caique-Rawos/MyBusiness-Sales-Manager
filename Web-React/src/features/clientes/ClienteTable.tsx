@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Cliente } from './types'
 import { Card } from '../../shared/components/ui/Card'
 import Button from '../../shared/components/ui/Button'
@@ -13,8 +14,9 @@ interface ClienteTableProps {
 }
 
 export function ClienteTable({ clientes, isLoading, onEdit, onDelete }: ClienteTableProps) {
+  const { t } = useTranslation('clientes')
   return (
-    <Card title="Clientes Cadastrados">
+    <Card title={t('table.title')}>
       {isLoading ? (
         <div className="flex justify-center py-8">
           <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -23,10 +25,10 @@ export function ClienteTable({ clientes, isLoading, onEdit, onDelete }: ClienteT
         <Table>
           <Thead>
             <tr>
-              <Th>Código</Th>
-              <Th>Nome</Th>
-              <Th>CPF/CNPJ</Th>
-              <Th className="whitespace-nowrap">Ações</Th>
+              <Th>{t('table.code')}</Th>
+              <Th>{t('table.name')}</Th>
+              <Th>{t('table.document')}</Th>
+              <Th className="whitespace-nowrap">{t('table.actions')}</Th>
             </tr>
           </Thead>
           <Tbody>
@@ -40,10 +42,10 @@ export function ClienteTable({ clientes, isLoading, onEdit, onDelete }: ClienteT
                   <Td>{formatCpfCnpj(c.cpfCnpj)}</Td>
                   <Td>
                     <div className="flex gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => onEdit(c)} title="Editar">
+                      <Button size="sm" variant="ghost" onClick={() => onEdit(c)} title={t('table.edit')}>
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onDelete(c)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(c)} title={t('table.delete')} className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                         <Trash2 size={14} />
                       </Button>
                     </div>

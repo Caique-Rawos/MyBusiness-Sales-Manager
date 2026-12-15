@@ -1,0 +1,32 @@
+{
+  "title": "Dashboard",
+  "stats": {
+    "totalRevenue": "Receita Total",
+    "accumulatedHistory": "Histórico acumulado",
+    "lastMonth": "Último Mês",
+    "vsPreviousMonth": "vs mês anterior",
+    "nextMonthForecast": "Previsão Próximo Mês",
+    "vsLastMonth": "vs último mês"
+  },
+  "chart": {
+    "title": "Histórico e Previsão de Vendas",
+    "history": "Histórico",
+    "historyQty": "Qtd. Histórico",
+    "forecast": "Previsão",
+    "forecastQty": "Qtd. Previsão",
+    "months": {
+      "jan": "Jan",
+      "feb": "Fev",
+      "mar": "Mar",
+      "apr": "Abr",
+      "may": "Mai",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Ago",
+      "sep": "Set",
+      "oct": "Out",
+      "nov": "Nov",
+      "dec": "Dez"
+    }
+  }
+}

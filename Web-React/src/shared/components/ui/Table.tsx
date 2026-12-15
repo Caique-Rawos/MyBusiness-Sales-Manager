@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ThHTMLAttributes, TdHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
@@ -30,11 +31,12 @@ export function Td({ className, ...props }: TdHTMLAttributes<HTMLTableCellElemen
   return <td className={cn('px-4 py-3', className)} {...props} />
 }
 
-export function EmptyRow({ cols, message = 'Nenhum registro encontrado.' }: { cols: number; message?: string }) {
+export function EmptyRow({ cols, message }: { cols: number; message?: string }) {
+  const { t } = useTranslation()
   return (
     <tr>
       <td colSpan={cols} className="px-4 py-8 text-center text-fg-faint">
-        {message}
+        {message ?? t('table.empty')}
       </td>
     </tr>
   )

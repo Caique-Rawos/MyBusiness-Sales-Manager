@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -16,6 +17,7 @@ interface VendaItemFormProps {
 }
 
 export function VendaItemForm({ idVenda, produtos, onSubmit, isPending }: VendaItemFormProps) {
+  const { t } = useTranslation('vendas')
   const { register, handleSubmit, reset, control, setValue, formState: { errors } } = useForm<VendaItemFormData>({
     resolver: zodResolver(vendaItemSchema),
     defaultValues: { selecionarProduto: '', valor_venda: '0', valor_desconto: '0', quantidade: '' },
@@ -48,26 +50,26 @@ export function VendaItemForm({ idVenda, produtos, onSubmit, isPending }: VendaI
   }
 
   return (
-    <Card title="Novo Item">
+    <Card title={t('vendaItem.form.title')}>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Input label="Código da Venda" value={idVenda} readOnly />
+          <Input label={t('vendaItem.form.saleCode')} value={idVenda} readOnly />
           <Select
-            label="Produto"
-            placeholder="Selecione um produto..."
+            label={t('vendaItem.form.product')}
+            placeholder={t('vendaItem.form.productPlaceholder')}
             options={produtos.map(p => ({ value: p.id, label: p.descricao }))}
             error={errors.selecionarProduto?.message}
             {...register('selecionarProduto')}
           />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-          <Input label="Valor Venda" type="number" step="0.01" placeholder="0,00" {...register('valor_venda')} />
-          <Input label="Desconto Unit." type="number" step="0.01" placeholder="0,00" {...register('valor_desconto')} />
-          <Input label="Quantidade" type="number" step="1" placeholder="1" error={errors.quantidade?.message} {...register('quantidade')} />
-          <Input label="Sub Total" value={subTotal} readOnly />
+          <Input label={t('vendaItem.form.salePrice')} type="number" step="0.01" placeholder={t('vendaItem.form.amountPlaceholder')} {...register('valor_venda')} />
+          <Input label={t('vendaItem.form.unitDiscount')} type="number" step="0.01" placeholder={t('vendaItem.form.amountPlaceholder')} {...register('valor_desconto')} />
+          <Input label={t('vendaItem.form.quantity')} type="number" step="1" placeholder="1" error={errors.quantidade?.message} {...register('quantidade')} />
+          <Input label={t('vendaItem.form.subtotal')} value={subTotal} readOnly />
         </div>
         <Button type="submit" disabled={isPending}>
-          {isPending ? 'Adicionando...' : 'Adicionar Item'}
+          {isPending ? t('vendaItem.form.submitting') : t('vendaItem.form.submit')}
         </Button>
       </form>
     </Card>

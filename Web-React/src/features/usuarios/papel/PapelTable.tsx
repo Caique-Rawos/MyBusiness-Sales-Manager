@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Papel } from './types'
 import { Card } from '../../../shared/components/ui/Card'
 import Button from '../../../shared/components/ui/Button'
@@ -13,8 +14,9 @@ interface PapelTableProps {
 }
 
 export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTableProps) {
+  const { t } = useTranslation('usuarios')
   return (
-    <Card title="Papéis cadastrados">
+    <Card title={t('papel.tableTitle')}>
       {isLoading ? (
         <div className="flex justify-center py-8">
           <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -23,9 +25,9 @@ export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTablePr
         <Table>
           <Thead>
             <tr>
-              <Th>Nome</Th>
-              <Th>Permissões</Th>
-              <Th className="whitespace-nowrap">Ações</Th>
+              <Th>{t('papel.tableName')}</Th>
+              <Th>{t('papel.permissions')}</Th>
+              <Th className="whitespace-nowrap">{t('papel.tableActions')}</Th>
             </tr>
           </Thead>
           <Tbody>
@@ -36,18 +38,18 @@ export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTablePr
                 <tr key={papel.id} className="hover:bg-surface-subtle">
                   <Td className="font-medium text-fg">{papel.nome}</Td>
                   <Td>
-                    <Badge>{papel.permissoes.length} permissões</Badge>
+                    <Badge>{t('papel.permissionCount', { count: papel.permissoes.length })}</Badge>
                   </Td>
                   <Td>
                     <div className="flex gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => onEdit(papel)} title="Editar">
+                      <Button size="sm" variant="ghost" onClick={() => onEdit(papel)} title={t('actions.edit')}>
                         <Pencil size={14} />
                       </Button>
                       <Button
                         size="sm"
                         variant="ghost"
                         onClick={() => onDelete(papel)}
-                        title="Excluir"
+                        title={t('actions.delete')}
                         className="text-red-500 hover:text-red-700 dark:hover:text-red-400"
                       >
                         <Trash2 size={14} />

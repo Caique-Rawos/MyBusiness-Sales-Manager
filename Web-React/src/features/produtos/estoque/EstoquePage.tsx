@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useMovimentosEstoque } from './hooks'
 import { useProdutos } from '../produto/hooks'
 import { Card } from '../../../shared/components/ui/Card'
@@ -9,13 +10,14 @@ import Select from '../../../shared/components/ui/Select'
 import { formatDate } from '../../../shared/lib/utils'
 import type { FiltroEstoque, TipoMovimento } from './types'
 
-const TIPO_CONFIG: Record<TipoMovimento, { label: string; color: string }> = {
-  ENTRADA:      { label: 'Entrada',       color: '#16a34a' },
-  SAIDA:        { label: 'Saída',         color: '#dc2626' },
-  ESTORNO_SAIDA:{ label: 'Estorno',       color: '#d97706' },
+const TIPO_CONFIG: Record<TipoMovimento, { labelKey: string; color: string }> = {
+  ENTRADA:      { labelKey: 'estoque.types.entrada',      color: '#16a34a' },
+  SAIDA:        { labelKey: 'estoque.types.saida',        color: '#dc2626' },
+  ESTORNO_SAIDA:{ labelKey: 'estoque.types.estornoSaida', color: '#d97706' },
 }
 
 export function EstoquePage() {
+  const { t } = useTranslation('produtos')
   const [filtro, setFiltro] = useState<FiltroEstoque>({})
 
   const { data: movimentos = [], isLoading } = useMovimentosEstoque(filtro)
@@ -30,25 +32,25 @@ export function EstoquePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Consulta de Estoque</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('estoque.title')}</h1>
 
-      <Card title="Filtros">
+      <Card title={t('estoque.filters')}>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input
-            label="Data Início"
+            label={t('estoque.startDate')}
             type="date"
             value={filtro.dataInicio ?? ''}
             onChange={e => handleFiltro('dataInicio', e.target.value)}
           />
           <Input
-            label="Data Fim"
+            label={t('estoque.endDate')}
             type="date"
             value={filtro.dataFim ?? ''}
             onChange={e => handleFiltro('dataFim', e.target.value)}
           />
           <Select
-            label="Produto"
-            placeholder="Todos os produtos"
+            label={t('estoque.product')}
+            placeholder={t('estoque.allProducts')}
             options={produtos.map(p => ({ value: p.id, label: p.descricao }))}
             value={filtro.idProduto ?? ''}
             onChange={e => handleFiltro('idProduto', e.target.value)}
@@ -56,7 +58,7 @@ export function EstoquePage() {
         </div>
       </Card>
 
-      <Card title="Movimentações">
+      <Card title={t('estoque.movementsTitle')}>
         {isLoading ? (
           <div className="flex justify-center py-8">
             <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -65,12 +67,12 @@ export function EstoquePage() {
           <Table>
             <Thead>
               <tr>
-                <Th>Código</Th>
-                <Th>Produto</Th>
-                <Th>Tipo</Th>
-                <Th>Quantidade</Th>
-                <Th>Venda</Th>
-                <Th>Data</Th>
+                <Th>{t('table.code')}</Th>
+                <Th>{t('estoque.columns.product')}</Th>
+                <Th>{t('estoque.columns.type')}</Th>
+                <Th>{t('estoque.columns.quantity')}</Th>
+                <Th>{t('estoque.columns.sale')}</Th>
+                <Th>{t('estoque.columns.date')}</Th>
               </tr>
             </Thead>
             <Tbody>
@@ -84,7 +86,7 @@ export function EstoquePage() {
                       <Td className="font-medium text-fg">{m.id}</Td>
                       <Td>{m.produto?.descricao ?? `#${m.idProduto}`}</Td>
                       <Td>
-                        <Badge color={tipo.color}>{tipo.label}</Badge>
+                        <Badge color={tipo.color}>{t(tipo.labelKey)}</Badge>
                       </Td>
                       <Td>{m.quantidade}</Td>
                       <Td>{m.idVenda ? `#${m.idVenda}` : '—'}</Td>

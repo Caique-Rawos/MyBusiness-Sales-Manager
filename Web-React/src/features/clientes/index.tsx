@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useClientes, useCreateCliente, useUpdateCliente, useDeleteCliente } from './hooks'
 import { ClienteForm } from './ClienteForm'
 import { ClienteTable } from './ClienteTable'
@@ -8,6 +9,7 @@ import type { Cliente } from './types'
 import type { ClienteFormData } from './schemas'
 
 export function ClientesPage() {
+  const { t } = useTranslation('clientes')
   const [editing, setEditing] = useState<Cliente | null>(null)
   const [deleting, setDeleting] = useState<Cliente | null>(null)
 
@@ -23,14 +25,14 @@ export function ClientesPage() {
       updateMutation.mutate(
         { id: editing.id, data },
         {
-          onSuccess: () => { toast.success('Atualizado com sucesso!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar cliente.'),
+          onSuccess: () => { toast.success(t('toast.updated')); setEditing(null) },
+          onError: () => toast.error(t('toast.updateError')),
         },
       )
     } else {
       createMutation.mutate(data, {
-        onSuccess: () => toast.success('Cliente cadastrado!'),
-        onError: () => toast.error('Erro ao cadastrar cliente.'),
+        onSuccess: () => toast.success(t('toast.created')),
+        onError: () => toast.error(t('toast.createError')),
       })
     }
   }
@@ -44,12 +46,12 @@ export function ClientesPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Cliente excluído!')
+        toast.success(t('toast.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir cliente.')
+        toast.error(t('toast.deleteError'))
         setDeleting(null)
       },
     })
@@ -57,7 +59,7 @@ export function ClientesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Clientes</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('title')}</h1>
       <ClienteForm
         editing={editing}
         onSubmit={handleSubmit}
@@ -72,8 +74,8 @@ export function ClientesPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.nome}"?`}
-        description="Esta ação não pode ser desfeita. O cliente será removido permanentemente."
+        title={t('delete.title', { name: deleting?.nome })}
+        description={t('delete.description')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

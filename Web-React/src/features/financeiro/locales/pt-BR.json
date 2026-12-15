@@ -1,0 +1,75 @@
+{
+  "common": {
+    "code": "Código",
+    "description": "Descrição",
+    "actions": "Ações",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "editing": "Editando: {{name}}",
+    "saving": "Salvando...",
+    "update": "Atualizar",
+    "create": "Cadastrar",
+    "new": "Novo",
+    "deleteTitle": "Excluir \"{{name}}\"?",
+    "irreversible": "Esta ação não pode ser desfeita.",
+    "updateError": "Erro ao atualizar.",
+    "createError": "Erro ao cadastrar.",
+    "deleteError": "Erro ao excluir."
+  },
+  "validation": {
+    "descriptionRequired": "Descrição é obrigatória",
+    "dateRequired": "Data é obrigatória",
+    "paymentMethodRequired": "Selecione a forma de pagamento",
+    "paymentStatusRequired": "Selecione o status de pagamento"
+  },
+  "conta": {
+    "form": {
+      "descriptionPlaceholder": "Descrição da conta",
+      "dueDate": "Data de Vencimento",
+      "totalAmount": "Valor Total",
+      "amountPlaceholder": "0,00",
+      "totalAmountLocked": "Gerenciado automaticamente pela venda vinculada.",
+      "paidAmount": "Valor Pago",
+      "paymentMethod": "Forma de Pagamento",
+      "paymentStatus": "Status de Pagamento",
+      "selectPlaceholder": "Selecione..."
+    },
+    "table": {
+      "entry": "Lançamento",
+      "totalAmount": "Valor Total",
+      "status": "Status",
+      "dueDate": "Vencimento",
+      "entrySale": "Venda #{{id}}",
+      "entryManual": "Manual"
+    },
+    "updated": "Conta atualizada!",
+    "created": "Conta cadastrada!",
+    "deleted": "Conta excluída!",
+    "deleteDescription": "Esta ação não pode ser desfeita. A conta será removida permanentemente."
+  },
+  "contasPagar": {
+    "title": "Contas a Pagar",
+    "formTitle": "Nova Conta a Pagar"
+  },
+  "contasReceber": {
+    "title": "Contas a Receber",
+    "formTitle": "Nova Conta a Receber"
+  },
+  "pagamento": {
+    "title": "Formas de Pagamento",
+    "formTitle": "Nova Forma de Pagamento",
+    "descriptionPlaceholder": "Ex: Dinheiro, Cartão...",
+    "updated": "Forma de pagamento atualizada!",
+    "created": "Forma de pagamento cadastrada!",
+    "deleted": "Forma de pagamento excluída!"
+  },
+  "statusPagamento": {
+    "title": "Status de Pagamento",
+    "formTitle": "Novo Status de Pagamento",
+    "descriptionPlaceholder": "Ex: Pago, Pendente, Vencido...",
+    "color": "Cor",
+    "updated": "Status atualizado!",
+    "created": "Status cadastrado!",
+    "deleted": "Status excluído!"
+  }
+}

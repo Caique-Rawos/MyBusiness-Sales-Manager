@@ -1,0 +1,19 @@
+{
+  "title": "Control de Asistencia",
+  "filters": "Filtros",
+  "employee": "Empleado",
+  "loadingEmployees": "Cargando empleados...",
+  "noEmployees": "No hay empleados registrados",
+  "selectEmployee": "Selecciona un empleado",
+  "loadEmployeesError": "No se pudieron cargar los empleados.",
+  "registerEmployee": "Registra un empleado para consultar.",
+  "selectEmployeeToView": "Selecciona un empleado para consultar.",
+  "loadPunchesError": "No se pudieron cargar los registros de asistencia.",
+  "loading": "Cargando",
+  "weekOf": "Semana del",
+  "weekRange": "{{start}} al {{end}}",
+  "lastDaysNotice": "Mostrando los registros de los últimos 7 días.",
+  "punches": "Registros",
+  "clockIn": "Entrada",
+  "clockOut": "Salida"
+}

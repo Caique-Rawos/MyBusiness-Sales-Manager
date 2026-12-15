@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { pagamentoSchema, type PagamentoFormData } from './schemas'
 import type { Pagamento } from './types'
 import Input from '../../../shared/components/ui/Input'
@@ -15,6 +16,7 @@ interface PagamentoFormProps {
 }
 
 export function PagamentoForm({ editing, onSubmit, onNew, isPending }: PagamentoFormProps) {
+  const { t } = useTranslation('financeiro')
   const { register, handleSubmit, reset, formState: { errors } } = useForm<PagamentoFormData>({
     resolver: zodResolver(pagamentoSchema),
   })
@@ -33,22 +35,22 @@ export function PagamentoForm({ editing, onSubmit, onNew, isPending }: Pagamento
   }
 
   return (
-    <Card title={editing ? `Editando: ${editing.descricao}` : 'Nova Forma de Pagamento'}>
+    <Card title={editing ? t('common.editing', { name: editing.descricao }) : t('pagamento.formTitle')}>
       <form onSubmit={handleSubmit(handleFormSubmit)}>
         <div className="flex items-end gap-3">
           <div className="flex-1">
             <Input
-              label="Descrição"
-              placeholder="Ex: Dinheiro, Cartão..."
+              label={t('common.description')}
+              placeholder={t('pagamento.descriptionPlaceholder')}
               error={errors.descricao?.message}
               {...register('descricao')}
             />
           </div>
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Salvando...' : editing ? 'Atualizar' : 'Cadastrar'}
+            {isPending ? t('common.saving') : editing ? t('common.update') : t('common.create')}
           </Button>
           {editing && onNew && (
-            <Button type="button" variant="secondary" onClick={onNew}>Novo</Button>
+            <Button type="button" variant="secondary" onClick={onNew}>{t('common.new')}</Button>
           )}
         </div>
       </form>

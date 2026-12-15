@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
   ReferenceLine,
 } from 'recharts'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import type { PrevisaoVenda } from './types'
 import { Card } from '../../shared/components/ui/Card'
 import { formatCurrency } from '../../shared/lib/utils'
@@ -26,19 +28,22 @@ interface ChartPoint {
   qtdPrevisao: number | null
 }
 
-function formatMes(mes: string) {
+const MESES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const DATA_KEYS_QTD = ['qtdHistorico', 'qtdPrevisao']
+
+function formatMes(mes: string, t: TFunction<'dashboard'>) {
   const [m, y] = mes.split('-')
-  const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-  return `${meses[Number(m) - 1]}/${y.slice(2)}`
+  return `${t(`chart.months.${MESES[Number(m) - 1]}`)}/${y.slice(2)}`
 }
 
 export function SalesChart({ data }: SalesChartProps) {
+  const { t } = useTranslation('dashboard')
   const primeiraPrevisaoIdx = data.findIndex(d => d.isPrevisao)
 
   const chartData: ChartPoint[] = data.map((d, i) => {
     const isTransicao = i === primeiraPrevisaoIdx - 1
     return {
-      mes: formatMes(d.mes),
+      mes: formatMes(d.mes, t),
       historico: !d.isPrevisao || isTransicao ? d.valorTotal : null,
       previsao: d.isPrevisao || isTransicao ? d.valorTotal : null,
       qtdHistorico: !d.isPrevisao || isTransicao ? d.quantidadeVendas : null,
@@ -46,7 +51,7 @@ export function SalesChart({ data }: SalesChartProps) {
     }
   })
 
-  const mesTransicao = primeiraPrevisaoIdx > 0 ? formatMes(data[primeiraPrevisaoIdx - 1].mes) : null
+  const mesTransicao = primeiraPrevisaoIdx > 0 ? formatMes(data[primeiraPrevisaoIdx - 1].mes, t) : null
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null
@@ -54,10 +59,10 @@ export function SalesChart({ data }: SalesChartProps) {
       <div className="rounded-lg border border-line bg-surface p-3 shadow-lg text-sm">
         <p className="font-semibold text-fg-soft mb-2">{label}</p>
         {payload.map((entry: any) => (
-          <p key={entry.name} style={{ color: entry.color }} className="flex justify-between gap-4">
+          <p key={entry.dataKey} style={{ color: entry.color }} className="flex justify-between gap-4">
             <span>{entry.name}:</span>
             <span className="font-medium">
-              {entry.name.startsWith('Qtd') ? entry.value : formatCurrency(entry.value ?? 0)}
+              {DATA_KEYS_QTD.includes(entry.dataKey) ? entry.value : formatCurrency(entry.value ?? 0)}
             </span>
           </p>
         ))}
@@ -66,7 +71,7 @@ export function SalesChart({ data }: SalesChartProps) {
   }
 
   return (
-    <Card title="Histórico e Previsão de Vendas">
+    <Card title={t('chart.title')}>
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
@@ -89,10 +94,10 @@ export function SalesChart({ data }: SalesChartProps) {
               content={() => (
                 <div className="flex justify-center gap-5 text-xs text-fg-secondary mt-1">
                   {[
-                    { label: 'Histórico', color: '#3b82f6', dashed: false },
-                    { label: 'Qtd. Histórico', color: '#10b981', dashed: false },
-                    { label: 'Previsão', color: '#f59e0b', dashed: true },
-                    { label: 'Qtd. Previsão', color: '#84cc16', dashed: true },
+                    { label: t('chart.history'), color: '#3b82f6', dashed: false },
+                    { label: t('chart.historyQty'), color: '#10b981', dashed: false },
+                    { label: t('chart.forecast'), color: '#f59e0b', dashed: true },
+                    { label: t('chart.forecastQty'), color: '#84cc16', dashed: true },
                   ].map(({ label, color, dashed }) => (
                     <span key={label} className="flex items-center gap-1.5">
                       <svg width="20" height="10">
@@ -115,14 +120,14 @@ export function SalesChart({ data }: SalesChartProps) {
                 yAxisId="valor"
                 stroke="#94a3b8"
                 strokeDasharray="4 4"
-                label={{ value: 'Previsão', position: 'insideTopRight', fontSize: 11, fill: '#94a3b8', offset: 4 }}
+                label={{ value: t('chart.forecast'), position: 'insideTopRight', fontSize: 11, fill: '#94a3b8', offset: 4 }}
               />
             )}
             <Area
               yAxisId="valor"
               type="monotone"
               dataKey="historico"
-              name="Histórico"
+              name={t('chart.history')}
               stroke="#3b82f6"
               fill="#3b82f615"
               strokeWidth={2}
@@ -133,7 +138,7 @@ export function SalesChart({ data }: SalesChartProps) {
               yAxisId="qtd"
               type="monotone"
               dataKey="qtdHistorico"
-              name="Qtd. Histórico"
+              name={t('chart.historyQty')}
               stroke="#10b981"
               strokeWidth={1.5}
               dot={false}
@@ -143,7 +148,7 @@ export function SalesChart({ data }: SalesChartProps) {
               yAxisId="valor"
               type="monotone"
               dataKey="previsao"
-              name="Previsão"
+              name={t('chart.forecast')}
               stroke="#f59e0b"
               strokeWidth={2}
               strokeDasharray="6 3"
@@ -154,7 +159,7 @@ export function SalesChart({ data }: SalesChartProps) {
               yAxisId="qtd"
               type="monotone"
               dataKey="qtdPrevisao"
-              name="Qtd. Previsão"
+              name={t('chart.forecastQty')}
               stroke="#84cc16"
               strokeWidth={1.5}
               strokeDasharray="6 3"

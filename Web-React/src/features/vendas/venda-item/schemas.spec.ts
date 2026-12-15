@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../../shared/i18n'
 import { vendaItemSchema } from './schemas'
 
 describe('vendaItemSchema', () => {
@@ -11,12 +12,12 @@ describe('vendaItemSchema', () => {
   it('should require selecionarProduto', () => {
     const result = vendaItemSchema.safeParse({ ...valid, selecionarProduto: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Selecione um produto')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Selecione um produto')
   })
 
   it('should require quantidade', () => {
     const result = vendaItemSchema.safeParse({ ...valid, quantidade: '' })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe('Quantidade é obrigatória')
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe('Quantidade é obrigatória')
   })
 })

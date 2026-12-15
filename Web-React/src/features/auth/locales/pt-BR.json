@@ -1,0 +1,38 @@
+{
+  "email": "E-mail",
+  "password": "Senha",
+  "login": {
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "guest": "Entrar como convidado",
+    "guestPending": "Entrando como convidado...",
+    "noStore": "Ainda não tem uma loja?",
+    "createStore": "Criar minha loja",
+    "invalidCredentials": "E-mail ou senha inválidos.",
+    "guestError": "Não foi possível entrar como convidado."
+  },
+  "signup": {
+    "title": "Criar minha loja",
+    "storeName": "Nome da loja",
+    "storeNamePlaceholder": "Minha Loja",
+    "document": "CPF/CNPJ",
+    "documentPlaceholder": "000.000.000-00",
+    "address": "Endereço",
+    "addressPlaceholder": "Rua Principal, 123 - Centro",
+    "name": "Seu nome",
+    "namePlaceholder": "Como você se chama",
+    "submit": "Criar minha loja",
+    "submitting": "Criando...",
+    "hasAccount": "Já tem uma conta?",
+    "login": "Entrar",
+    "error": "Não foi possível criar sua loja. Verifique os dados e tente novamente."
+  },
+  "validation": {
+    "emailInvalid": "E-mail inválido",
+    "passwordMin": "Senha deve ter no mínimo 6 caracteres",
+    "storeNameRequired": "Nome da loja é obrigatório",
+    "documentInvalid": "CPF/CNPJ inválido",
+    "addressRequired": "Endereço é obrigatório",
+    "nameRequired": "Seu nome é obrigatório"
+  }
+}

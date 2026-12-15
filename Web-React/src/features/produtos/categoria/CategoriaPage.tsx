@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useCategorias, useCreateCategoria, useUpdateCategoria, useDeleteCategoria } from './hooks'
 import { CategoriaForm } from './CategoriaForm'
 import { CategoriaTable } from './CategoriaTable'
@@ -7,6 +8,7 @@ import { ConfirmModal } from '../../../shared/components/ui/ConfirmModal'
 import type { Categoria } from './types'
 
 export function CategoriaPage() {
+  const { t } = useTranslation('produtos')
   const [editing, setEditing] = useState<Categoria | null>(null)
   const [deleting, setDeleting] = useState<Categoria | null>(null)
 
@@ -22,14 +24,14 @@ export function CategoriaPage() {
       updateMutation.mutate(
         { id: editing.id, data },
         {
-          onSuccess: () => { toast.success('Categoria atualizada!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar categoria.'),
+          onSuccess: () => { toast.success(t('categoria.toast.updated')); setEditing(null) },
+          onError: () => toast.error(t('categoria.toast.updateError')),
         },
       )
     } else {
       createMutation.mutate(data, {
-        onSuccess: () => toast.success('Categoria cadastrada!'),
-        onError: () => toast.error('Erro ao cadastrar categoria.'),
+        onSuccess: () => toast.success(t('categoria.toast.created')),
+        onError: () => toast.error(t('categoria.toast.createError')),
       })
     }
   }
@@ -38,12 +40,12 @@ export function CategoriaPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Categoria excluída!')
+        toast.success(t('categoria.toast.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir categoria.')
+        toast.error(t('categoria.toast.deleteError'))
         setDeleting(null)
       },
     })
@@ -51,7 +53,7 @@ export function CategoriaPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Categorias</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('categoria.title')}</h1>
       <CategoriaForm
         editing={editing}
         onSubmit={handleSubmit}
@@ -66,8 +68,8 @@ export function CategoriaPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.descricao}"?`}
-        description="Esta ação não pode ser desfeita."
+        title={t('deleteTitle', { name: deleting?.descricao })}
+        description={t('categoria.deleteDescription')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

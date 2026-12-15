@@ -1,5 +1,6 @@
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { usuarioSchema, type UsuarioFormData } from './schemas'
 import type { PapelResumo } from '../papel/types'
 import Input from '../../../shared/components/ui/Input'
@@ -14,6 +15,7 @@ interface UsuarioFormProps {
 }
 
 export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }: UsuarioFormProps) {
+  const { t } = useTranslation('usuarios')
   const {
     register,
     handleSubmit,
@@ -26,7 +28,7 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
   })
 
   return (
-    <Card title="Cadastrar usuário">
+    <Card title={t('usuario.formTitle')}>
       <form
         onSubmit={handleSubmit(data => {
           onSubmit(data)
@@ -35,9 +37,9 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
         className="space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Input label="Nome" placeholder="Nome do usuário" error={errors.nome?.message} {...register('nome')} />
-          <Input label="E-mail" type="email" placeholder="email@exemplo.com" error={errors.email?.message} {...register('email')} />
-          <Input label="Senha inicial" type="password" placeholder="Mínimo 6 caracteres" error={errors.senha?.message} {...register('senha')} />
+          <Input label={t('usuario.name')} placeholder={t('usuario.namePlaceholder')} error={errors.nome?.message} {...register('nome')} />
+          <Input label={t('usuario.email')} type="email" placeholder={t('usuario.emailPlaceholder')} error={errors.email?.message} {...register('email')} />
+          <Input label={t('usuario.initialPassword')} type="password" placeholder={t('usuario.passwordPlaceholder')} error={errors.senha?.message} {...register('senha')} />
         </div>
 
         <Controller
@@ -45,12 +47,12 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
           control={control}
           render={({ field }) => (
             <div>
-              <span className="text-sm font-medium text-fg-soft">Papéis</span>
+              <span className="text-sm font-medium text-fg-soft">{t('usuario.roles')}</span>
               <div className="mt-1 flex flex-wrap gap-3">
                 {!podeAtribuirPapeis ? (
-                  <span className="text-sm text-fg-faint">Você não tem permissão para definir papéis.</span>
+                  <span className="text-sm text-fg-faint">{t('usuario.noPermissionToAssign')}</span>
                 ) : papeis.length === 0 ? (
-                  <span className="text-sm text-fg-faint">Nenhum papel cadastrado ainda.</span>
+                  <span className="text-sm text-fg-faint">{t('usuario.noRoles')}</span>
                 ) : (
                   papeis.map(papel => (
                     <label key={papel.id} className="flex items-center gap-1.5 text-sm text-fg-secondary">
@@ -75,7 +77,7 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
         />
 
         <Button type="submit" disabled={isPending}>
-          {isPending ? 'Cadastrando...' : 'Cadastrar usuário'}
+          {isPending ? t('usuario.submitting') : t('usuario.submit')}
         </Button>
       </form>
     </Card>

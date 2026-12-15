@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { Produto } from './types'
 import { Card } from '../../../shared/components/ui/Card'
 import Button from '../../../shared/components/ui/Button'
@@ -13,8 +14,9 @@ interface ProdutoTableProps {
 }
 
 export function ProdutoTable({ produtos, isLoading, onEdit, onDelete }: ProdutoTableProps) {
+  const { t } = useTranslation('produtos')
   return (
-    <Card title="Produtos Cadastrados">
+    <Card title={t('produto.listTitle')}>
       {isLoading ? (
         <div className="flex justify-center py-8">
           <div className="h-6 w-6 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -23,13 +25,13 @@ export function ProdutoTable({ produtos, isLoading, onEdit, onDelete }: ProdutoT
         <Table>
           <Thead>
             <tr>
-              <Th>Código</Th>
-              <Th>Descrição</Th>
-              <Th>Custo</Th>
-              <Th>Venda</Th>
-              <Th>Estoque</Th>
-              <Th>Categoria</Th>
-              <Th className="whitespace-nowrap">Ações</Th>
+              <Th>{t('table.code')}</Th>
+              <Th>{t('table.description')}</Th>
+              <Th>{t('produto.columns.cost')}</Th>
+              <Th>{t('produto.columns.sale')}</Th>
+              <Th>{t('produto.columns.stock')}</Th>
+              <Th>{t('produto.columns.category')}</Th>
+              <Th className="whitespace-nowrap">{t('table.actions')}</Th>
             </tr>
           </Thead>
           <Tbody>
@@ -46,10 +48,10 @@ export function ProdutoTable({ produtos, isLoading, onEdit, onDelete }: ProdutoT
                   <Td>{p.categoria?.descricao}</Td>
                   <Td>
                     <div className="flex gap-1">
-                      <Button size="sm" variant="ghost" onClick={() => onEdit(p)} title="Editar">
+                      <Button size="sm" variant="ghost" onClick={() => onEdit(p)} title={t('table.edit')}>
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title={t('table.delete')} className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                         <Trash2 size={14} />
                       </Button>
                     </div>
