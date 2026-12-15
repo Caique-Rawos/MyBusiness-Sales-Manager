@@ -52,7 +52,7 @@ export function StatusPagamentoPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Status de Pagamento</h1>
+      <h1 className="text-2xl font-bold text-fg">Status de Pagamento</h1>
       <StatusPagamentoForm
         editing={editing}
         onSubmit={handleSubmit}

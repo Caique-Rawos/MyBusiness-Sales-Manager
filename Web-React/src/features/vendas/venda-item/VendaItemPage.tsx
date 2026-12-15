@@ -64,7 +64,7 @@ export function VendaItemPage() {
           <ArrowLeft size={16} />
           Voltar
         </Button>
-        <h1 className="text-2xl font-bold text-gray-900">Itens da Venda #{idVenda}</h1>
+        <h1 className="text-2xl font-bold text-fg">Itens da Venda #{idVenda}</h1>
       </div>
       <VendaItemForm idVenda={idVenda} produtos={produtos} onSubmit={handleSubmit} isPending={createMutation.isPending} />
       <VendaItemTable itens={itens} isLoading={isLoading} onDelete={setDeleting} />

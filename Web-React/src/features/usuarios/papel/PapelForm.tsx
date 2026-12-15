@@ -96,12 +96,12 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
             return (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-700">Permissões</span>
+                  <span className="text-sm font-medium text-fg-soft">Permissões</span>
                   <div className="flex gap-3 text-sm">
                     <button type="button" className="text-blue-600 hover:underline" onClick={() => field.onChange(todosIds)}>
                       Marcar tudo
                     </button>
-                    <button type="button" className="text-gray-500 hover:underline" onClick={() => field.onChange([])}>
+                    <button type="button" className="text-fg-muted hover:underline" onClick={() => field.onChange([])}>
                       Limpar tudo
                     </button>
                   </div>
@@ -123,8 +123,8 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
                       const linhaCompleta = idsLinha.length > 0 && idsLinha.every(id => field.value.includes(id))
 
                       return (
-                        <tr key={linha.modulo} className="hover:bg-gray-50">
-                          <Td className="font-medium text-gray-900">{linha.label}</Td>
+                        <tr key={linha.modulo} className="hover:bg-surface-subtle">
+                          <Td className="font-medium text-fg">{linha.label}</Td>
                           {linha.celulas.map((permissao, i) => (
                             <Td key={ACOES[i].sufixo} className="text-center">
                               {permissao && (

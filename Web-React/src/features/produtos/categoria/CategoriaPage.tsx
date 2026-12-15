@@ -51,7 +51,7 @@ export function CategoriaPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Categorias</h1>
+      <h1 className="text-2xl font-bold text-fg">Categorias</h1>
       <CategoriaForm
         editing={editing}
         onSubmit={handleSubmit}

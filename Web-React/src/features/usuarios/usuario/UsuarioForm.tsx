@@ -45,15 +45,15 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
           control={control}
           render={({ field }) => (
             <div>
-              <span className="text-sm font-medium text-gray-700">Papéis</span>
+              <span className="text-sm font-medium text-fg-soft">Papéis</span>
               <div className="mt-1 flex flex-wrap gap-3">
                 {!podeAtribuirPapeis ? (
-                  <span className="text-sm text-gray-400">Você não tem permissão para definir papéis.</span>
+                  <span className="text-sm text-fg-faint">Você não tem permissão para definir papéis.</span>
                 ) : papeis.length === 0 ? (
-                  <span className="text-sm text-gray-400">Nenhum papel cadastrado ainda.</span>
+                  <span className="text-sm text-fg-faint">Nenhum papel cadastrado ainda.</span>
                 ) : (
                   papeis.map(papel => (
-                    <label key={papel.id} className="flex items-center gap-1.5 text-sm text-gray-600">
+                    <label key={papel.id} className="flex items-center gap-1.5 text-sm text-fg-secondary">
                       <input
                         type="checkbox"
                         checked={field.value.includes(papel.id)}

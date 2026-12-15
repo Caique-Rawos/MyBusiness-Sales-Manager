@@ -18,25 +18,25 @@ export function ChaveApiCard({ chaveApi, chaveGerada, isError, isPending, onGera
   return (
     <Card title="Integração externa" titleIcon={<OwnerCrown />}>
       <div className="space-y-4">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-fg-muted">
           Chave usada pelos dispositivos externos para cadastrar crachás, bater ponto e contar clientes. Ela não
           expira e deve ser enviada no cabeçalho <code>X-API-Key</code>.
         </p>
 
         {isError && <p className="text-sm text-red-600">Não foi possível consultar a chave atual.</p>}
 
-        {chaveApi === null && <p className="text-sm text-gray-700">Nenhuma chave gerada.</p>}
+        {chaveApi === null && <p className="text-sm text-fg-soft">Nenhuma chave gerada.</p>}
 
         {chaveApi && (
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-fg-soft">
             Chave ativa: <code>{chaveApi.prefixo}…</code>, criada em{' '}
             {new Date(chaveApi.criadoEm).toLocaleString('pt-BR')}
           </p>
         )}
 
         {chaveGerada && (
-          <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm font-medium text-amber-800">
+          <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/30 dark:bg-amber-500/10">
+            <p className="text-sm font-medium text-amber-800 dark:text-amber-300">
               Copie a chave agora. Por segurança, ela não será exibida novamente.
             </p>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end">

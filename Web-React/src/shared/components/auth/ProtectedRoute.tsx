@@ -6,8 +6,8 @@ export function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <span className="text-sm text-gray-500">Carregando...</span>
+      <div className="flex min-h-screen items-center justify-center bg-surface-subtle">
+        <span className="text-sm text-fg-muted">Carregando...</span>
       </div>
     )
   }

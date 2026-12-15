@@ -18,7 +18,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+      <h1 className="text-2xl font-bold text-fg">Dashboard</h1>
       <DashboardStats historico={historico} previsoes={previsoes} />
       <SalesChart data={data} />
     </div>

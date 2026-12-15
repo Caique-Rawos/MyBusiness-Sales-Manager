@@ -33,8 +33,8 @@ export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTablePr
               <EmptyRow cols={3} />
             ) : (
               papeis.map(papel => (
-                <tr key={papel.id} className="hover:bg-gray-50">
-                  <Td className="font-medium text-gray-900">{papel.nome}</Td>
+                <tr key={papel.id} className="hover:bg-surface-subtle">
+                  <Td className="font-medium text-fg">{papel.nome}</Td>
                   <Td>
                     <Badge>{papel.permissoes.length} permissões</Badge>
                   </Td>
@@ -48,7 +48,7 @@ export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTablePr
                         variant="ghost"
                         onClick={() => onDelete(papel)}
                         title="Excluir"
-                        className="text-red-500 hover:text-red-700"
+                        className="text-red-500 hover:text-red-700 dark:hover:text-red-400"
                       >
                         <Trash2 size={14} />
                       </Button>

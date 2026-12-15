@@ -57,7 +57,7 @@ export function ClientesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Clientes</h1>
+      <h1 className="text-2xl font-bold text-fg">Clientes</h1>
       <ClienteForm
         editing={editing}
         onSubmit={handleSubmit}

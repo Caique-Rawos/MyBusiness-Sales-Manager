@@ -82,7 +82,7 @@ export function ProdutoForm({ editing, categorias, regrasFiscais, onSubmit, onNe
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Input label="Preço de Custo" type="number" step="0.01" min="0" {...register('precoCusto')} />
             <Input label="Preço de Venda" type="number" step="0.01" min="0" {...register('precoVenda')} />
-            <Input label="Estoque" type="number" min="0" readOnly={!!editing} className={editing ? 'bg-gray-100 cursor-not-allowed' : ''} {...register('estoque')} />
+            <Input label="Estoque" type="number" min="0" readOnly={!!editing} className={editing ? 'bg-surface-muted cursor-not-allowed' : ''} {...register('estoque')} />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

@@ -68,7 +68,7 @@ export function RegraFiscalPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Regras Fiscais</h1>
+      <h1 className="text-2xl font-bold text-fg">Regras Fiscais</h1>
       <RegraFiscalForm editing={editing} onSubmit={handleSubmit} onNew={() => setEditing(null)} isPending={isPending} />
       <RegraFiscalTable regras={regras} isLoading={isLoading} onEdit={handleEdit} onDelete={setDeleting} />
       <ConfirmModal

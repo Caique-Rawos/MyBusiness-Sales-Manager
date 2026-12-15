@@ -83,11 +83,11 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
               placeholder="0,00"
               error={errors.valorTotal?.message}
               readOnly={valorTotalBloqueado}
-              className={valorTotalBloqueado ? 'bg-gray-100 cursor-not-allowed' : ''}
+              className={valorTotalBloqueado ? 'bg-surface-muted cursor-not-allowed' : ''}
               {...register('valorTotal')}
             />
             {valorTotalBloqueado && (
-              <p className="mt-1 text-xs text-gray-500">Gerenciado automaticamente pela venda vinculada.</p>
+              <p className="mt-1 text-xs text-fg-muted">Gerenciado automaticamente pela venda vinculada.</p>
             )}
           </div>
           <Input

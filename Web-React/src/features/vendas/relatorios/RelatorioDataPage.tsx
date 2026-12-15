@@ -18,7 +18,7 @@ export function RelatorioDataPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between print:hidden">
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-2xl font-bold text-fg">
           Relatório por Data — {formatDate(dataInicio)} a {formatDate(dataFinal)}
         </h1>
         <Button type="button" variant="secondary" onClick={() => window.print()}>
@@ -52,7 +52,7 @@ export function RelatorioDataPage() {
 
       {!isLoading && datas.length > 0 && (
         <div className="flex justify-end">
-          <p className="text-base font-bold text-gray-900">Total geral: {formatCurrency(total)}</p>
+          <p className="text-base font-bold text-fg">Total geral: {formatCurrency(total)}</p>
         </div>
       )}
     </div>

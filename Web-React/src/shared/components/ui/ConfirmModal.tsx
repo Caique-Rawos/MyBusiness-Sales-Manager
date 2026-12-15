@@ -28,12 +28,12 @@ export function ConfirmModal({
   return (
     <Modal open={open} onClose={onCancel} className="max-w-sm">
       <div className="flex flex-col items-center gap-4 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
           <TriangleAlert size={24} className="text-red-600" />
         </div>
         <div>
-          <p className="text-base font-semibold text-gray-900">{title}</p>
-          <p className="mt-1 text-sm text-gray-500">{description}</p>
+          <p className="text-base font-semibold text-fg">{title}</p>
+          <p className="mt-1 text-sm text-fg-muted">{description}</p>
         </div>
         <div className="flex w-full gap-3">
           <Button variant="secondary" className="flex-1" onClick={onCancel} disabled={isPending}>

@@ -37,8 +37,8 @@ export function RegraFiscalTable({ regras, isLoading, onEdit, onDelete }: RegraF
               <EmptyRow cols={8} />
             ) : (
               regras.map(r => (
-                <tr key={r.id} className="hover:bg-gray-50">
-                  <Td className="font-medium text-gray-900">{r.id}</Td>
+                <tr key={r.id} className="hover:bg-surface-subtle">
+                  <Td className="font-medium text-fg">{r.id}</Td>
                   <Td>{r.descricao}</Td>
                   <Td>{r.ncm}</Td>
                   <Td>{Number(r.icms).toFixed(2)}%</Td>
@@ -50,7 +50,7 @@ export function RegraFiscalTable({ regras, isLoading, onEdit, onDelete }: RegraF
                       <Button size="sm" variant="ghost" onClick={() => onEdit(r)} title="Editar">
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onDelete(r)} title="Excluir" className="text-red-500 hover:text-red-700">
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(r)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                         <Trash2 size={14} />
                       </Button>
                     </div>

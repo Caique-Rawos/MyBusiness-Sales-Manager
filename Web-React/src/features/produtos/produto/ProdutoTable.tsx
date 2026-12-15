@@ -37,8 +37,8 @@ export function ProdutoTable({ produtos, isLoading, onEdit, onDelete }: ProdutoT
               <EmptyRow cols={7} />
             ) : (
               produtos.map(p => (
-                <tr key={p.id} className="hover:bg-gray-50">
-                  <Td className="font-medium text-gray-900">{p.id}</Td>
+                <tr key={p.id} className="hover:bg-surface-subtle">
+                  <Td className="font-medium text-fg">{p.id}</Td>
                   <Td>{p.descricao}</Td>
                   <Td>{formatCurrency(p.valorCusto)}</Td>
                   <Td>{formatCurrency(p.valorVenda)}</Td>
@@ -49,7 +49,7 @@ export function ProdutoTable({ produtos, isLoading, onEdit, onDelete }: ProdutoT
                       <Button size="sm" variant="ghost" onClick={() => onEdit(p)} title="Editar">
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title="Excluir" className="text-red-500 hover:text-red-700">
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                         <Trash2 size={14} />
                       </Button>
                     </div>

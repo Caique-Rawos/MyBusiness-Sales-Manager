@@ -18,16 +18,16 @@ export function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-page px-4 py-10">
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2">
           <Logo className="h-10 w-10" />
-          <h1 className="text-lg font-semibold text-gray-900">Criar minha loja</h1>
+          <h1 className="text-lg font-semibold text-fg">Criar minha loja</h1>
         </div>
         <Card>
           <SignupForm onSubmit={handleSubmit} isPending={signupMutation.isPending} />
         </Card>
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-fg-muted">
           Já tem uma conta?{' '}
           <Link to="/login" className="font-medium text-blue-600 hover:underline">
             Entrar

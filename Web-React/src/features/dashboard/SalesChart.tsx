@@ -51,8 +51,8 @@ export function SalesChart({ data }: SalesChartProps) {
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload?.length) return null
     return (
-      <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-lg text-sm">
-        <p className="font-semibold text-gray-700 mb-2">{label}</p>
+      <div className="rounded-lg border border-line bg-surface p-3 shadow-lg text-sm">
+        <p className="font-semibold text-fg-soft mb-2">{label}</p>
         {payload.map((entry: any) => (
           <p key={entry.name} style={{ color: entry.color }} className="flex justify-between gap-4">
             <span>{entry.name}:</span>
@@ -87,7 +87,7 @@ export function SalesChart({ data }: SalesChartProps) {
             <Tooltip content={<CustomTooltip />} />
             <Legend
               content={() => (
-                <div className="flex justify-center gap-5 text-xs text-gray-600 mt-1">
+                <div className="flex justify-center gap-5 text-xs text-fg-secondary mt-1">
                   {[
                     { label: 'Histórico', color: '#3b82f6', dashed: false },
                     { label: 'Qtd. Histórico', color: '#10b981', dashed: false },

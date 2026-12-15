@@ -28,7 +28,7 @@ export function StatusPagamentoTable({ statusList, isLoading, onEdit, onDelete }
           {isLoading && <EmptyRow cols={4} message="Carregando..." />}
           {!isLoading && statusList.length === 0 && <EmptyRow cols={4} />}
           {!isLoading && statusList.map(s => (
-            <tr key={s.id} className="hover:bg-gray-50">
+            <tr key={s.id} className="hover:bg-surface-subtle">
               <Td>{s.id}</Td>
               <Td>
                 <Badge color={s.cor}>{s.descricao}</Badge>
@@ -36,10 +36,10 @@ export function StatusPagamentoTable({ statusList, isLoading, onEdit, onDelete }
               <Td>
                 <div className="flex items-center gap-2">
                   <span
-                    className="inline-block h-4 w-4 rounded-full border border-gray-200"
+                    className="inline-block h-4 w-4 rounded-full border border-line"
                     style={{ backgroundColor: s.cor }}
                   />
-                  <span className="text-xs text-gray-500 font-mono">{s.cor}</span>
+                  <span className="text-xs text-fg-muted font-mono">{s.cor}</span>
                 </div>
               </Td>
               <Td>
@@ -47,7 +47,7 @@ export function StatusPagamentoTable({ statusList, isLoading, onEdit, onDelete }
                   <Button size="sm" variant="ghost" onClick={() => onEdit(s)} title="Editar">
                     <Pencil size={14} />
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => onDelete(s)} title="Excluir" className="text-red-500 hover:text-red-700">
+                  <Button size="sm" variant="ghost" onClick={() => onDelete(s)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                     <Trash2 size={14} />
                   </Button>
                 </div>
