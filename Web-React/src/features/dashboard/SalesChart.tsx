@@ -27,14 +27,50 @@ interface ChartPoint {
   previsao: number | null
   qtdHistorico: number | null
   qtdPrevisao: number | null
+  isTransicao: boolean
 }
 
 const MESES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 const DATA_KEYS_QTD = ['qtdHistorico', 'qtdPrevisao']
+const DATA_KEYS_PREVISAO = ['previsao', 'qtdPrevisao']
 
 function formatMes(mes: string, t: TFunction<'dashboard'>) {
   const [m, y] = mes.split('-')
   return `${t(`chart.months.${MESES[Number(m) - 1]}`)}/${y.slice(2)}`
+}
+
+interface TooltipLinha {
+  dataKey?: unknown
+  name?: string
+  value?: number | null
+  color?: string
+  payload?: Partial<ChartPoint>
+}
+
+interface SalesChartTooltipProps {
+  active?: boolean
+  payload?: TooltipLinha[]
+  label?: string | number
+}
+
+export function SalesChartTooltip({ active, payload, label }: SalesChartTooltipProps) {
+  if (!active || !payload?.length) return null
+  const linhas = payload[0]?.payload?.isTransicao
+    ? payload.filter(entry => !DATA_KEYS_PREVISAO.includes(String(entry.dataKey)))
+    : payload
+  return (
+    <div className="rounded-lg border border-line bg-surface p-3 shadow-lg text-sm">
+      <p className="font-semibold text-fg-soft mb-2">{label}</p>
+      {linhas.map(entry => (
+        <p key={String(entry.dataKey)} style={{ color: entry.color }} className="flex justify-between gap-4">
+          <span>{entry.name}:</span>
+          <span className="font-medium">
+            {DATA_KEYS_QTD.includes(String(entry.dataKey)) ? entry.value : formatCurrency(entry.value ?? 0)}
+          </span>
+        </p>
+      ))}
+    </div>
+  )
 }
 
 export function SalesChart({ data }: SalesChartProps) {
@@ -49,27 +85,11 @@ export function SalesChart({ data }: SalesChartProps) {
       previsao: d.isPrevisao || isTransicao ? d.valorTotal : null,
       qtdHistorico: !d.isPrevisao || isTransicao ? d.quantidadeVendas : null,
       qtdPrevisao: d.isPrevisao || isTransicao ? d.quantidadeVendas : null,
+      isTransicao,
     }
   })
 
   const mesTransicao = primeiraPrevisaoIdx > 0 ? formatMes(data[primeiraPrevisaoIdx - 1].mes, t) : null
-
-  const CustomTooltip = ({ active, payload, label }: any) => {
-    if (!active || !payload?.length) return null
-    return (
-      <div className="rounded-lg border border-line bg-surface p-3 shadow-lg text-sm">
-        <p className="font-semibold text-fg-soft mb-2">{label}</p>
-        {payload.map((entry: any) => (
-          <p key={entry.dataKey} style={{ color: entry.color }} className="flex justify-between gap-4">
-            <span>{entry.name}:</span>
-            <span className="font-medium">
-              {DATA_KEYS_QTD.includes(entry.dataKey) ? entry.value : formatCurrency(entry.value ?? 0)}
-            </span>
-          </p>
-        ))}
-      </div>
-    )
-  }
 
   return (
     <Card title={t('chart.title')}>
@@ -90,7 +110,7 @@ export function SalesChart({ data }: SalesChartProps) {
               tick={{ fontSize: 11 }}
               width={30}
             />
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={<SalesChartTooltip />} />
             <Legend
               content={() => (
                 <div className="flex justify-center gap-5 text-xs text-fg-secondary mt-1">
