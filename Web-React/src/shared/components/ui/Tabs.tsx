@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 
 interface Tab {
   value: string
   label: string
+  icon?: ReactNode
 }
 
 interface TabsProps {
@@ -21,13 +23,14 @@ export function Tabs({ tabs, value, onChange }: TabsProps) {
             type="button"
             onClick={() => onChange(tab.value)}
             className={cn(
-              'border-b-2 px-1 py-3 text-sm font-medium transition-colors',
+              'flex items-center gap-1.5 border-b-2 px-1 py-3 text-sm font-medium transition-colors',
               value === tab.value
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
             )}
           >
             {tab.label}
+            {tab.icon}
           </button>
         ))}
       </nav>

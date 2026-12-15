@@ -5,6 +5,7 @@ import { useAuth } from '../../shared/context/AuthContext'
 import { Tabs } from '../../shared/components/ui/Tabs'
 import { Modal } from '../../shared/components/ui/Modal'
 import { ConfirmModal } from '../../shared/components/ui/ConfirmModal'
+import { OwnerCrown } from '../../shared/components/ui/OwnerCrown'
 import {
   useUsuarios,
   useCreateUsuario,
@@ -32,7 +33,7 @@ function extractErrorMessage(error: unknown, fallback: string): string {
 
 const TABS = [
   { value: 'usuarios', label: 'Usuários' },
-  { value: 'papeis', label: 'Papéis' },
+  { value: 'papeis', label: 'Papéis', icon: <OwnerCrown /> },
 ]
 
 export function UsuariosPage() {

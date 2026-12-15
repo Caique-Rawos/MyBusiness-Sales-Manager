@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Pencil, Crown, KeyRound, Trash2 } from 'lucide-react'
+import { Pencil, KeyRound, Trash2 } from 'lucide-react'
 import type { Usuario } from './types'
 import type { PapelResumo } from '../papel/types'
 import { Card } from '../../../shared/components/ui/Card'
 import Button from '../../../shared/components/ui/Button'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Modal } from '../../../shared/components/ui/Modal'
+import { OwnerCrown } from '../../../shared/components/ui/OwnerCrown'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../../shared/components/ui/Table'
 
 interface UsuarioTableProps {
@@ -70,11 +71,7 @@ export function UsuarioTable({
                   <Td className="font-medium text-gray-900">
                     <div className="flex items-center gap-1.5">
                       {usuario.nome}
-                      {usuario.isOwner && (
-                        <span title="Dono da loja">
-                          <Crown size={14} className="text-amber-500" />
-                        </span>
-                      )}
+                      {usuario.isOwner && <OwnerCrown title="Dono da loja" />}
                     </div>
                   </Td>
                   <Td>{usuario.email}</Td>
@@ -97,16 +94,6 @@ export function UsuarioTable({
                             <Pencil size={14} />
                           </Button>
                         )}
-                        {podeRedefinirSenha && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => onRedefinirSenha(usuario)}
-                            title="Redefinir senha"
-                          >
-                            <KeyRound size={14} />
-                          </Button>
-                        )}
                         <Button
                           size="sm"
                           variant="ghost"
@@ -116,6 +103,18 @@ export function UsuarioTable({
                         >
                           <Trash2 size={14} />
                         </Button>
+                        {podeRedefinirSenha && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => onRedefinirSenha(usuario)}
+                            title="Redefinir senha"
+                            className="gap-1 ring-1 ring-inset ring-amber-300 bg-gray-100 hover:bg-gray-200"
+                          >
+                            <KeyRound size={14} />
+                            <OwnerCrown />
+                          </Button>
+                        )}
                       </div>
                     )}
                   </Td>
