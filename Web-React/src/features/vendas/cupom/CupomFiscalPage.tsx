@@ -118,7 +118,7 @@ export function CupomFiscalPage() {
         </Button>
       </div>
 
-      <div id="cupomFiscal" className="mx-auto max-w-sm border border-gray-200 bg-white p-5 font-mono text-xs shadow-sm">
+      <div id="cupomFiscal" className="mx-auto max-w-sm border border-gray-200 bg-white p-5 font-mono text-xs text-gray-900 shadow-sm">
         <h3 className="text-center text-sm font-bold uppercase">{cupom.loja!.nomeFantasia}</h3>
         <p className="text-center">
           CNPJ: {cupom.loja!.cpfCnpj}<br />

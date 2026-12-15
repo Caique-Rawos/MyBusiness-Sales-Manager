@@ -67,8 +67,8 @@ export function UsuarioTable({
               <EmptyRow cols={4} />
             ) : (
               usuarios.map(usuario => (
-                <tr key={usuario.id} className="hover:bg-gray-50">
-                  <Td className="font-medium text-gray-900">
+                <tr key={usuario.id} className="hover:bg-surface-subtle">
+                  <Td className="font-medium text-fg">
                     <div className="flex items-center gap-1.5">
                       {usuario.nome}
                       {usuario.isOwner && <OwnerCrown title="Dono da loja" />}
@@ -80,7 +80,7 @@ export function UsuarioTable({
                       {usuario.isOwner ? (
                         <Badge color="#d97706">Acesso total</Badge>
                       ) : usuario.papeis.length === 0 ? (
-                        <span className="text-sm text-gray-400">Sem papel</span>
+                        <span className="text-sm text-fg-faint">Sem papel</span>
                       ) : (
                         usuario.papeis.map(papel => <Badge key={papel.id}>{papel.nome}</Badge>)
                       )}
@@ -99,7 +99,7 @@ export function UsuarioTable({
                           variant="ghost"
                           onClick={() => onDelete(usuario)}
                           title="Excluir"
-                          className="text-red-500 hover:text-red-700"
+                          className="text-red-500 hover:text-red-700 dark:hover:text-red-400"
                         >
                           <Trash2 size={14} />
                         </Button>
@@ -109,7 +109,7 @@ export function UsuarioTable({
                             variant="ghost"
                             onClick={() => onRedefinirSenha(usuario)}
                             title="Redefinir senha"
-                            className="gap-1 ring-1 ring-inset ring-amber-300 bg-gray-100 hover:bg-gray-200"
+                            className="gap-1 ring-1 ring-inset ring-amber-300 bg-surface-muted hover:bg-surface-strong"
                           >
                             <KeyRound size={14} />
                             <OwnerCrown />
@@ -129,10 +129,10 @@ export function UsuarioTable({
         <div className="space-y-4">
           <div className="flex flex-wrap gap-3">
             {papeis.length === 0 ? (
-              <span className="text-sm text-gray-400">Nenhum papel cadastrado ainda.</span>
+              <span className="text-sm text-fg-faint">Nenhum papel cadastrado ainda.</span>
             ) : (
               papeis.map(papel => (
-                <label key={papel.id} className="flex items-center gap-1.5 text-sm text-gray-600">
+                <label key={papel.id} className="flex items-center gap-1.5 text-sm text-fg-secondary">
                   <input
                     type="checkbox"
                     checked={selectedPapelIds.includes(papel.id)}

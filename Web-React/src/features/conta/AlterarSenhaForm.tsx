@@ -41,7 +41,7 @@ export function AlterarSenhaForm({ onSubmit, isPending }: AlterarSenhaFormProps)
           error={errors.confirmacao?.message}
           {...register('confirmacao')}
         />
-        <p className="text-sm text-gray-500">Suas sessões em outros dispositivos serão encerradas.</p>
+        <p className="text-sm text-fg-muted">Suas sessões em outros dispositivos serão encerradas.</p>
         <Button type="submit" disabled={isPending}>
           {isPending ? 'Salvando...' : 'Alterar senha'}
         </Button>

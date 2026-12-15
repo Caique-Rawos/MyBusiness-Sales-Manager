@@ -30,7 +30,7 @@ export function EstoquePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Consulta de Estoque</h1>
+      <h1 className="text-2xl font-bold text-fg">Consulta de Estoque</h1>
 
       <Card title="Filtros">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -80,8 +80,8 @@ export function EstoquePage() {
                 movimentos.map(m => {
                   const tipo = TIPO_CONFIG[m.tipo]
                   return (
-                    <tr key={m.id} className="hover:bg-gray-50">
-                      <Td className="font-medium text-gray-900">{m.id}</Td>
+                    <tr key={m.id} className="hover:bg-surface-subtle">
+                      <Td className="font-medium text-fg">{m.id}</Td>
                       <Td>{m.produto?.descricao ?? `#${m.idProduto}`}</Td>
                       <Td>
                         <Badge color={tipo.color}>{tipo.label}</Badge>

@@ -26,10 +26,10 @@ export function ControlePontoPage() {
       return <p className="text-sm text-red-600">Não foi possível carregar os funcionários.</p>
     }
     if (semFuncionarios) {
-      return <p className="text-sm text-gray-500">Cadastre um funcionário para consultar.</p>
+      return <p className="text-sm text-fg-muted">Cadastre um funcionário para consultar.</p>
     }
     if (idCracha === undefined) {
-      return <p className="text-sm text-gray-500">Selecione um funcionário para consultar.</p>
+      return <p className="text-sm text-fg-muted">Selecione um funcionário para consultar.</p>
     }
     if (pontos.isError) {
       return <p className="text-sm text-red-600">Não foi possível carregar os registros de ponto.</p>
@@ -47,19 +47,19 @@ export function ControlePontoPage() {
     }
     return (
       <div className="space-y-4">
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-fg-soft">
           <strong>Semana de</strong> {dias[0].data.toLocaleDateString('pt-BR')} a{' '}
           {dias[dias.length - 1].data.toLocaleDateString('pt-BR')}
         </p>
         <PontoCalendario dias={dias} />
-        <p className="text-sm text-gray-500">Exibindo as marcações registradas nos últimos 7 dias.</p>
+        <p className="text-sm text-fg-muted">Exibindo as marcações registradas nos últimos 7 dias.</p>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Controle de Ponto</h1>
+      <h1 className="text-2xl font-bold text-fg">Controle de Ponto</h1>
 
       <Card title="Filtros">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

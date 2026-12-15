@@ -15,7 +15,7 @@ interface TabsProps {
 
 export function Tabs({ tabs, value, onChange }: TabsProps) {
   return (
-    <div className="border-b border-gray-200">
+    <div className="border-b border-line">
       <nav className="-mb-px flex gap-6">
         {tabs.map(tab => (
           <button
@@ -26,7 +26,7 @@ export function Tabs({ tabs, value, onChange }: TabsProps) {
               'flex items-center gap-1.5 border-b-2 px-1 py-3 text-sm font-medium transition-colors',
               value === tab.value
                 ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
+                : 'border-transparent text-fg-muted hover:border-line-strong hover:text-fg-soft',
             )}
           >
             {tab.label}

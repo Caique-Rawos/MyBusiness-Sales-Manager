@@ -22,12 +22,12 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div className={cn('relative z-10 w-full max-w-md rounded-xl bg-white p-6 shadow-xl', className)}>
+      <div className={cn('relative z-10 w-full max-w-md rounded-xl bg-surface p-6 shadow-xl', className)}>
         <div className="flex items-center justify-between mb-4">
-          {title && <h3 className="text-lg font-semibold text-gray-900">{title}</h3>}
+          {title && <h3 className="text-lg font-semibold text-fg">{title}</h3>}
           <button
             onClick={onClose}
-            className="ml-auto rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="ml-auto rounded-lg p-1 text-fg-faint hover:bg-surface-muted hover:text-fg-secondary"
           >
             <X size={18} />
           </button>

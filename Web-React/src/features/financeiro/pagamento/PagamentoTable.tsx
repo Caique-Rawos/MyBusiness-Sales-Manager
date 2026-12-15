@@ -26,7 +26,7 @@ export function PagamentoTable({ pagamentos, isLoading, onEdit, onDelete }: Paga
           {isLoading && <EmptyRow cols={3} message="Carregando..." />}
           {!isLoading && pagamentos.length === 0 && <EmptyRow cols={3} />}
           {!isLoading && pagamentos.map(p => (
-            <tr key={p.id} className="hover:bg-gray-50">
+            <tr key={p.id} className="hover:bg-surface-subtle">
               <Td>{p.id}</Td>
               <Td>{p.descricao}</Td>
               <Td>
@@ -34,7 +34,7 @@ export function PagamentoTable({ pagamentos, isLoading, onEdit, onDelete }: Paga
                   <Button size="sm" variant="ghost" onClick={() => onEdit(p)} title="Editar">
                     <Pencil size={14} />
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title="Excluir" className="text-red-500 hover:text-red-700">
+                  <Button size="sm" variant="ghost" onClick={() => onDelete(p)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                     <Trash2 size={14} />
                   </Button>
                 </div>

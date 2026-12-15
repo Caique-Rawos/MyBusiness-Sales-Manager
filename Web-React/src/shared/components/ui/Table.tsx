@@ -3,8 +3,8 @@ import { cn } from '../../lib/utils'
 
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-xl border border-gray-200">
-      <table className={cn('min-w-full text-sm text-left text-gray-700', className)} {...props} />
+    <div className="w-full overflow-x-auto rounded-xl border border-line">
+      <table className={cn('min-w-full text-sm text-left text-fg-soft', className)} {...props} />
     </div>
   )
 }
@@ -12,14 +12,14 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
 export function Thead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn('bg-gray-50 text-xs text-gray-500 uppercase tracking-wider border-b border-gray-200', className)}
+      className={cn('bg-surface-subtle text-xs text-fg-muted uppercase tracking-wider border-b border-line', className)}
       {...props}
     />
   )
 }
 
 export function Tbody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn('divide-y divide-gray-100 bg-white', className)} {...props} />
+  return <tbody className={cn('divide-y divide-line-subtle bg-surface', className)} {...props} />
 }
 
 export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
@@ -33,7 +33,7 @@ export function Td({ className, ...props }: TdHTMLAttributes<HTMLTableCellElemen
 export function EmptyRow({ cols, message = 'Nenhum registro encontrado.' }: { cols: number; message?: string }) {
   return (
     <tr>
-      <td colSpan={cols} className="px-4 py-8 text-center text-gray-400">
+      <td colSpan={cols} className="px-4 py-8 text-center text-fg-faint">
         {message}
       </td>
     </tr>

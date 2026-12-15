@@ -49,7 +49,7 @@ export function LojaPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Minha Loja</h1>
+      <h1 className="text-2xl font-bold text-fg">Minha Loja</h1>
       <LojaForm loja={loja} onSubmit={handleSubmit} isPending={saveMutation.isPending} />
       {isOwner && (
         <ChaveApiCard

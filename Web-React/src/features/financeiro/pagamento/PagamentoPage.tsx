@@ -52,7 +52,7 @@ export function PagamentoPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Formas de Pagamento</h1>
+      <h1 className="text-2xl font-bold text-fg">Formas de Pagamento</h1>
       <PagamentoForm
         editing={editing}
         onSubmit={handleSubmit}

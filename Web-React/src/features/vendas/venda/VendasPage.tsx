@@ -56,7 +56,7 @@ export function VendasPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Vendas</h1>
+      <h1 className="text-2xl font-bold text-fg">Vendas</h1>
       <VendaForm
         clientes={clientes}
         onSubmit={handleSubmit}

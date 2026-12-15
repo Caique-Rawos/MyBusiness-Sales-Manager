@@ -46,10 +46,10 @@ export function StatusPagamentoForm({ editing, onSubmit, onNew, isPending }: Sta
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-gray-700">Cor</label>
+            <label className="text-sm font-medium text-fg-soft">Cor</label>
             <input
               type="color"
-              className="h-10 w-16 rounded-lg border border-gray-300 cursor-pointer"
+              className="h-10 w-16 rounded-lg border border-line-strong cursor-pointer"
               {...register('cor')}
             />
           </div>

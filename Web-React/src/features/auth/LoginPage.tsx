@@ -29,11 +29,11 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-page px-4">
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2">
           <Logo className="h-10 w-10" />
-          <h1 className="text-lg font-semibold text-gray-900">MyBusiness Sales Manager</h1>
+          <h1 className="text-lg font-semibold text-fg">MyBusiness Sales Manager</h1>
         </div>
         <Card>
           <LoginForm onSubmit={handleSubmit} isPending={loginMutation.isPending} />
@@ -41,14 +41,14 @@ export function LoginPage() {
         <Button
           type="button"
           variant="secondary"
-          className="w-full border border-gray-300 bg-white"
+          className="w-full border border-line-strong bg-surface"
           disabled={isPending}
           onClick={handleConvidado}
         >
           <UserRound size={16} />
           {convidadoMutation.isPending ? 'Entrando como convidado...' : 'Entrar como convidado'}
         </Button>
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-fg-muted">
           Ainda não tem uma loja?{' '}
           <Link to="/signup" className="font-medium text-blue-600 hover:underline">
             Criar minha loja

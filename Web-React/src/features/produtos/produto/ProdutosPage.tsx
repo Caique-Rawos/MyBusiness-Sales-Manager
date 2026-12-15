@@ -86,7 +86,7 @@ export function ProdutosPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Produtos</h1>
+      <h1 className="text-2xl font-bold text-fg">Produtos</h1>
       <ProdutoForm
         editing={editing}
         categorias={categorias}

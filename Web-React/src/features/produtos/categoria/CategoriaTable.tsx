@@ -32,15 +32,15 @@ export function CategoriaTable({ categorias, isLoading, onEdit, onDelete }: Cate
               <EmptyRow cols={3} />
             ) : (
               categorias.map(c => (
-                <tr key={c.id} className="hover:bg-gray-50">
-                  <Td className="font-medium text-gray-900">{c.id}</Td>
+                <tr key={c.id} className="hover:bg-surface-subtle">
+                  <Td className="font-medium text-fg">{c.id}</Td>
                   <Td>{c.descricao}</Td>
                   <Td>
                     <div className="flex gap-1">
                       <Button size="sm" variant="ghost" onClick={() => onEdit(c)} title="Editar">
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onDelete(c)} title="Excluir" className="text-red-500 hover:text-red-700">
+                      <Button size="sm" variant="ghost" onClick={() => onDelete(c)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                         <Trash2 size={14} />
                       </Button>
                     </div>

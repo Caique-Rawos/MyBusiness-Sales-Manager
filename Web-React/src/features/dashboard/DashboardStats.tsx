@@ -31,25 +31,25 @@ export function DashboardStats({ historico, previsoes }: DashboardStatsProps) {
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <Card>
         <div className="flex items-start gap-4">
-          <div className="rounded-lg bg-blue-100 p-2.5">
+          <div className="rounded-lg bg-blue-100 p-2.5 dark:bg-blue-500/15">
             <DollarSign className="h-5 w-5 text-blue-600" />
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-500">Receita Total</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">{formatCurrency(totalReceita)}</p>
-            <p className="mt-1 text-xs text-gray-400">Histórico acumulado</p>
+            <p className="text-sm text-fg-muted">Receita Total</p>
+            <p className="mt-1 text-2xl font-bold text-fg">{formatCurrency(totalReceita)}</p>
+            <p className="mt-1 text-xs text-fg-faint">Histórico acumulado</p>
           </div>
         </div>
       </Card>
 
       <Card>
         <div className="flex items-start gap-4">
-          <div className="rounded-lg bg-green-100 p-2.5">
+          <div className="rounded-lg bg-green-100 p-2.5 dark:bg-green-500/15">
             <TrendingUp className="h-5 w-5 text-green-600" />
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-500">Último Mês</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-sm text-fg-muted">Último Mês</p>
+            <p className="mt-1 text-2xl font-bold text-fg">
               {ultimoMes ? formatCurrency(ultimoMes.valorTotal) : 'R$ 0,00'}
             </p>
             <p className={`mt-1 text-xs font-medium ${ultimoMesGrowth >= 0 ? 'text-green-600' : 'text-red-500'}`}>
@@ -61,12 +61,12 @@ export function DashboardStats({ historico, previsoes }: DashboardStatsProps) {
 
       <Card>
         <div className="flex items-start gap-4">
-          <div className="rounded-lg bg-amber-100 p-2.5">
+          <div className="rounded-lg bg-amber-100 p-2.5 dark:bg-amber-500/15">
             <Eye className="h-5 w-5 text-amber-600" />
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-500">Previsão Próximo Mês</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-sm text-fg-muted">Previsão Próximo Mês</p>
+            <p className="mt-1 text-2xl font-bold text-fg">
               {proximaPrevisao ? formatCurrency(proximaPrevisao.valorTotal) : 'R$ 0,00'}
             </p>
             <p className={`mt-1 text-xs font-medium ${previsaoGrowth >= 0 ? 'text-green-600' : 'text-red-500'}`}>

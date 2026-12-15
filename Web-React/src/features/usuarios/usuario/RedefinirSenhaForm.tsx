@@ -18,7 +18,7 @@ export function RedefinirSenhaForm({ onSubmit, onCancel, isPending }: RedefinirS
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <p className="text-sm text-gray-500">O usuário será desconectado e precisará entrar com a nova senha.</p>
+      <p className="text-sm text-fg-muted">O usuário será desconectado e precisará entrar com a nova senha.</p>
       <Input
         label="Nova senha"
         type="password"

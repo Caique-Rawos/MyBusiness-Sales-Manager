@@ -73,7 +73,7 @@ export function ContasReceberPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Contas a Receber</h1>
+      <h1 className="text-2xl font-bold text-fg">Contas a Receber</h1>
       <ContaForm
         title="Nova Conta a Receber"
         formasPagamento={formasPagamento}

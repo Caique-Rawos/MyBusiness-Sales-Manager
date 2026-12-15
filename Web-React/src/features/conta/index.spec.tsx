@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from '../../shared/context/ThemeContext'
 import MockAdapter from 'axios-mock-adapter'
 import toast from 'react-hot-toast'
 import http from '../../shared/api/http'
@@ -24,12 +25,14 @@ function renderPage(isConvidado: boolean, logout = vi.fn()) {
     logout,
   } as unknown as ReturnType<typeof useAuth>)
   render(
-    <MemoryRouter initialEntries={['/minha-conta']}>
-      <Routes>
-        <Route path="/minha-conta" element={<MinhaContaPage />} />
-        <Route path="/login" element={<p>Tela de login</p>} />
-      </Routes>
-    </MemoryRouter>,
+    <ThemeProvider>
+      <MemoryRouter initialEntries={['/minha-conta']}>
+        <Routes>
+          <Route path="/minha-conta" element={<MinhaContaPage />} />
+          <Route path="/login" element={<p>Tela de login</p>} />
+        </Routes>
+      </MemoryRouter>
+    </ThemeProvider>,
     { wrapper: createQueryWrapper().Wrapper },
   )
 }
