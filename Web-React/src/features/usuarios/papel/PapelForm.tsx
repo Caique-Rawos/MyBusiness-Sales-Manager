@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { papelSchema, type PapelFormData } from './schemas'
 import type { Papel, PermissaoResumo } from './types'
 import Input from '../../../shared/components/ui/Input'
+import { isTextoSistema, traduzirTextoSistema } from '../../../shared/lib/system-text'
 import Button from '../../../shared/components/ui/Button'
 import { Card } from '../../../shared/components/ui/Card'
 import { Table, Thead, Tbody, Th, Td } from '../../../shared/components/ui/Table'
@@ -57,7 +58,7 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
 
   useEffect(() => {
     if (editing) {
-      reset({ nome: editing.nome, permissaoIds: editing.permissoes.map(p => p.id) })
+      reset({ nome: traduzirTextoSistema(editing.nome), permissaoIds: editing.permissoes.map(p => p.id) })
     } else {
       reset({ nome: '', permissaoIds: [] })
     }
@@ -67,7 +68,9 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
     <Card title={editing ? t('papel.editingTitle', { id: editing.id }) : t('papel.newTitle')}>
       <form
         onSubmit={handleSubmit(data => {
-          onSubmit(data)
+          const original = editing?.nome
+          const manteveTextoSistema = !!original && isTextoSistema(original) && data.nome === traduzirTextoSistema(original)
+          onSubmit(manteveTextoSistema ? { ...data, nome: original } : data)
           if (!editing) reset({ nome: '', permissaoIds: [] })
         })}
         className="space-y-4"

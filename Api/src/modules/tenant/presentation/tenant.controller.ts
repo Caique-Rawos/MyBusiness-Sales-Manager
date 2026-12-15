@@ -12,7 +12,7 @@ import { Moeda } from '../domain/moeda';
 export class TenantController {
   constructor(private readonly tenantService: TenantService) {}
 
-  @ApiOperation({ summary: 'Alterar a moeda da loja (só o dono)' })
+  @ApiOperation({ summary: 'Change the store currency (owner only)' })
   @UseGuards(OwnerGuard)
   @Put('moeda')
   async alterarMoeda(

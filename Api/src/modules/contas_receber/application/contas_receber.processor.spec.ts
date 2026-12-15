@@ -20,7 +20,7 @@ describe('ContasReceberProcessor', () => {
   it('should create a contas_receber without forma/status de pagamento', async () => {
     const data = {
       idVenda: 1,
-      descricao: 'Lançamento de Venda',
+      descricao: 'i18n:SALE_ENTRY',
       schema: 'tenant_1',
       tenantId: 1,
     };
@@ -29,7 +29,7 @@ describe('ContasReceberProcessor', () => {
 
     expect(tenantContext.runWithTenant).toHaveBeenCalledWith({ schema: 'tenant_1', tenantId: 1 }, expect.any(Function));
     expect(contasReceberService.create).toHaveBeenCalledWith({
-      descricao: 'Lançamento de Venda',
+      descricao: 'i18n:SALE_ENTRY',
       valorTotal: 0,
       idPagamento: undefined,
       idStatusPagamento: undefined,

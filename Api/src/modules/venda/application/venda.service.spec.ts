@@ -46,7 +46,7 @@ describe('VendaService', () => {
     expect(repository.create).toHaveBeenCalledWith(dto);
     expect(contasReceberQueue.add).toHaveBeenCalledWith(JOB_NAMES.CONTAS_RECEBER.CRIAR, {
       idVenda: 10,
-      descricao: 'Lançamento de Venda',
+      descricao: 'i18n:SALE_ENTRY',
       schema: 'public',
       tenantId: 0,
     });

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { usuarioSchema, type UsuarioFormData } from './schemas'
 import type { PapelResumo } from '../papel/types'
 import Input from '../../../shared/components/ui/Input'
+import { traduzirTextoSistema } from '../../../shared/lib/system-text'
 import Button from '../../../shared/components/ui/Button'
 import { Card } from '../../../shared/components/ui/Card'
 
@@ -67,7 +68,7 @@ export function UsuarioForm({ papeis, podeAtribuirPapeis, onSubmit, isPending }:
                           )
                         }}
                       />
-                      {papel.nome}
+                      {traduzirTextoSistema(papel.nome)}
                     </label>
                   ))
                 )}

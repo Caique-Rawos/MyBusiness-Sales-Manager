@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
@@ -26,7 +27,7 @@ export class ProdutoService {
       await this.estoqueQueue.add(JOB_NAMES.ESTOQUE.ENTRADA, {
         idProduto: produto.id,
         quantidade: produto.estoque,
-        motivo: 'Cadastro de produto',
+        motivo: systemText('PRODUCT_REGISTRATION'),
         schema,
         tenantId,
       });

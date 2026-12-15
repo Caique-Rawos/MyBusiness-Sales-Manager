@@ -148,4 +148,31 @@ describe('PapelForm', () => {
     render(<PapelForm editing={null} permissoes={semSeparador} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
     expect(screen.getByText('modulo-novo')).toBeInTheDocument()
   })
+
+  describe('role created by the system (Administrador)', () => {
+    const admin: Papel = { id: 1, nome: 'i18n:ADMIN_ROLE', tenantId: 1, permissoes: [permissoes[0]] }
+
+    it('should show the translated name and keep the tag when saved unchanged', async () => {
+      const onSubmit = vi.fn()
+      render(<PapelForm editing={admin} permissoes={permissoes} onSubmit={onSubmit} onNew={vi.fn()} isPending={false} />)
+
+      await waitFor(() => expect(screen.getByLabelText('Nome do papel')).toHaveValue('Administrador'))
+      fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalled())
+      expect(onSubmit.mock.calls[0][0].nome).toBe('i18n:ADMIN_ROLE')
+    })
+
+    it('should save the new name when the owner renames it', async () => {
+      const onSubmit = vi.fn()
+      render(<PapelForm editing={admin} permissoes={permissoes} onSubmit={onSubmit} onNew={vi.fn()} isPending={false} />)
+
+      await waitFor(() => expect(screen.getByLabelText('Nome do papel')).toHaveValue('Administrador'))
+      fireEvent.change(screen.getByLabelText('Nome do papel'), { target: { value: 'Gerente' } })
+      fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalled())
+      expect(onSubmit.mock.calls[0][0].nome).toBe('Gerente')
+    })
+  })
 })

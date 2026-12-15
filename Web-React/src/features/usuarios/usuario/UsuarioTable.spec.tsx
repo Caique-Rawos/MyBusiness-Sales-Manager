@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { UsuarioTable } from './UsuarioTable'
+import i18n from '../../../shared/i18n'
 import type { Usuario } from './types'
 import type { PapelResumo } from '../papel/types'
 
@@ -186,5 +187,15 @@ describe('UsuarioTable', () => {
 
     fireEvent.click(screen.getByTitle('Editar papéis'))
     expect(screen.getByRole('button', { name: 'Salvando...' })).toBeInTheDocument()
+  })
+
+  it('should translate the guest name and the admin role created by the system', async () => {
+    const convidado: Usuario = { ...comum, id: 3, nome: 'i18n:GUEST_NAME', papeis: [{ id: 9, nome: 'i18n:ADMIN_ROLE' }] }
+    await i18n.changeLanguage('en')
+    render(<UsuarioTable usuarios={[convidado]} papeis={papeis} isLoading={false} isSaving={false} onUpdatePapeis={vi.fn()} podeEditarPapeis={() => true} podeRedefinirSenha onRedefinirSenha={vi.fn()} onDelete={vi.fn()} />)
+
+    expect(screen.getByText('Guest')).toBeInTheDocument()
+    expect(screen.getByText('Administrator')).toBeInTheDocument()
+    expect(screen.queryByText(/i18n:/)).not.toBeInTheDocument()
   })
 })

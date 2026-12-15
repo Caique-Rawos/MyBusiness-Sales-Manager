@@ -5,6 +5,7 @@ import type { ContasReceber } from './contas-receber/types'
 import { Badge } from '../../shared/components/ui/Badge'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../shared/components/ui/Table'
 import { formatCurrency, formatDate } from '../../shared/lib/utils'
+import { traduzirTextoSistema } from '../../shared/lib/system-text'
 import { Card } from '../../shared/components/ui/Card'
 import Button from '../../shared/components/ui/Button'
 
@@ -47,7 +48,7 @@ export function ContaTable({ title, contas, isLoading, showLancamento, onEdit, o
           {!isLoading && contas.map(conta => (
             <tr key={conta.id}>
               <Td>{conta.id}</Td>
-              <Td>{conta.descricao}</Td>
+              <Td>{traduzirTextoSistema(conta.descricao)}</Td>
               {showLancamento && <Td>{getLancamento(conta)}</Td>}
               <Td>{formatCurrency(conta.valorTotal)}</Td>
               <Td>

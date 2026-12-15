@@ -2,6 +2,7 @@ import { Pencil, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Papel } from './types'
 import { Card } from '../../../shared/components/ui/Card'
+import { traduzirTextoSistema } from '../../../shared/lib/system-text'
 import Button from '../../../shared/components/ui/Button'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../../shared/components/ui/Table'
@@ -36,7 +37,7 @@ export function PapelTable({ papeis, isLoading, onEdit, onDelete }: PapelTablePr
             ) : (
               papeis.map(papel => (
                 <tr key={papel.id} className="hover:bg-surface-subtle">
-                  <Td className="font-medium text-fg">{papel.nome}</Td>
+                  <Td className="font-medium text-fg">{traduzirTextoSistema(papel.nome)}</Td>
                   <Td>
                     <Badge>{t('papel.permissionCount', { count: papel.permissoes.length })}</Badge>
                   </Td>

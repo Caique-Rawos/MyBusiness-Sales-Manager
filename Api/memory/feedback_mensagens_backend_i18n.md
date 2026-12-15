@@ -14,4 +14,4 @@ Toda mensagem do backend que chega ao frontend e pode aparecer para o usuário �
 - Código novo em `USER_ERRORS` exige a tradução correspondente nos três idiomas do `../Web-React` (chave `apiErrors.<CODIGO>`).
 - Mensagem que o front nunca exibe (logs, 401 tratado pelo interceptor, erros que o front troca por mensagem genérica): string simples em inglês, sem código.
 - Antes de decidir, conferir no front se a mensagem é exibida (`extractErrorMessage`/`getApiErrorMessage`). Se uma tela passar a exibir uma mensagem que hoje não exibe, ela ganha código.
-- Dados criados pelo sistema que o usuário edita (papel "Administrador", "Loja de Demonstração") são dados, não mensagens: não entram nessa regra.
+- Texto gerado pelo sistema e gravado num campo visível (ex.: descrição "Lançamento de Venda" da conta a receber) também segue a regra: grava a tag `systemText(CODIGO)` (`i18n:CODIGO`, em `src/shared/i18n/system-text.ts`) e o front traduz por `systemTexts.<CODIGO>`.

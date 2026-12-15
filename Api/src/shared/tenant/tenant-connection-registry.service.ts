@@ -38,7 +38,7 @@ export class TenantConnectionRegistryService implements OnModuleDestroy {
     const dataSource = this.dataSources.get(schema);
     if (!dataSource) {
       throw new Error(
-        `Nenhum DataSource inicializado para o schema "${schema}". Chame ensureDataSource() antes de usar o contexto de tenant.`,
+        `No DataSource initialized for schema "${schema}". Call ensureDataSource() before using the tenant context.`,
       );
     }
     return dataSource;

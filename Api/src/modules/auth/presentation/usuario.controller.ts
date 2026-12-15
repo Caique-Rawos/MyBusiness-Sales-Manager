@@ -32,7 +32,7 @@ function toPublicUsuario(usuario: UsuarioComPapeis) {
   return publico;
 }
 
-@ApiTags('Usuarios')
+@ApiTags('Users')
 @Controller('usuarios')
 export class UsuarioController {
   constructor(
@@ -53,7 +53,7 @@ export class UsuarioController {
     return usuarios.map(toPublicUsuario);
   }
 
-  @ApiOperation({ summary: 'Alterar a própria senha (encerra as demais sessões)' })
+  @ApiOperation({ summary: 'Change own password (ends all other sessions)' })
   @HttpCode(204)
   @Put('me/senha')
   async alterarSenha(
@@ -65,7 +65,7 @@ export class UsuarioController {
     setRefreshCookie(res, result.refreshToken);
   }
 
-  @ApiOperation({ summary: 'Redefinir a senha de um usuário da loja (somente o dono)' })
+  @ApiOperation({ summary: 'Reset the password of a store user (owner only)' })
   @UseGuards(OwnerGuard)
   @HttpCode(204)
   @Put(':id/senha')

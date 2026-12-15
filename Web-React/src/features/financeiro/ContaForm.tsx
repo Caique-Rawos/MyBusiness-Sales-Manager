@@ -9,6 +9,7 @@ import type { ContasPagar } from './contas-pagar/types'
 import type { ContasReceber } from './contas-receber/types'
 import Input from '../../shared/components/ui/Input'
 import { DateInput } from '../../shared/components/ui/DateInput'
+import { isTextoSistema, traduzirTextoSistema } from '../../shared/lib/system-text'
 import Select from '../../shared/components/ui/Select'
 import Button from '../../shared/components/ui/Button'
 import { Card } from '../../shared/components/ui/Card'
@@ -42,7 +43,7 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
     if (editing) {
       if (aguardandoPagamento || aguardandoStatus) return
       reset({
-        descricao: editing.descricao,
+        descricao: traduzirTextoSistema(editing.descricao),
         valorTotal: editing.valorTotal,
         valorPago: editing.valorPago,
         dataVencimento: editing.dataVencimento?.slice(0, 10),
@@ -57,12 +58,14 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
   }, [editing?.id, reset, aguardandoPagamento, aguardandoStatus])
 
   function handleFormSubmit(data: ContaFormData) {
-    onSubmit(data)
+    const original = editing?.descricao
+    const manteveTextoSistema = !!original && isTextoSistema(original) && data.descricao === traduzirTextoSistema(original)
+    onSubmit(manteveTextoSistema ? { ...data, descricao: original } : data)
     if (!editing) reset()
   }
 
   return (
-    <Card title={editing ? t('common.editing', { name: editing.descricao }) : title}>
+    <Card title={editing ? t('common.editing', { name: traduzirTextoSistema(editing.descricao) }) : title}>
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input

@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { ConflictException, Inject, Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
@@ -71,7 +72,7 @@ export class TenantProvisioningService {
 
       const permissoes = await this.permissaoRepository.findAll();
       const papel = await this.papelRepository.create({
-        nome: 'Administrador',
+        nome: systemText('ADMIN_ROLE'),
         tenantId: tenant.id,
         permissaoIds: permissoes.map((permissao) => permissao.id),
       });

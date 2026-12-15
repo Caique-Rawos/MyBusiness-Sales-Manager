@@ -7,6 +7,7 @@ import { useStatusPagamentos } from '../status-pagamento/hooks'
 import { ContaForm } from '../ContaForm'
 import { ContaTable } from '../ContaTable'
 import { ConfirmModal } from '../../../shared/components/ui/ConfirmModal'
+import { traduzirTextoSistema } from '../../../shared/lib/system-text'
 import type { ContasReceber } from './types'
 import type { ContaFormData } from '../schemas'
 
@@ -95,7 +96,7 @@ export function ContasReceberPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={t('common.deleteTitle', { name: deleting?.descricao })}
+        title={t('common.deleteTitle', { name: traduzirTextoSistema(deleting?.descricao) })}
         description={t('conta.deleteDescription')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}

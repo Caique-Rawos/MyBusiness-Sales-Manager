@@ -52,5 +52,11 @@
   "datePicker": {
     "open": "Abrir calendario",
     "placeholder": "dd/mm/aaaa"
+  },
+  "systemTexts": {
+    "SALE_ENTRY": "Registro de venta",
+    "GUEST_NAME": "Invitado",
+    "ADMIN_ROLE": "Administrador",
+    "PRODUCT_REGISTRATION": "Registro de producto"
   }
 }

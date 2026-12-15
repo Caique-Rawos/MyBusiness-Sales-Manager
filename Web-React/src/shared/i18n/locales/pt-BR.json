@@ -52,5 +52,11 @@
   "datePicker": {
     "open": "Abrir calendário",
     "placeholder": "dd/mm/aaaa"
+  },
+  "systemTexts": {
+    "SALE_ENTRY": "Lançamento de Venda",
+    "GUEST_NAME": "Convidado",
+    "ADMIN_ROLE": "Administrador",
+    "PRODUCT_REGISTRATION": "Cadastro de produto"
   }
 }

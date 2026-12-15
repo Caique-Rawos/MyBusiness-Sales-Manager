@@ -4,7 +4,7 @@ import { PERMISSAO_REPOSITORY, PermissaoRepository } from '../domain/permissao.r
 import { PERMISSOES } from '../application/permission-catalog';
 import { RequirePermission } from './decorators/require-permission.decorator';
 
-@ApiTags('Permissoes')
+@ApiTags('Permissions')
 @Controller('permissoes')
 export class PermissaoController {
   constructor(

@@ -44,7 +44,7 @@ describe('ProdutoService', () => {
     expect(estoqueQueue.add).toHaveBeenCalledWith(JOB_NAMES.ESTOQUE.ENTRADA, {
       idProduto: 5,
       quantidade: 10,
-      motivo: 'Cadastro de produto',
+      motivo: 'i18n:PRODUCT_REGISTRATION',
       schema: 'public',
       tenantId: 0,
     });

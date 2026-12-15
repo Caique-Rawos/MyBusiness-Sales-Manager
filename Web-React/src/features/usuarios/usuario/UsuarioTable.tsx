@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { Usuario } from './types'
 import type { PapelResumo } from '../papel/types'
 import { Card } from '../../../shared/components/ui/Card'
+import { traduzirTextoSistema } from '../../../shared/lib/system-text'
 import Button from '../../../shared/components/ui/Button'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Modal } from '../../../shared/components/ui/Modal'
@@ -72,7 +73,7 @@ export function UsuarioTable({
                 <tr key={usuario.id} className="hover:bg-surface-subtle">
                   <Td className="font-medium text-fg">
                     <div className="flex items-center gap-1.5">
-                      {usuario.nome}
+                      {traduzirTextoSistema(usuario.nome)}
                       {usuario.isOwner && <OwnerCrown title={t('usuario.owner')} />}
                     </div>
                   </Td>
@@ -84,7 +85,7 @@ export function UsuarioTable({
                       ) : usuario.papeis.length === 0 ? (
                         <span className="text-sm text-fg-faint">{t('usuario.noRole')}</span>
                       ) : (
-                        usuario.papeis.map(papel => <Badge key={papel.id}>{papel.nome}</Badge>)
+                        usuario.papeis.map(papel => <Badge key={papel.id}>{traduzirTextoSistema(papel.nome)}</Badge>)
                       )}
                     </div>
                   </Td>
@@ -127,7 +128,7 @@ export function UsuarioTable({
         </Table>
       )}
 
-      <Modal open={!!editing} onClose={() => setEditing(null)} title={t('usuario.rolesOf', { name: editing?.nome })}>
+      <Modal open={!!editing} onClose={() => setEditing(null)} title={t('usuario.rolesOf', { name: traduzirTextoSistema(editing?.nome) })}>
         <div className="space-y-4">
           <div className="flex flex-wrap gap-3">
             {papeis.length === 0 ? (
@@ -144,7 +145,7 @@ export function UsuarioTable({
                       )
                     }}
                   />
-                  {papel.nome}
+                  {traduzirTextoSistema(papel.nome)}
                 </label>
               ))
             )}

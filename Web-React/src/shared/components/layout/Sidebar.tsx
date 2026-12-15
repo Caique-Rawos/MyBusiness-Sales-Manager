@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { Logo } from '../ui/Logo'
+import { traduzirTextoSistema } from '../../lib/system-text'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from 'react-i18next'
 
@@ -145,7 +146,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           <div className="space-y-1 border-t border-gray-800 pt-3 mt-3">
             {showLoja && <NavItem to="/loja" icon={Store} label={t('nav.store')} onNavigate={onClose} />}
             {showUsuarios && <NavItem to="/usuarios" icon={UserCog} label={t('nav.users')} onNavigate={onClose} />}
-            <NavItem to="/minha-conta" icon={CircleUser} label={user?.nome ?? t('nav.myAccount')} onNavigate={onClose} />
+            <NavItem to="/minha-conta" icon={CircleUser} label={user?.nome ? traduzirTextoSistema(user.nome) : t('nav.myAccount')} onNavigate={onClose} />
           </div>
         </nav>
       </aside>

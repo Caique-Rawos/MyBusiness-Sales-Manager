@@ -499,7 +499,7 @@ O frontend é traduzido (português, inglês e espanhol), então o backend nunca
 - Os códigos ficam em `src/shared/errors/user-error.ts` (`USER_ERRORS`: código → mensagem em inglês, usada como fallback e em logs).
 - Código novo exige a tradução em `apiErrors.<CODIGO>` nos três idiomas do `../Web-React`.
 - Para saber se uma mensagem é exibida, conferir no front onde o erro da API é lido. Se uma tela passar a exibir uma mensagem que hoje não exibe, ela ganha código.
-- Dados criados pelo sistema e editáveis pelo usuário (papel "Administrador", "Loja de Demonstração") são dados, não mensagens: ficam fora dessa regra.
+- **Texto gerado pelo sistema e gravado num campo que o usuário vê** (ex.: descrição da conta a receber criada pela venda) não vai em português: grava uma tag com `systemText('SALE_ENTRY')` (`src/shared/i18n/system-text.ts`, vira `i18n:SALE_ENTRY`) e o front traduz. Código novo em `SYSTEM_TEXTS` exige a tradução em `systemTexts.<CODIGO>` nos três idiomas do `../Web-React`, e dados antigos são convertidos por migration de tenant.
 
 ---
 

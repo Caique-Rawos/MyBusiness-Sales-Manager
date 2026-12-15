@@ -2,6 +2,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { getApiErrorMessage } from '../../shared/lib/api-error'
+import { traduzirTextoSistema } from '../../shared/lib/system-text'
 import { useAuth } from '../../shared/context/AuthContext'
 import { Tabs } from '../../shared/components/ui/Tabs'
 import { Modal } from '../../shared/components/ui/Modal'
@@ -187,7 +188,7 @@ export function UsuariosPage() {
       <Modal
         open={!!redefinindoSenha}
         onClose={() => setRedefinindoSenha(null)}
-        title={t('usuario.resetPasswordOf', { name: redefinindoSenha?.nome })}
+        title={t('usuario.resetPasswordOf', { name: traduzirTextoSistema(redefinindoSenha?.nome) })}
       >
         <RedefinirSenhaForm
           onSubmit={handleRedefinirSenha}
@@ -198,7 +199,7 @@ export function UsuariosPage() {
 
       <ConfirmModal
         open={!!deletingUsuario}
-        title={t('usuario.deleteTitle', { name: deletingUsuario?.nome })}
+        title={t('usuario.deleteTitle', { name: traduzirTextoSistema(deletingUsuario?.nome) })}
         description={t('usuario.deleteDescription')}
         isPending={deleteUsuarioMutation.isPending}
         onConfirm={handleConfirmDelete}
@@ -207,7 +208,7 @@ export function UsuariosPage() {
 
       <ConfirmModal
         open={!!deletingPapel}
-        title={t('papel.deleteTitle', { name: deletingPapel?.nome })}
+        title={t('papel.deleteTitle', { name: traduzirTextoSistema(deletingPapel?.nome) })}
         description={t('papel.deleteDescription')}
         isPending={deletePapelMutation.isPending}
         onConfirm={handleConfirmDeletePapel}

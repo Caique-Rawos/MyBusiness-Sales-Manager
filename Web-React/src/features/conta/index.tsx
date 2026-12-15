@@ -7,6 +7,7 @@ import { useTheme } from '../../shared/context/theme-context'
 import Button from '../../shared/components/ui/Button'
 import { Card } from '../../shared/components/ui/Card'
 import { getApiErrorMessage } from '../../shared/lib/api-error'
+import { traduzirTextoSistema } from '../../shared/lib/system-text'
 import { mudarIdioma } from '../../shared/i18n'
 import { isIdioma, IDIOMA_PADRAO } from '../../shared/i18n/idioma'
 import { useAlterarSenha } from './hooks'
@@ -46,7 +47,7 @@ export function MinhaContaPage() {
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold text-fg">{t('title')}</h1>
-          <p className="truncate text-sm text-fg-muted">{user?.nome} · {user?.email}</p>
+          <p className="truncate text-sm text-fg-muted">{traduzirTextoSistema(user?.nome)} · {user?.email}</p>
         </div>
         <Button variant="danger" className="shrink-0" onClick={handleLogout}>
           <LogOut size={16} />

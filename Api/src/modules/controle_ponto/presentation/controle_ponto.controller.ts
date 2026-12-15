@@ -17,12 +17,12 @@ export interface PontoResposta {
   timestamp: Date;
 }
 
-@ApiTags('Controle de Ponto')
+@ApiTags('Time Tracking')
 @Controller('controle-ponto')
 export class ControlePontoController {
   constructor(private readonly controlePontoService: ControlePontoService) {}
 
-  @ApiOperation({ summary: 'Bater ponto a partir do hash do crachá' })
+  @ApiOperation({ summary: 'Clock in/out using the badge hash' })
   @AutenticarPorChaveApi()
   @Post()
   async baterPonto(@Body() data: BaterPontoDto): Promise<BaterPontoResposta> {
@@ -30,7 +30,7 @@ export class ControlePontoController {
     return { id, idCracha, timestamp };
   }
 
-  @ApiOperation({ summary: 'Pontos dos últimos 7 dias de um crachá' })
+  @ApiOperation({ summary: 'Get the time entries of a badge for the last 7 days' })
   @RequirePermission(PERMISSOES.CONTROLE_PONTO.listar)
   @Get()
   async findUltimos7Dias(@Query() query: ConsultarPontoDto): Promise<PontoResposta[]> {

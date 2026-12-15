@@ -12,7 +12,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Public()
-  @ApiOperation({ summary: 'Login (e-mail + senha)' })
+  @ApiOperation({ summary: 'Log in (email + password)' })
   @Post('login')
   async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const result = await this.authService.login(dto.email, dto.senha);
@@ -25,7 +25,7 @@ export class AuthController {
   }
 
   @Public()
-  @ApiOperation({ summary: 'Login como convidado (loja de demonstração, sem senha)' })
+  @ApiOperation({ summary: 'Log in as guest (demo store, no password)' })
   @Post('convidado')
   async loginConvidado(@Res({ passthrough: true }) res: Response) {
     const result = await this.authService.loginConvidado();
@@ -38,7 +38,7 @@ export class AuthController {
   }
 
   @Public()
-  @ApiOperation({ summary: 'Renovar access token via refresh token (cookie httpOnly)' })
+  @ApiOperation({ summary: 'Renew the access token via refresh token (httpOnly cookie)' })
   @Post('refresh')
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const token = req.cookies?.[REFRESH_COOKIE_NAME];
@@ -56,7 +56,7 @@ export class AuthController {
   }
 
   @Public()
-  @ApiOperation({ summary: 'Logout (revoga o refresh token atual)' })
+  @ApiOperation({ summary: 'Log out (revokes the current refresh token)' })
   @Post('logout')
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const token = req.cookies?.[REFRESH_COOKIE_NAME];

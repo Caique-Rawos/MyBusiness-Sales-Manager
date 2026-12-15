@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
@@ -29,7 +30,7 @@ export class VendaService {
     const { schema, tenantId } = this.tenantContext.getTenant();
     await this.contasReceberQueue.add(JOB_NAMES.CONTAS_RECEBER.CRIAR, {
       idVenda: venda.id,
-      descricao: 'Lançamento de Venda',
+      descricao: systemText('SALE_ENTRY'),
       schema,
       tenantId,
     });
