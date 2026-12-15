@@ -81,6 +81,6 @@ describe('formatting follows the active language', () => {
 
   it('should keep the currency in BRL in every language', async () => {
     await i18n.changeLanguage('en')
-    expect(formatCurrency(1234.5)).toBe('R$1,234.50')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('R$ 1,234.50')
   })
 })

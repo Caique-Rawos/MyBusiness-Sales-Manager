@@ -24,10 +24,25 @@ describe('moeda', () => {
     expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('US$ 1.234,50')
 
     await i18n.changeLanguage('en')
-    expect(formatCurrency(1234.5)).toBe('$1,234.50')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('$ 1,234.50')
 
     definirMoeda('EUR')
-    expect(formatCurrency(1234.5)).toBe('€1,234.50')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('€ 1,234.50')
+  })
+
+  it('should always separate the symbol from the value, before or after it', async () => {
+    await i18n.changeLanguage('en')
+    expect(formatCurrency(-50).replace(/\s/g, ' ')).toBe('-R$ 50.00')
+
+    await i18n.changeLanguage('es')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('1234,50 R$')
+    definirMoeda('EUR')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('1234,50 €')
+  })
+
+  it('should show R$ instead of the currency code where the language has no symbol for it', async () => {
+    await i18n.changeLanguage('es')
+    expect(simboloMoeda()).toBe('R$')
   })
 
   it('should let the caller force the locale (cupom fiscal)', async () => {

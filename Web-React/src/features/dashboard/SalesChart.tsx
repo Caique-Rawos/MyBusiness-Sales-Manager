@@ -80,7 +80,7 @@ export function SalesChart({ data }: SalesChartProps) {
             <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
             <YAxis
               yAxisId="valor"
-              tickFormatter={v => `${simboloMoeda()}${(v / 1000).toFixed(0)}k`}
+              tickFormatter={v => `${simboloMoeda()} ${(v / 1000).toFixed(0)}k`}
               tick={{ fontSize: 11 }}
               width={60}
             />
