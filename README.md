@@ -1,51 +1,178 @@
-# MyBusiness-Sales-Manager
-Projeto Integrador da Faculdade Univesp para a criação de um aplicativo informatizado para auxiliar na organização financeira pessoal e empresarial
+<h1 align="center">MyBusiness Sales Manager</h1>
 
-## 📁 Estrutura
+<p align="center">
+  Sistema de gestão comercial multi-loja: vendas, estoque, financeiro, clientes e controle de ponto,<br>
+  com previsão de vendas por machine learning.
+</p>
 
-Esta branch (`main`) contém a versão atual do sistema (3.0):
+<p align="center">
+  <img alt="NestJS" src="https://img.shields.io/badge/NestJS-11-E0234E?style=flat-square&logo=nestjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white">
+  <img alt="gRPC" src="https://img.shields.io/badge/gRPC-244c5a?style=flat-square&logo=grpc&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+</p>
 
-- `Api/` — API em NestJS
-- `Api-python/` — serviço de previsão de vendas (gRPC)
-- `Web-React/` — front-end em React + Vite
+---
 
-A primeira versão do sistema está preservada na branch [`v1-legacy`](https://github.com/Caique-Rawos/MyBusiness-Sales-Manager/tree/v1-legacy).
+## 📖 Sobre o projeto
 
-<details open> 
-  <summary><h2>🛠️ Tecnologias Utilizadas</h2></summary>
-  <!-- badges are from https://github.com/Ileriayo/markdown-badges -->
+O **MyBusiness Sales Manager** nasceu como Projeto Integrador na **UNIVESP** e evoluiu para uma plataforma SaaS de gestão para pequenos negócios. Cada loja cadastrada funciona como um *tenant* isolado, com seus próprios dados, usuários e permissões, e o dono gerencia tudo pelo navegador: do cadastro de produtos e regras fiscais à emissão do cupom, ao fluxo de caixa e ao registro de ponto dos funcionários.
 
-  <h3>👨‍💻 Linguagens de programação</h3>
+Esta branch contém a **versão 3.0**, reescrita do zero com arquitetura hexagonal, multi-tenancy e um serviço de previsão de vendas em Python. A primeira versão (PHP + jQuery) está preservada na branch [`v1-legacy`](https://github.com/Caique-Rawos/MyBusiness-Sales-Manager/tree/v1-legacy).
 
-  <p>
-      <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white"></a>
-      <a href="https://nodejs.org/en"><img alt="NodeJS" src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white"></a>
-      <a href="https://www.php.net/"><img alt="PHP" src="https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white"></a>
-      <a href="https://en.wikipedia.org/wiki/HTML"><img alt="HTML" src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white"></a>  
-      <a href="https://en.wikipedia.org/wiki/CSS"><img alt="CSS" src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white"></a>
-      <a href="https://www.javascript.com/"><img alt="JavaScript" src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"></a>
-  </p>
+## ✨ Funcionalidades
 
-  <h3>🧰 Frameworks e bibliotecas</h3>
+| Área | O que faz |
+|---|---|
+| **Vendas** | Registro de vendas e itens, cálculo assíncrono de totais, emissão de cupom fiscal com QR Code e relatórios por período e por cliente |
+| **Previsão de vendas** | Projeção dos próximos 3 meses com [Prophet](https://facebook.github.io/prophet/), servida via gRPC e exibida no dashboard |
+| **Produtos e estoque** | Produtos, categorias, regras fiscais (NCM, ICMS, PIS, COFINS, IPI) e movimentações de entrada, saída e estorno |
+| **Financeiro** | Contas a pagar e a receber, formas e status de pagamento; vendas geram contas a receber automaticamente |
+| **Clientes** | Cadastro de clientes e contagem de fluxo de pessoas na loja |
+| **Controle de ponto** | Registro por crachá RFID e visualização em calendário semanal |
+| **Usuários e permissões** | Papéis customizáveis com 54 permissões granulares (RBAC) e conta de dono com acesso total |
+| **Multi-loja** | Cadastro self-service: cada nova loja ganha um schema PostgreSQL próprio, isolado das demais |
+| **Integrações** | Chave de API por loja (`X-API-Key`) para dispositivos externos enviarem ponto, crachás e contagem de clientes |
+| **Modo demonstração** | Login como convidado em uma loja de exemplo, sem cadastro |
 
-  <p>
-      <a href="https://nestjs.com/"><img alt="NestJS" src="https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white"></a>
-      <a href="https://getbootstrap.com/"><img alt="Bootstrap" src="https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white"></a>
-      <a href="https://jquery.com/"><img alt="Jquery" src="https://img.shields.io/badge/jquery-%230769AD.svg?style=for-the-badge&logo=jquery&logoColor=white"></a>
-  </p>
+## 🏗️ Arquitetura
 
-  <h3>🗄️ Bancos de dados e hospedagem em nuvem</h3>
+```mermaid
+flowchart LR
+    U([Usuário]) --> W[Web-React<br/>React + Vite · Nginx]
+    D([Dispositivos externos<br/>RFID · contador]) -- X-API-Key --> A
+    W -- REST + JWT --> A[Api<br/>NestJS]
+    A -- TypeORM --> P[(PostgreSQL<br/>catalog + tenant_N)]
+    A -- BullMQ --> R[(Redis)]
+    A -- gRPC --> PY[Api-python<br/>Prophet]
+```
 
-  <p>
-      <a href="https://www.postgresql.org/"><img alt="Postgres" src="https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white"></a>
-      <a href="https://www.oracle.com/br/cloud/"><img alt="Oracle Cloud" src="https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white"></a>
-  </p>
+**Destaques técnicos**
 
-  <h3>💻 Softwares e Ferramentas</h3>
+- **Arquitetura hexagonal + DDD na API.** Cada módulo é dividido em `domain`, `application`, `infra` e `presentation`; o domínio não depende de NestJS nem de TypeORM.
+- **Multi-tenancy por schema.** Dados de autenticação ficam no schema `catalog`; os dados de negócio de cada loja ficam em `tenant_N`. A conexão é escolhida por requisição a partir do JWT, e as migrations são separadas em duas trilhas (`catalog` e `tenant`).
+- **Autenticação segura.** Access token JWT de curta duração e refresh token opaco em cookie `httpOnly`, rotacionado a cada uso e armazenado apenas como hash.
+- **Processamento assíncrono.** Total de vendas, movimentação de estoque e contas a receber são tratados em filas BullMQ, preservando o contexto do tenant em cada job.
+- **Frontend organizado por feature**, inspirado no [Bulletproof React](https://github.com/alan2207/bulletproof-react), com estado de servidor no TanStack Query e formulários validados com Zod.
+- **Mais de 200 arquivos de teste** cobrindo API (Jest) e frontend (Vitest + Testing Library), além dos testes do serviço Python.
 
-  <p>
-      <a href="https://git-scm.com/"><img alt="Git" src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white"></a>
-      <a href="https://github.com/"><img alt="GitHub" src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white"></a>
-      <a href="https://code.visualstudio.com/"><img alt="Visual Studio Code" src="https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white"></a>
-  </p>
-</details>
+## 🛠️ Tecnologias
+
+| Camada | Tecnologias |
+|---|---|
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS 4, React Router 7, TanStack Query 5, React Hook Form, Zod, Axios, Recharts, Lucide |
+| **Backend** | Node.js, NestJS 11, TypeScript, TypeORM, PostgreSQL, BullMQ + Redis, JWT, bcrypt, class-validator, Swagger/OpenAPI, nestjs-cls |
+| **Previsão** | Python 3.12, gRPC, Prophet, pandas, NumPy |
+| **Testes** | Jest, Supertest, Vitest, Testing Library, unittest |
+| **Infraestrutura** | Docker, Nginx |
+
+## 📁 Estrutura do repositório
+
+```
+.
+├── Api/            # API REST em NestJS (arquitetura hexagonal)
+│   └── src/
+│       ├── modules/      # um módulo por domínio: venda, produto, estoque, auth...
+│       ├── migrations/   # trilhas catalog/ e tenant/
+│       └── shared/       # banco, roteamento de tenant, filas
+├── Api-python/     # serviço gRPC de previsão de vendas
+│   └── proto/            # contrato previsao.proto
+└── Web-React/      # SPA em React + Vite
+    └── src/
+        ├── app/          # rotas, layout e providers
+        ├── features/     # vendas, produtos, financeiro, controle-ponto...
+        └── shared/       # cliente HTTP, componentes e utilitários
+```
+
+## 🚀 Como executar
+
+### Pré-requisitos
+
+- Node.js 22+
+- PostgreSQL
+- Redis
+- Docker (para o serviço de previsão)
+
+### 1. Serviço de previsão
+
+```bash
+cd Api-python
+docker build -t mybusiness-previsao .
+docker run --rm -p 50051:50051 mybusiness-previsao
+```
+
+É usado pelo gráfico de vendas do dashboard. O serviço não tem TLS nem autenticação: em produção, exponha-o apenas na rede interna.
+
+### 2. API
+
+```bash
+cd Api
+cp .env.example .env      # ajuste banco, Redis, JWT_SECRET e CORS_ORIGIN
+npm install
+npm run migration:run:catalog
+npm run start:dev
+```
+
+A API sobe em `http://localhost:3000` e a documentação interativa (Swagger) fica em **`http://localhost:3000/api/docs`**. Os schemas das lojas são criados e migrados automaticamente no cadastro.
+
+### 3. Frontend
+
+```bash
+cd Web-React
+echo "VITE_API_URL=http://localhost:3000/" > .env.development.local
+npm install
+npm run dev
+```
+
+Acesse `http://localhost:5173`, crie uma loja ou entre como convidado.
+
+### Variáveis de ambiente da API
+
+| Variável | Descrição |
+|---|---|
+| `TYPEORM_HOST`, `TYPEORM_PORT`, `TYPEORM_USERNAME`, `TYPEORM_PASSWORD`, `TYPEORM_DATABASE` | Conexão com o PostgreSQL |
+| `TYPEORM_CATALOG_SCHEMA` | Schema dos dados globais (padrão `catalog`) |
+| `REDIS_HOST`, `REDIS_PORT`, `REDIS_USERNAME`, `REDIS_PASSWORD` | Conexão com o Redis das filas |
+| `JWT_SECRET`, `JWT_ACCESS_TTL` | Assinatura e validade do access token |
+| `CORS_ORIGIN` | Origens permitidas, separadas por vírgula |
+| `PREVISAO_GRPC_URL` | Endereço do serviço de previsão (ex.: `localhost:50051`) |
+
+## 🧪 Testes
+
+```bash
+# API
+cd Api && npm test            # unitários
+cd Api && npm run test:e2e    # ponta a ponta
+
+# Frontend
+cd Web-React && npm test
+
+# Serviço de previsão
+docker run --rm mybusiness-previsao python -m unittest -v
+```
+
+## 🔌 Integração com dispositivos
+
+Leitores de crachá RFID e contadores de clientes enviam dados diretamente à API com a chave da loja, gerada pelo dono no sistema:
+
+```http
+POST /controle-ponto
+X-API-Key: mbk_...
+```
+
+A loja é identificada apenas pela chave, nunca pelo corpo da requisição. Os endpoints aceitos estão documentados no Swagger.
+
+## 🗂️ Versões
+
+| Versão | Onde está | Stack |
+|---|---|---|
+| **3.0** (atual) | `main` | NestJS · React · Python/gRPC · PostgreSQL multi-tenant |
+| 1.0 | [`v1-legacy`](https://github.com/Caique-Rawos/MyBusiness-Sales-Manager/tree/v1-legacy) | PHP · jQuery · Bootstrap · NestJS |
+
+## 👤 Autor
+
+Desenvolvido por **Caique Ramos**, [@Caique-Rawos](https://github.com/Caique-Rawos).
