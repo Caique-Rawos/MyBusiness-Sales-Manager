@@ -4,7 +4,7 @@ import type { ContasPagar } from './contas-pagar/types'
 import type { ContasReceber } from './contas-receber/types'
 import { Badge } from '../../shared/components/ui/Badge'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../shared/components/ui/Table'
-import { formatDate } from '../../shared/lib/utils'
+import { formatCurrency, formatDate } from '../../shared/lib/utils'
 import { Card } from '../../shared/components/ui/Card'
 import Button from '../../shared/components/ui/Button'
 
@@ -49,7 +49,7 @@ export function ContaTable({ title, contas, isLoading, showLancamento, onEdit, o
               <Td>{conta.id}</Td>
               <Td>{conta.descricao}</Td>
               {showLancamento && <Td>{getLancamento(conta)}</Td>}
-              <Td>R$ {conta.valorTotal}</Td>
+              <Td>{formatCurrency(conta.valorTotal)}</Td>
               <Td>
                 <Badge color={conta.statusPagamento?.cor}>
                   {conta.statusPagamento?.descricao ?? '-'}

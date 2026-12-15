@@ -6,6 +6,7 @@ import QRCode from 'qrcode'
 import http from '../../../shared/api/http'
 import Button from '../../../shared/components/ui/Button'
 import { getApiErrorMessage } from '../../../shared/lib/api-error'
+import { formatCurrency } from '../../../shared/lib/utils'
 
 const BITCOIN_ADDRESS = 'bc1q0a9gnhf0h4chfmtvjrj33eu3mtszryxyyead84'
 
@@ -138,7 +139,7 @@ export function CupomFiscalPage() {
             <p>{parseFloat(item.quantidade).toFixed(0)}x {item.descricao}</p>
             <p>NCM: {item.ncm}</p>
             <p>
-              Vlr Unit: R$ {parseFloat(item.precounitario).toFixed(2).replace('.', ',')} | Total: R$ {parseFloat(item.subtotal).toFixed(2).replace('.', ',')}
+              Vlr Unit: {formatCurrency(item.precounitario, 'pt-BR')} | Total: {formatCurrency(item.subtotal, 'pt-BR')}
             </p>
             <p>
               ICMS: {formatPct(item.icms)}% | PIS: {formatPct(item.pis)}% | COFINS: {formatPct(item.cofins)}% | IPI: {formatPct(item.ipi)}%
@@ -147,11 +148,11 @@ export function CupomFiscalPage() {
         ))}
 
         <hr className="my-2 border-dashed border-gray-400" />
-        <p><strong>Subtotal:</strong> R$ {parseFloat(String(cupom.totalVendas)).toFixed(2).replace('.', ',')}</p>
+        <p><strong>Subtotal:</strong> {formatCurrency(cupom.totalVendas, 'pt-BR')}</p>
         <hr className="my-2 border-dashed border-gray-400" />
 
         <p>
-          <strong>Tributos aproximados:</strong> R$ {parseFloat(String(cupom.tributosAproximados)).toFixed(2).replace('.', ',')} (Fonte: IBPT)
+          <strong>Tributos aproximados:</strong> {formatCurrency(cupom.tributosAproximados, 'pt-BR')} (Fonte: IBPT)
         </p>
 
         <p className="mt-2">NFC-e nº {nfce}</p>

@@ -1,3 +1,4 @@
+import { Moeda } from '../../tenant/domain/moeda';
 import { userError } from '../../../shared/errors/user-error';
 import {
   BadRequestException,
@@ -30,7 +31,7 @@ export interface AuthResult {
     isOwner: boolean;
     isConvidado: boolean;
   };
-  tenant: { id: number; schema: string };
+  tenant: { id: number; schema: string; moeda: Moeda };
 }
 
 @Injectable()
@@ -183,7 +184,7 @@ export class AuthService {
         isOwner: usuario.isOwner,
         isConvidado: usuario.isConvidado,
       },
-      tenant: { id: tenant.id, schema: tenant.schemaName },
+      tenant: { id: tenant.id, schema: tenant.schemaName, moeda: tenant.moeda },
     };
   }
 

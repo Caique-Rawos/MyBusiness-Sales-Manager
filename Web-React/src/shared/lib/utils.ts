@@ -1,16 +1,17 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import i18n from '../i18n'
+import { getMoeda } from './moeda'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatCurrency(value: number | string): string {
+export function formatCurrency(value: number | string, locale: string = i18n.language): string {
   const num = typeof value === 'string' ? parseFloat(value) : value
-  return new Intl.NumberFormat(i18n.language, {
+  return new Intl.NumberFormat(locale, {
     style: 'currency',
-    currency: 'BRL',
+    currency: getMoeda(),
   }).format(isNaN(num) ? 0 : num)
 }
 

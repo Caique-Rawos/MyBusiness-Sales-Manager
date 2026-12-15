@@ -15,6 +15,7 @@ import type { TFunction } from 'i18next'
 import type { PrevisaoVenda } from './types'
 import { Card } from '../../shared/components/ui/Card'
 import { formatCurrency } from '../../shared/lib/utils'
+import { simboloMoeda } from '../../shared/lib/moeda'
 
 interface SalesChartProps {
   data: PrevisaoVenda[]
@@ -79,7 +80,7 @@ export function SalesChart({ data }: SalesChartProps) {
             <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
             <YAxis
               yAxisId="valor"
-              tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`}
+              tickFormatter={v => `${simboloMoeda()}${(v / 1000).toFixed(0)}k`}
               tick={{ fontSize: 11 }}
               width={60}
             />

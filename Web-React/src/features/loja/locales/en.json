@@ -44,5 +44,20 @@
     "tradeNameRequired": "Trade name is required",
     "documentInvalid": "Invalid CPF/CNPJ",
     "addressRequired": "Address is required"
+  },
+  "currency": {
+    "title": "Currency",
+    "description": "Currency used for every amount in the system, for all users of the store.",
+    "label": "Store currency",
+    "notConverted": "Existing amounts are not converted: only the symbol and format change.",
+    "save": "Save currency",
+    "saving": "Saving...",
+    "saved": "Currency updated!",
+    "error": "Could not change the currency.",
+    "options": {
+      "BRL": "Brazilian real (R$)",
+      "USD": "US dollar ($)",
+      "EUR": "Euro (€)"
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { lojaApi } from './api'
 import type { Loja } from './types'
+import type { Moeda } from '../../shared/lib/moeda'
 
 const QUERY_KEY = ['loja']
 const CHAVE_API_QUERY_KEY = ['chave-api']
@@ -29,4 +30,8 @@ export function useGerarChaveApi() {
     gcTime: 0,
     onSuccess: ({ prefixo, criadoEm }) => qc.setQueryData(CHAVE_API_QUERY_KEY, { prefixo, criadoEm }),
   })
+}
+
+export function useAlterarMoeda() {
+  return useMutation({ mutationFn: (moeda: Moeda) => lojaApi.alterarMoeda(moeda) })
 }

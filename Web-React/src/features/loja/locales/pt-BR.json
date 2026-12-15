@@ -44,5 +44,20 @@
     "tradeNameRequired": "Nome Fantasia é obrigatório",
     "documentInvalid": "CPF/CNPJ inválido",
     "addressRequired": "Endereço é obrigatório"
+  },
+  "currency": {
+    "title": "Moeda",
+    "description": "Moeda usada em todos os valores do sistema para todos os usuários da loja.",
+    "label": "Moeda da loja",
+    "notConverted": "Os valores cadastrados não são convertidos: muda apenas o símbolo e o formato.",
+    "save": "Salvar moeda",
+    "saving": "Salvando...",
+    "saved": "Moeda atualizada!",
+    "error": "Erro ao alterar a moeda.",
+    "options": {
+      "BRL": "Real (R$)",
+      "USD": "Dólar americano (US$)",
+      "EUR": "Euro (€)"
+    }
   }
 }

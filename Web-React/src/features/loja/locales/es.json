@@ -44,5 +44,20 @@
     "tradeNameRequired": "El nombre comercial es obligatorio",
     "documentInvalid": "CPF/CNPJ inválido",
     "addressRequired": "La dirección es obligatoria"
+  },
+  "currency": {
+    "title": "Moneda",
+    "description": "Moneda usada en todos los importes del sistema, para todos los usuarios de la tienda.",
+    "label": "Moneda de la tienda",
+    "notConverted": "Los importes registrados no se convierten: solo cambian el símbolo y el formato.",
+    "save": "Guardar moneda",
+    "saving": "Guardando...",
+    "saved": "¡Moneda actualizada!",
+    "error": "No se pudo cambiar la moneda.",
+    "options": {
+      "BRL": "Real brasileño (R$)",
+      "USD": "Dólar estadounidense (US$)",
+      "EUR": "Euro (€)"
+    }
   }
 }

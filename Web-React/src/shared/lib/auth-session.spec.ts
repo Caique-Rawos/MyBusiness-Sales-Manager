@@ -4,7 +4,7 @@ import { clearSession, getAccessToken, getSession, setSession } from './auth-ses
 const session = {
   accessToken: 'access-token',
   usuario: { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false, isConvidado: false },
-  tenant: { id: 1, schema: 'tenant_1' },
+  tenant: { id: 1, schema: 'tenant_1', moeda: 'BRL' as const },
 }
 
 describe('auth-session', () => {

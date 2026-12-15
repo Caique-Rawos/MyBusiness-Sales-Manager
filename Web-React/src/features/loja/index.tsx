@@ -3,14 +3,17 @@ import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../shared/context/AuthContext'
 import { ConfirmModal } from '../../shared/components/ui/ConfirmModal'
-import { useChaveApi, useGerarChaveApi, useLoja, useSaveLoja } from './hooks'
+import { useAlterarMoeda, useChaveApi, useGerarChaveApi, useLoja, useSaveLoja } from './hooks'
 import { ChaveApiCard } from './ChaveApiCard'
+import { MoedaCard } from './MoedaCard'
+import { getApiErrorMessage } from '../../shared/lib/api-error'
+import { MOEDA_PADRAO, type Moeda } from '../../shared/lib/moeda'
 import { LojaForm } from './LojaForm'
 import type { LojaFormData } from './schemas'
 
 export function LojaPage() {
   const { t } = useTranslation('loja')
-  const { user } = useAuth()
+  const { user, tenant, atualizarMoeda } = useAuth()
   const isOwner = user?.isOwner ?? false
   const [confirmandoChave, setConfirmandoChave] = useState(false)
 
@@ -18,9 +21,21 @@ export function LojaPage() {
   const { data: chaveApi, isError: isChaveApiError } = useChaveApi(isOwner)
   const saveMutation = useSaveLoja()
   const gerarChaveMutation = useGerarChaveApi()
+  const alterarMoedaMutation = useAlterarMoeda()
+  const moeda = tenant?.moeda ?? MOEDA_PADRAO
 
   const loja = lojas[0]
   const chaveGerada = gerarChaveMutation.data?.chave
+
+  function handleSalvarMoeda(novaMoeda: Moeda) {
+    alterarMoedaMutation.mutate(novaMoeda, {
+      onSuccess: resposta => {
+        atualizarMoeda(resposta.moeda)
+        toast.success(t('currency.saved'))
+      },
+      onError: error => toast.error(getApiErrorMessage(error, t('currency.error'))),
+    })
+  }
 
   function handleSubmit(data: LojaFormData) {
     saveMutation.mutate(
@@ -53,6 +68,9 @@ export function LojaPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-fg">{t('title')}</h1>
       <LojaForm loja={loja} onSubmit={handleSubmit} isPending={saveMutation.isPending} />
+      {isOwner && (
+        <MoedaCard key={moeda} moeda={moeda} isPending={alterarMoedaMutation.isPending} onSalvar={handleSalvarMoeda} />
+      )}
       {isOwner && (
         <ChaveApiCard
           chaveApi={chaveApi}

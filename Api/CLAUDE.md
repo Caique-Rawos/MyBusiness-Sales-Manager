@@ -263,6 +263,7 @@ export class VendaItemModule {}
 | `produto` | Estoque de produtos | categoria, regra_fiscal, venda_item (delete check) |
 | `regra_fiscal` | Regras tributárias (ICMS, PIS, COFINS, IPI) | — |
 | `status_pagamento` | Status de pagamento | — |
+| `tenant` | Registro da loja no catalog (schema, ativo, moeda); `PUT /tenants/moeda` (só o dono) troca a moeda da loja: BRL, USD ou EUR | — |
 | `venda` | Vendas / Pedidos | filas `venda`, `estoque`, `contas-receber` |
 | `venda_item` | Itens de venda | filas `venda`, `estoque` |
 | `venda_relatorio` | Relatórios e analytics | venda, loja, regra_fiscal |
