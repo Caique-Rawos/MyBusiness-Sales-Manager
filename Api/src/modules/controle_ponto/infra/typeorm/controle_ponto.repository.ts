@@ -1,16 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThanOrEqual, Repository } from 'typeorm';
+import { TenantContextService } from '../../../../shared/tenant/tenant-context.service';
 import { ControlePonto } from '../../domain/controle_ponto';
 import { ControlePontoRepository } from '../../domain/controle_ponto.repository';
 import { ControlePontoOrmEntity } from './controle_ponto.entity';
 
 @Injectable()
 export class ControlePontoTypeOrmRepository implements ControlePontoRepository {
-  constructor(
-    @InjectRepository(ControlePontoOrmEntity)
-    private readonly repository: Repository<ControlePontoOrmEntity>,
-  ) {}
+  constructor(private readonly tenantContext: TenantContextService) {}
+
+  private get repository(): Repository<ControlePontoOrmEntity> {
+    return this.tenantContext.getRepository(ControlePontoOrmEntity);
+  }
 
   async create(idCracha: number): Promise<ControlePonto> {
     const object = this.repository.create({ idCracha });

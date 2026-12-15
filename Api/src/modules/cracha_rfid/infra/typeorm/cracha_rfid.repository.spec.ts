@@ -11,7 +11,8 @@ describe('CrachaRfidTypeOrmRepository', () => {
       find: jest.fn(),
       findOne: jest.fn(),
     };
-    repository = new CrachaRfidTypeOrmRepository(typeOrmRepository as any);
+    const tenantContext: any = { getRepository: jest.fn().mockReturnValue(typeOrmRepository) };
+    repository = new CrachaRfidTypeOrmRepository(tenantContext);
   });
 
   it('should create an entity', async () => {

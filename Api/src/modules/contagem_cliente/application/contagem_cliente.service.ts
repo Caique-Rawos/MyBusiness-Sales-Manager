@@ -15,27 +15,9 @@ export class ContagemClienteService {
 
   async add(data: AddContagemClienteDto): Promise<boolean> {
     if (data.autorizado) {
-      const contagemAtual = await this.repository.findToday();
-      if (contagemAtual) {
-        contagemAtual.contagem += 1;
-        this.repository.update(contagemAtual);
-        return true;
-      }
-      this.repository.create();
+      await this.repository.incrementarHoje();
       return true;
     }
-    return false;
-  }
-
-  async subtract(): Promise<boolean> {
-    const contagemAtual = await this.repository.findToday();
-
-    if (contagemAtual?.contagem > 0) {
-      contagemAtual.contagem -= 1;
-      this.repository.update(contagemAtual);
-      return true;
-    }
-
     return false;
   }
 

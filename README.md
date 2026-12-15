@@ -1,6 +1,16 @@
 # MyBusiness-Sales-Manager
 Projeto Integrador da Faculdade Univesp para a criação de um aplicativo informatizado para auxiliar na organização financeira pessoal e empresarial
 
+## 📁 Estrutura
+
+Esta branch (`main`) contém a versão atual do sistema (3.0):
+
+- `Api/` — API em NestJS
+- `Api-python/` — serviço de previsão de vendas (gRPC)
+- `Web-React/` — front-end em React + Vite
+
+A primeira versão do sistema está preservada na branch [`v1-legacy`](https://github.com/Caique-Rawos/MyBusiness-Sales-Manager/tree/v1-legacy).
+
 <details open> 
   <summary><h2>🛠️ Tecnologias Utilizadas</h2></summary>
   <!-- badges are from https://github.com/Ileriayo/markdown-badges -->
