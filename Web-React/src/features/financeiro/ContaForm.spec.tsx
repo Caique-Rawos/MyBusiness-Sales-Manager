@@ -22,7 +22,7 @@ describe('ContaForm', () => {
     )
 
     fireEvent.change(screen.getByLabelText('Descrição'), { target: { value: 'Conta teste' } })
-    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '2026-12-31' } })
+    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '31/12/2026' } })
     fireEvent.change(screen.getByLabelText('Valor Total'), { target: { value: '100' } })
     fireEvent.click(screen.getByRole('button', { name: /cadastrar/i }))
 
@@ -59,7 +59,7 @@ describe('ContaForm', () => {
       expect(screen.getByLabelText('Descrição')).toHaveValue('Lançamento de Venda')
     })
     expect(screen.getByLabelText('Valor Total')).toHaveValue(0)
-    expect(screen.getByLabelText('Data de Vencimento')).toHaveValue('2026-07-07')
+    expect(screen.getByLabelText('Data de Vencimento')).toHaveValue('07/07/2026')
     expect(screen.getByLabelText('Forma de Pagamento')).toHaveValue('')
     expect(screen.getByLabelText('Status de Pagamento')).toHaveValue('')
   })

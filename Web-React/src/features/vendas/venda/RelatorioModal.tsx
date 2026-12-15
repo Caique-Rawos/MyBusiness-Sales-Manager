@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal } from '../../../shared/components/ui/Modal'
-import Input from '../../../shared/components/ui/Input'
+import { DateInput } from '../../../shared/components/ui/DateInput'
 import Select from '../../../shared/components/ui/Select'
 import Button from '../../../shared/components/ui/Button'
 
@@ -32,8 +32,8 @@ export function RelatorioModal({ open, onClose, onGerar }: RelatorioModalProps) 
   return (
     <Modal open={open} onClose={onClose} title={t('venda.reportModal.title')}>
       <div className="space-y-4">
-        <Input label={t('venda.reportModal.startDate')} type="date" value={dataInicio} onChange={e => setDataInicio(e.target.value)} />
-        <Input label={t('venda.reportModal.endDate')} type="date" value={dataFinal} onChange={e => setDataFinal(e.target.value)} />
+        <DateInput label={t('venda.reportModal.startDate')} value={dataInicio} onChange={setDataInicio} />
+        <DateInput label={t('venda.reportModal.endDate')} value={dataFinal} onChange={setDataFinal} />
         <Select
           label={t('venda.reportModal.type')}
           options={tipoOptions}

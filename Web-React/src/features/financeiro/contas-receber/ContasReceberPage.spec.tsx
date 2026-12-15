@@ -61,7 +61,7 @@ describe('ContasReceberPage', () => {
     expect(await screen.findByText('Venda #5')).toBeInTheDocument()
 
     fireEvent.change(screen.getByLabelText('Descrição'), { target: { value: 'Conta manual' } })
-    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '2026-08-01' } })
+    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '01/08/2026' } })
     fireEvent.change(screen.getByLabelText('Valor Total'), { target: { value: '100' } })
     fireEvent.change(screen.getByLabelText('Forma de Pagamento'), { target: { value: '1' } })
     fireEvent.change(screen.getByLabelText('Status de Pagamento'), { target: { value: '1' } })
@@ -105,7 +105,7 @@ describe('ContasReceberPage', () => {
     renderPage()
 
     fireEvent.change(await screen.findByLabelText('Descrição'), { target: { value: 'Conta manual' } })
-    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '2026-08-01' } })
+    fireEvent.change(screen.getByLabelText('Data de Vencimento'), { target: { value: '01/08/2026' } })
     fireEvent.change(screen.getByLabelText('Valor Total'), { target: { value: '100' } })
     await screen.findByRole('option', { name: 'Dinheiro' })
     fireEvent.change(screen.getByLabelText('Forma de Pagamento'), { target: { value: '1' } })

@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FileText } from 'lucide-react'
 import { vendaSchema, type VendaFormData } from './schemas'
 import type { Cliente } from '../../clientes/types'
 import Input from '../../../shared/components/ui/Input'
+import { DateInput } from '../../../shared/components/ui/DateInput'
 import Select from '../../../shared/components/ui/Select'
 import Button from '../../../shared/components/ui/Button'
 import { Card } from '../../../shared/components/ui/Card'
@@ -18,8 +19,9 @@ interface VendaFormProps {
 
 export function VendaForm({ clientes, onSubmit, isPending, onRelatorio }: VendaFormProps) {
   const { t } = useTranslation('vendas')
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<VendaFormData>({
+  const { register, control, handleSubmit, reset, formState: { errors } } = useForm<VendaFormData>({
     resolver: zodResolver(vendaSchema),
+    defaultValues: { dataVenda: '' },
   })
 
   function handleFormSubmit(data: VendaFormData) {
@@ -38,11 +40,19 @@ export function VendaForm({ clientes, onSubmit, isPending, onRelatorio }: VendaF
             error={errors.selecionarCliente?.message}
             {...register('selecionarCliente')}
           />
-          <Input
-            label={t('venda.form.date')}
-            type="date"
-            error={errors.dataVenda?.message}
-            {...register('dataVenda')}
+          <Controller
+            control={control}
+            name="dataVenda"
+            render={({ field }) => (
+              <DateInput
+                label={t('venda.form.date')}
+                error={errors.dataVenda?.message}
+                name={field.name}
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              />
+            )}
           />
           <Input label={t('venda.form.total')} value={t('venda.form.totalPlaceholder')} readOnly />
         </div>

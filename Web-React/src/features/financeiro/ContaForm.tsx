@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { contaSchema, type ContaFormData } from './schemas'
@@ -8,6 +8,7 @@ import type { StatusPagamento } from './status-pagamento/types'
 import type { ContasPagar } from './contas-pagar/types'
 import type { ContasReceber } from './contas-receber/types'
 import Input from '../../shared/components/ui/Input'
+import { DateInput } from '../../shared/components/ui/DateInput'
 import Select from '../../shared/components/ui/Select'
 import Button from '../../shared/components/ui/Button'
 import { Card } from '../../shared/components/ui/Card'
@@ -24,8 +25,9 @@ interface ContaFormProps {
 
 export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPending, editing, onNew }: ContaFormProps) {
   const { t } = useTranslation('financeiro')
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<ContaFormData>({
+  const { register, control, handleSubmit, reset, formState: { errors } } = useForm<ContaFormData>({
     resolver: zodResolver(contaSchema),
+    defaultValues: { dataVencimento: '' },
   })
 
   const valorTotalBloqueado = !!(editing && (editing as ContasReceber).idVenda)
@@ -69,11 +71,19 @@ export function ContaForm({ title, formasPagamento, statusList, onSubmit, isPend
             error={errors.descricao?.message}
             {...register('descricao')}
           />
-          <Input
-            label={t('conta.form.dueDate')}
-            type="date"
-            error={errors.dataVencimento?.message}
-            {...register('dataVencimento')}
+          <Controller
+            control={control}
+            name="dataVencimento"
+            render={({ field }) => (
+              <DateInput
+                label={t('conta.form.dueDate')}
+                error={errors.dataVencimento?.message}
+                name={field.name}
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              />
+            )}
           />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

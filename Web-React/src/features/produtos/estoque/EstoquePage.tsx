@@ -5,7 +5,7 @@ import { useProdutos } from '../produto/hooks'
 import { Card } from '../../../shared/components/ui/Card'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../../shared/components/ui/Table'
-import Input from '../../../shared/components/ui/Input'
+import { DateInput } from '../../../shared/components/ui/DateInput'
 import Select from '../../../shared/components/ui/Select'
 import { formatDate } from '../../../shared/lib/utils'
 import type { FiltroEstoque, TipoMovimento } from './types'
@@ -36,17 +36,15 @@ export function EstoquePage() {
 
       <Card title={t('estoque.filters')}>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Input
+          <DateInput
             label={t('estoque.startDate')}
-            type="date"
             value={filtro.dataInicio ?? ''}
-            onChange={e => handleFiltro('dataInicio', e.target.value)}
+            onChange={valor => handleFiltro('dataInicio', valor)}
           />
-          <Input
+          <DateInput
             label={t('estoque.endDate')}
-            type="date"
             value={filtro.dataFim ?? ''}
-            onChange={e => handleFiltro('dataFim', e.target.value)}
+            onChange={valor => handleFiltro('dataFim', valor)}
           />
           <Select
             label={t('estoque.product')}

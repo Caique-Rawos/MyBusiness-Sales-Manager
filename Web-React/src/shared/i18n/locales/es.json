@@ -48,5 +48,9 @@
     "CANNOT_CHANGE_OWN_ROLES": "No puedes cambiar tus propios roles",
     "INSUFFICIENT_PERMISSION": "No tienes permiso para esta acción",
     "OWNER_ONLY": "Solo el dueño de la tienda puede realizar esta acción"
+  },
+  "datePicker": {
+    "open": "Abrir calendario",
+    "placeholder": "dd/mm/aaaa"
   }
 }

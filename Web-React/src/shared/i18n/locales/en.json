@@ -32,7 +32,7 @@
     "accountsReceivable": "Accounts Receivable",
     "paymentMethods": "Payment Methods",
     "paymentStatus": "Payment Statuses",
-    "timeClock": "Time Clock",
+    "timeClock": "Time Tracking",
     "store": "Store",
     "users": "Users",
     "myAccount": "My account"
@@ -48,5 +48,9 @@
     "CANNOT_CHANGE_OWN_ROLES": "You cannot change your own roles",
     "INSUFFICIENT_PERMISSION": "You don't have permission for this action",
     "OWNER_ONLY": "Only the store owner can perform this action"
+  },
+  "datePicker": {
+    "open": "Open calendar",
+    "placeholder": "mm/dd/yyyy"
   }
 }

@@ -48,5 +48,9 @@
     "CANNOT_CHANGE_OWN_ROLES": "Não é possível alterar seus próprios papéis",
     "INSUFFICIENT_PERMISSION": "Permissão insuficiente para esta ação",
     "OWNER_ONLY": "Apenas o dono da loja pode realizar esta ação"
+  },
+  "datePicker": {
+    "open": "Abrir calendário",
+    "placeholder": "dd/mm/aaaa"
   }
 }

@@ -77,3 +77,18 @@ body {
     display: none !important;
   }
 }
+
+.rdp-root {
+  --rdp-accent-color: #2563eb;
+  --rdp-accent-background-color: var(--color-surface-muted);
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-width: 34px;
+  --rdp-today-color: #2563eb;
+}
+
+.dark .rdp-root {
+  --rdp-accent-color: #60a5fa;
+  --rdp-today-color: #60a5fa;
+}
