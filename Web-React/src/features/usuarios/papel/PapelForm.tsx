@@ -20,6 +20,32 @@ interface PapelFormProps {
 
 const ACOES = ['criar', 'listar', 'editar', 'deletar']
 
+const ORDEM_MODULOS = [
+  'cliente',
+  'contagem-cliente',
+  'produto',
+  'categoria',
+  'estoque',
+  'regra-fiscal',
+  'venda',
+  'venda-item',
+  'venda-relatorio',
+  'contas-pagar',
+  'contas-receber',
+  'pagamento',
+  'status-pagamento',
+  'controle-ponto',
+  'cracha-rfid',
+  'loja',
+  'usuario',
+  'papel',
+]
+
+function posicaoModulo(modulo: string): number {
+  const posicao = ORDEM_MODULOS.indexOf(modulo)
+  return posicao === -1 ? ORDEM_MODULOS.length : posicao
+}
+
 interface MatrizLinha {
   modulo: string
   label: string
@@ -34,11 +60,13 @@ function montarMatriz(permissoes: PermissaoResumo[]): MatrizLinha[] {
     grupos.get(modulo)!.push(permissao)
   }
 
-  return Array.from(grupos.entries()).map(([modulo, itens]) => ({
-    modulo,
-    label: itens[0]?.descricao.split(' - ')[1] ?? modulo,
-    celulas: ACOES.map(acao => itens.find(p => p.chave === `${modulo}:${acao}`)),
-  }))
+  return Array.from(grupos.entries())
+    .sort(([a], [b]) => posicaoModulo(a) - posicaoModulo(b))
+    .map(([modulo, itens]) => ({
+      modulo,
+      label: itens[0]?.descricao.split(' - ')[1] ?? modulo,
+      celulas: ACOES.map(acao => itens.find(p => p.chave === `${modulo}:${acao}`)),
+    }))
 }
 
 export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: PapelFormProps) {

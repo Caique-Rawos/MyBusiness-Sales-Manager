@@ -175,4 +175,24 @@ describe('PapelForm', () => {
       expect(onSubmit.mock.calls[0][0].nome).toBe('Gerente')
     })
   })
+
+  it('should list the modules in the same order as the side menu, unknown modules last', () => {
+    const emOrdemDaApi: PermissaoResumo[] = [
+      { id: 1, chave: 'categoria:listar', descricao: 'Listar - Categoria' },
+      { id: 2, chave: 'modulo-novo:listar', descricao: 'Listar - Modulo novo' },
+      { id: 3, chave: 'usuario:listar', descricao: 'Listar - Usuário' },
+      { id: 4, chave: 'contas-pagar:listar', descricao: 'Listar - Contas a pagar' },
+      { id: 5, chave: 'venda:listar', descricao: 'Listar - Venda' },
+      { id: 6, chave: 'produto:listar', descricao: 'Listar - Produto' },
+      { id: 7, chave: 'cliente:listar', descricao: 'Listar - Cliente' },
+    ]
+    render(<PapelForm editing={null} permissoes={emOrdemDaApi} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+
+    const modulos = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map(linha => within(linha).getAllByRole('cell')[0].textContent)
+
+    expect(modulos).toEqual(['Cliente', 'Produto', 'Categoria', 'Venda', 'Contas a pagar', 'Usuário', 'Modulo novo'])
+  })
 })
