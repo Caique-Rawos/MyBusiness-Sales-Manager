@@ -3,10 +3,11 @@ import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard, Users, Package, ShoppingCart,
   TrendingDown, TrendingUp, CreditCard, CheckSquare,
-  FileText, Store, ShoppingBag, ChevronDown, ChevronRight,
+  FileText, Store, ChevronDown, ChevronRight,
   Boxes, Wallet, Tag, WarehouseIcon, UserCog, CircleUser, Clock,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { Logo } from '../ui/Logo'
 import { useAuth } from '../../context/AuthContext'
 
 const topNav = [
@@ -116,9 +117,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         )}
       >
         <div className="flex h-16 items-center gap-2 border-b border-gray-800 px-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
-            <ShoppingBag size={16} className="text-white" />
-          </div>
+          <Logo />
           <span className="text-sm font-semibold text-white leading-tight">
             MyBusiness<br />
             <span className="text-xs font-normal text-gray-400">Sales Manager</span>
