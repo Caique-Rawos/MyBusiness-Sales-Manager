@@ -91,7 +91,18 @@
     "print": "Print",
     "noItems": "No items found for this sale.",
     "noStore": "Store details not registered.",
-    "loadError": "Error loading the receipt."
+    "loadError": "Error loading the receipt.",
+    "receipt": {
+      "unitPrice": "Unit price",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "approxTaxes": "Approximate taxes",
+      "taxSource": "(Source: IBPT)",
+      "nfce": "NFC-e No. {{number}}",
+      "accessKey": "Access key",
+      "issuedAt": "Issued on: {{date}}",
+      "qrCode": "QR code"
+    }
   },
   "relatorios": {
     "print": "Print",

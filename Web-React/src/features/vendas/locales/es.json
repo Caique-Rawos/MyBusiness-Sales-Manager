@@ -91,7 +91,18 @@
     "print": "Imprimir",
     "noItems": "No se encontraron artículos en esta venta.",
     "noStore": "Datos de la tienda no registrados.",
-    "loadError": "Error al cargar el comprobante fiscal."
+    "loadError": "Error al cargar el comprobante fiscal.",
+    "receipt": {
+      "unitPrice": "Precio unit.",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "approxTaxes": "Impuestos aproximados",
+      "taxSource": "(Fuente: IBPT)",
+      "nfce": "NFC-e n.º {{number}}",
+      "accessKey": "Clave de acceso",
+      "issuedAt": "Emitido el: {{date}}",
+      "qrCode": "Código QR"
+    }
   },
   "relatorios": {
     "print": "Imprimir",

@@ -208,8 +208,8 @@ O app tem três idiomas: **português (`pt-BR`, padrão), inglês (`en`) e espan
 - **Nomes de idioma** no seletor ficam sempre no próprio idioma ("Português", "English", "Español").
 - **Datas e números seguem o idioma:** `formatCurrency` e `formatDate` (`shared/lib/utils.ts`) já usam o idioma ativo. Em outras formatações (`toLocaleDateString`, `Intl`...), usar `i18n.language`, nunca `'pt-BR'` fixo.
 - **Campos de data usam `DateInput`** (`shared/components/ui/DateInput.tsx`), nunca `<input type="date">`: o campo nativo segue o idioma do navegador, não o do app. O `DateInput` mostra o formato do idioma (`dd/mm/aaaa` ou `mm/dd/yyyy`), tem calendário (react-day-picker) com meses e dias da semana traduzidos e recebe/devolve a data em ISO (`yyyy-MM-dd`), como o campo nativo. Em formulário com react-hook-form, usar `Controller` (não `register`) e `defaultValues` com `''` para o campo, senão a mensagem de "obrigatório" do Zod não aparece.
-- **Moeda é da loja, não do idioma:** BRL, USD ou EUR, escolhida pelo dono em "Minha Loja" (card "Moeda") e salva no backend (`tenant.moeda`). Vem na sessão (`tenant.moeda`) e o `AuthProvider` aplica com `definirMoeda` (`shared/lib/moeda.ts`). Todo valor em dinheiro passa por `formatCurrency` (símbolo da loja, formato do idioma); nunca escrever `R$` fixo. Para só o símbolo, `simboloMoeda()`. Trocar a moeda não converte valores, só muda símbolo e formato. O cupom fiscal usa a moeda da loja com formato `pt-BR` (`formatCurrency(valor, 'pt-BR')`).
-- **Não traduzir:** marca (MyBusiness Sales Manager), dados do usuário e o cupom fiscal (documento fiscal brasileiro, sempre em português).
+- **Moeda é da loja, não do idioma:** BRL, USD ou EUR, escolhida pelo dono em "Minha Loja" (card "Moeda") e salva no backend (`tenant.moeda`). Vem na sessão (`tenant.moeda`) e o `AuthProvider` aplica com `definirMoeda` (`shared/lib/moeda.ts`). Todo valor em dinheiro passa por `formatCurrency` (símbolo da loja, formato do idioma); nunca escrever `R$` fixo. Para só o símbolo, `simboloMoeda()`. Trocar a moeda não converte valores, só muda símbolo e formato. O cupom fiscal segue a mesma regra: moeda da loja, formato do idioma.
+- **Não traduzir:** marca (MyBusiness Sales Manager), dados do usuário e siglas/nomes fiscais brasileiros (CPF/CNPJ, IE, NCM, ICMS, PIS, COFINS, IPI, NFC-e, IBPT). O cupom fiscal é traduzido como o resto do app: textos, moeda, datas e percentuais seguem o idioma; só as siglas ficam como estão.
 - **Texto gerado pelo backend vem como tag** (`i18n:CODIGO`, ex.: a descrição `i18n:SALE_ENTRY` da conta a receber criada pela venda). Exibir sempre com `traduzirTextoSistema(valor)` (`shared/lib/system-text.ts`), que traduz `systemTexts.<CODIGO>` (namespace `common`) e devolve texto digitado pelo usuário sem mudança. Em formulário de edição, mostrar o texto traduzido e, se o usuário salvar sem alterar, devolver a tag original (ver `ContaForm`). Lista de códigos: `../Api/src/shared/i18n/system-text.ts`.
 
 ### 8. Cores pelo tema (modo claro/escuro)
@@ -227,6 +227,7 @@ O app tem modo **claro (padrão)**, **escuro** e **sistema** (segue o sistema op
 
 - Cores de destaque com fundo claro (ex.: `bg-amber-50`, `bg-red-100`) precisam de uma variante `dark:` (ex.: `dark:bg-amber-500/10`).
 - **Exceções:** a sidebar é escura nos dois modos (cinzas fixos) e o cupom fiscal é sempre branco com texto preto (papel).
+- **Impressão:** o `@media print` em `src/index.css` devolve as cores do modo claro, então relatórios impressos no modo escuro saem com texto escuro no papel branco. Token novo de cor precisa do valor claro também nesse bloco.
 
 ### 9. Erro da API é traduzido pelo código, nunca exibido cru
 

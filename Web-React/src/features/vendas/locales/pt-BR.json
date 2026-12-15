@@ -91,7 +91,18 @@
     "print": "Imprimir",
     "noItems": "Nenhum item encontrado nessa venda.",
     "noStore": "Dados da loja não cadastrados.",
-    "loadError": "Erro ao carregar o cupom fiscal."
+    "loadError": "Erro ao carregar o cupom fiscal.",
+    "receipt": {
+      "unitPrice": "Vlr Unit",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "approxTaxes": "Tributos aproximados",
+      "taxSource": "(Fonte: IBPT)",
+      "nfce": "NFC-e nº {{number}}",
+      "accessKey": "Chave de Acesso",
+      "issuedAt": "Emitido em: {{date}}",
+      "qrCode": "QR Code"
+    }
   },
   "relatorios": {
     "print": "Imprimir",

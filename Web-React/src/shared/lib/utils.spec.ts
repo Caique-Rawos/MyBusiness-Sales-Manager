@@ -64,6 +64,7 @@ describe('formatDate', () => {
 
   it('should return a dash for an empty string', () => {
     expect(formatDate('')).toBe('-')
+    expect(formatDate('abc')).toBe('-')
   })
 })
 

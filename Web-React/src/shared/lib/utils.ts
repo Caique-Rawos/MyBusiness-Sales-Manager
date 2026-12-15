@@ -37,10 +37,12 @@ export function formatCpfCnpj(value: string): string {
 
 export function formatDate(dateStr: string): string {
   if (!dateStr) return '-'
+  const date = new Date(dateStr)
+  if (isNaN(date.getTime())) return '-'
   return new Intl.DateTimeFormat(i18n.language, {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
     timeZone: 'UTC',
-  }).format(new Date(dateStr))
+  }).format(date)
 }

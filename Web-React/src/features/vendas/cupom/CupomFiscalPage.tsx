@@ -35,9 +35,10 @@ interface CupomData {
   } | null
 }
 
-function formatPct(valor: string | number): string {
+function formatPct(valor: string | number, idioma: string): string {
   const n = typeof valor === 'string' ? parseFloat(valor) : valor
-  return Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')
+  const casas = Number.isInteger(n) ? 0 : 2
+  return new Intl.NumberFormat(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(n)
 }
 
 function gerarNfce(): string {
@@ -52,23 +53,23 @@ function gerarChaveAcesso(): string {
   return Array.from({ length: 11 }, q4).join(' ') + ' ' + q2()
 }
 
-function formatarDataHora(): string {
-  const agora = new Date()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${pad(agora.getDate())}/${pad(agora.getMonth() + 1)}/${agora.getFullYear()} ${pad(agora.getHours())}:${pad(agora.getMinutes())}:${pad(agora.getSeconds())}`
+function formatarDataHora(data: Date, idioma: string): string {
+  const dia = new Intl.DateTimeFormat(idioma, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(data)
+  const hora = new Intl.DateTimeFormat(idioma, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(data)
+  return `${dia} ${hora}`
 }
 
 export function CupomFiscalPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { t } = useTranslation('vendas')
+  const { t, i18n } = useTranslation('vendas')
   const [cupom, setCupom] = useState<CupomData | null>(null)
   const [loading, setLoading] = useState(true)
   const [erro, setErro] = useState<{ tipo: 'noItems' | 'noStore' | 'loadError'; causa?: unknown } | null>(null)
   const [qrDataUrl, setQrDataUrl] = useState('')
   const [nfce] = useState(gerarNfce)
   const [chaveAcesso] = useState(gerarChaveAcesso)
-  const [dataHora] = useState(formatarDataHora)
+  const [emitidoEm] = useState(() => new Date())
 
   useEffect(() => {
     if (!id) return
@@ -139,32 +140,32 @@ export function CupomFiscalPage() {
             <p>{parseFloat(item.quantidade).toFixed(0)}x {item.descricao}</p>
             <p>NCM: {item.ncm}</p>
             <p>
-              Vlr Unit: {formatCurrency(item.precounitario, 'pt-BR')} | Total: {formatCurrency(item.subtotal, 'pt-BR')}
+              {t('cupom.receipt.unitPrice')}: {formatCurrency(item.precounitario)} | {t('cupom.receipt.total')}: {formatCurrency(item.subtotal)}
             </p>
             <p>
-              ICMS: {formatPct(item.icms)}% | PIS: {formatPct(item.pis)}% | COFINS: {formatPct(item.cofins)}% | IPI: {formatPct(item.ipi)}%
+              ICMS: {formatPct(item.icms, i18n.language)}% | PIS: {formatPct(item.pis, i18n.language)}% | COFINS: {formatPct(item.cofins, i18n.language)}% | IPI: {formatPct(item.ipi, i18n.language)}%
             </p>
           </div>
         ))}
 
         <hr className="my-2 border-dashed border-gray-400" />
-        <p><strong>Subtotal:</strong> {formatCurrency(cupom.totalVendas, 'pt-BR')}</p>
+        <p><strong>{t('cupom.receipt.subtotal')}:</strong> {formatCurrency(cupom.totalVendas)}</p>
         <hr className="my-2 border-dashed border-gray-400" />
 
         <p>
-          <strong>Tributos aproximados:</strong> {formatCurrency(cupom.tributosAproximados, 'pt-BR')} (Fonte: IBPT)
+          <strong>{t('cupom.receipt.approxTaxes')}:</strong> {formatCurrency(cupom.tributosAproximados)} {t('cupom.receipt.taxSource')}
         </p>
 
-        <p className="mt-2">NFC-e nº {nfce}</p>
-        <p>Chave de Acesso: {chaveAcesso}</p>
+        <p className="mt-2">{t('cupom.receipt.nfce', { number: nfce })}</p>
+        <p>{t('cupom.receipt.accessKey')}: {chaveAcesso}</p>
 
         {qrDataUrl && (
           <div className="my-3 flex justify-center">
-            <img src={qrDataUrl} alt="QR Code" width={150} height={150} />
+            <img src={qrDataUrl} alt={t('cupom.receipt.qrCode')} width={150} height={150} />
           </div>
         )}
 
-        <p className="text-center">Emitido em: {dataHora}</p>
+        <p className="text-center">{t('cupom.receipt.issuedAt', { date: formatarDataHora(emitidoEm, i18n.language) })}</p>
       </div>
     </div>
   )
