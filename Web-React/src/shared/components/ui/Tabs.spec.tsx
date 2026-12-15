@@ -23,4 +23,16 @@ describe('Tabs', () => {
 
     expect(onChange).toHaveBeenCalledWith('permissoes')
   })
+
+  it('should render the tab icon next to the label', () => {
+    render(
+      <Tabs
+        tabs={[{ value: 'papeis', label: 'Papéis', icon: <span data-testid="icone" /> }]}
+        value="papeis"
+        onChange={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Papéis' })).toContainElement(screen.getByTestId('icone'))
+  })
 })

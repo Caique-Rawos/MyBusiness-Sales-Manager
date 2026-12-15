@@ -3,6 +3,7 @@ import type { ChaveApi } from './types'
 import Button from '../../shared/components/ui/Button'
 import Input from '../../shared/components/ui/Input'
 import { Card } from '../../shared/components/ui/Card'
+import { OwnerCrown } from '../../shared/components/ui/OwnerCrown'
 
 interface ChaveApiCardProps {
   chaveApi: ChaveApi | null | undefined
@@ -15,7 +16,7 @@ interface ChaveApiCardProps {
 
 export function ChaveApiCard({ chaveApi, chaveGerada, isError, isPending, onGerar, onCopiar }: ChaveApiCardProps) {
   return (
-    <Card title="Integração externa">
+    <Card title="Integração externa" titleIcon={<OwnerCrown />}>
       <div className="space-y-4">
         <p className="text-sm text-gray-500">
           Chave usada pelos dispositivos externos para cadastrar crachás, bater ponto e contar clientes. Ela não
