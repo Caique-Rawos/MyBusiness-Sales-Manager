@@ -7,19 +7,19 @@ import { AddContagemClienteDto } from '../application/dto/add-contagem_cliente.d
 import { ContagemCliente } from '../domain/contagem_cliente';
 import { ContagemClienteService } from '../application/contagem_cliente.service';
 
-@ApiTags('Contagem de Clientes')
+@ApiTags('Customer Count')
 @Controller('contagem-cliente')
 export class ContagemClienteController {
   constructor(private readonly contagemClienteService: ContagemClienteService) {}
 
-  @ApiOperation({ summary: 'Registrar entrada ou saída de cliente' })
+  @ApiOperation({ summary: 'Record a customer entry or exit' })
   @AutenticarPorChaveApi()
   @Post()
   add(@Body() data: AddContagemClienteDto): Promise<boolean> {
     return this.contagemClienteService.add(data);
   }
 
-  @ApiOperation({ summary: 'Contagem de clientes do dia' })
+  @ApiOperation({ summary: 'Get the customer count for today' })
   @RequirePermission(PERMISSOES.CONTAGEM_CLIENTE.listar)
   @Get()
   findToday(): Promise<ContagemCliente | null> {

@@ -1,0 +1,41 @@
+{
+  "title": "Customers",
+  "form": {
+    "newTitle": "New Customer",
+    "editingTitle": "Editing customer #{{id}}",
+    "name": "Name",
+    "namePlaceholder": "Customer name",
+    "document": "CPF/CNPJ",
+    "notes": "Notes",
+    "notesPlaceholder": "Notes about the customer",
+    "submit": "Add",
+    "update": "Update",
+    "saving": "Saving...",
+    "new": "New"
+  },
+  "table": {
+    "title": "Customers",
+    "code": "Code",
+    "name": "Name",
+    "document": "CPF/CNPJ",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "toast": {
+    "updated": "Updated successfully!",
+    "updateError": "Could not update the customer.",
+    "created": "Customer added!",
+    "createError": "Could not add the customer.",
+    "deleted": "Customer deleted!",
+    "deleteError": "Could not delete the customer."
+  },
+  "delete": {
+    "title": "Delete \"{{name}}\"?",
+    "description": "This action cannot be undone. The customer will be permanently removed."
+  },
+  "validation": {
+    "nameRequired": "Name is required",
+    "documentInvalid": "Invalid CPF/CNPJ"
+  }
+}

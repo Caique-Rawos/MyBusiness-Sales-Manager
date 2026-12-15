@@ -11,4 +11,4 @@ Quando um produto é cadastrado com `estoque > 0`, o job `estoque:entrada` regis
 
 **How to apply:** `EstoqueService.registrarEntrada` só grava o movimento (`repository.registrar`). Futuramente, entradas por compra/reposição precisarão de um fluxo diferente que também chame `ajustarEstoque`.
 
-**Campo `motivo`:** Adicionado em `MovimentoEstoque` para identificar a origem. Valores atuais: `'Cadastro de produto'`. Futuros: `'Compra'`, `'Devolução'`, etc.
+**Campo `motivo`:** Adicionado em `MovimentoEstoque` para identificar a origem. Valor atual: a tag `systemText('PRODUCT_REGISTRATION')` (`i18n:PRODUCT_REGISTRATION`, ver `src/shared/i18n/system-text.ts`), traduzida no front. Novos motivos (compra, devolução...) também viram código em `SYSTEM_TEXTS`, nunca texto fixo em português.

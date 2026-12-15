@@ -29,18 +29,20 @@ describe('ThemeProvider', () => {
     vi.unstubAllGlobals()
   })
 
-  it('should follow the system preference by default', () => {
+  it('should start in light mode by default, even when the system prefers dark', () => {
     mockSistemaEscuro(true)
     const { result } = renderHook(() => useTheme(), { wrapper })
 
-    expect(result.current.tema).toBe('sistema')
-    expect(result.current.temaAtivo).toBe('escuro')
-    expect(document.documentElement).toHaveClass('dark')
+    expect(result.current.tema).toBe('claro')
+    expect(result.current.temaAtivo).toBe('claro')
+    expect(document.documentElement).not.toHaveClass('dark')
   })
 
-  it('should react when the system preference changes', () => {
+  it('should follow the system preference when sistema is chosen', () => {
+    localStorage.setItem(TEMA_STORAGE_KEY, 'sistema')
     const mudarSistema = mockSistemaEscuro(false)
     const { result } = renderHook(() => useTheme(), { wrapper })
+    expect(result.current.temaAtivo).toBe('claro')
 
     act(() => mudarSistema(true))
 

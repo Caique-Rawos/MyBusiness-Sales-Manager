@@ -20,7 +20,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('MyBusiness Sales Manager API')
-    .setDescription('API de gestão de vendas')
+    .setDescription('Sales management API')
     .setVersion('2.0')
     .addApiKey({ type: 'apiKey', in: 'header', name: CHAVE_API_HEADER }, CHAVE_API_SECURITY)
     .build();

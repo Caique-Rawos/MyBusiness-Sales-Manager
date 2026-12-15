@@ -12,7 +12,7 @@ export class SignupController {
   constructor(private readonly tenantProvisioningService: TenantProvisioningService) {}
 
   @Public()
-  @ApiOperation({ summary: 'Criar uma nova loja (self-service) e o usuário administrador' })
+  @ApiOperation({ summary: 'Create a new store (self-service) and its admin user' })
   @Post('signup')
   async signup(@Body() dto: SignupDto, @Res({ passthrough: true }) res: Response) {
     const result = await this.tenantProvisioningService.signup(dto);

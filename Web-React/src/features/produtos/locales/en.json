@@ -1,0 +1,128 @@
+{
+  "form": {
+    "saving": "Saving...",
+    "update": "Update",
+    "create": "Save",
+    "new": "New",
+    "close": "Close",
+    "selectPlaceholder": "Select...",
+    "description": "Description"
+  },
+  "table": {
+    "code": "Code",
+    "description": "Description",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "deleteTitle": "Delete \"{{name}}\"?",
+  "validation": {
+    "descriptionRequired": "Description is required"
+  },
+  "produto": {
+    "title": "Products",
+    "listTitle": "Registered Products",
+    "form": {
+      "newTitle": "New Product",
+      "editTitle": "Editing Product",
+      "descriptionPlaceholder": "Product name",
+      "barcode": "Barcode",
+      "barcodePlaceholder": "EAN-13",
+      "costPrice": "Cost Price",
+      "salePrice": "Sale Price",
+      "stock": "Stock",
+      "unit": "Unit",
+      "unitPlaceholder": "EA, KG, L...",
+      "category": "Category",
+      "newCategory": "New category",
+      "newCategoryTitle": "New Category",
+      "categoryPlaceholder": "Category name",
+      "taxRule": "Tax Rule"
+    },
+    "columns": {
+      "cost": "Cost",
+      "sale": "Price",
+      "stock": "Stock",
+      "category": "Category"
+    },
+    "validation": {
+      "categoryRequired": "Category is required",
+      "taxRuleRequired": "Tax rule is required"
+    },
+    "toast": {
+      "updated": "Product updated!",
+      "updateError": "Error updating product.",
+      "created": "Product created!",
+      "createError": "Error creating product.",
+      "deleted": "Product deleted!",
+      "deleteError": "Error deleting product.",
+      "categoryCreated": "Category created!",
+      "categoryCreateError": "Error creating category."
+    },
+    "deleteDescription": "This action cannot be undone. The product will be permanently removed."
+  },
+  "categoria": {
+    "title": "Categories",
+    "listTitle": "Registered Categories",
+    "form": {
+      "newTitle": "New Category",
+      "editTitle": "Editing: {{name}}",
+      "descriptionPlaceholder": "Category name"
+    },
+    "toast": {
+      "updated": "Category updated!",
+      "updateError": "Error updating category.",
+      "created": "Category created!",
+      "createError": "Error creating category.",
+      "deleted": "Category deleted!",
+      "deleteError": "Error deleting category."
+    },
+    "deleteDescription": "This action cannot be undone."
+  },
+  "estoque": {
+    "title": "Stock Lookup",
+    "filters": "Filters",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "product": "Product",
+    "allProducts": "All products",
+    "movementsTitle": "Stock Movements",
+    "columns": {
+      "product": "Product",
+      "type": "Type",
+      "quantity": "Quantity",
+      "sale": "Sale",
+      "date": "Date"
+    },
+    "types": {
+      "entrada": "Stock in",
+      "saida": "Stock out",
+      "estornoSaida": "Reversal"
+    }
+  },
+  "regraFiscal": {
+    "title": "Tax Rules",
+    "listTitle": "Registered Tax Rules",
+    "form": {
+      "newTitle": "New Tax Rule",
+      "editTitle": "Editing Tax Rule",
+      "descriptionPlaceholder": "E.g.: Taxed, Exempt..."
+    },
+    "validation": {
+      "ncmRequired": "NCM is required",
+      "icmsRequired": "ICMS is required",
+      "pisRequired": "PIS is required",
+      "cofinsRequired": "COFINS is required",
+      "ipiRequired": "IPI is required"
+    },
+    "toast": {
+      "updated": "Tax rule updated!",
+      "updateError": "Error updating.",
+      "created": "Tax rule created!",
+      "createError": "Error saving.",
+      "deleted": "Tax rule deleted!",
+      "deleteError": "Error deleting tax rule."
+    },
+    "deleteDescription": "This action cannot be undone. The tax rule will be permanently removed."
+  }
+}

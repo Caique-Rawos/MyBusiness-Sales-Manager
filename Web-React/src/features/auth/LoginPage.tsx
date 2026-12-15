@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { UserRound } from 'lucide-react'
 import { Card } from '../../shared/components/ui/Card'
 import { Logo } from '../../shared/components/ui/Logo'
+import { PreferenciasRapidas } from '../../shared/components/layout/PreferenciasRapidas'
 import Button from '../../shared/components/ui/Button'
 import { useLogin, useLoginConvidado } from './hooks'
 import { LoginForm } from './LoginForm'
@@ -10,6 +12,7 @@ import type { LoginFormData } from './schemas'
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const { t } = useTranslation('auth')
   const loginMutation = useLogin()
   const convidadoMutation = useLoginConvidado()
   const isPending = loginMutation.isPending || convidadoMutation.isPending
@@ -17,19 +20,22 @@ export function LoginPage() {
   function handleSubmit(data: LoginFormData) {
     loginMutation.mutate(data, {
       onSuccess: () => navigate('/', { replace: true }),
-      onError: () => toast.error('E-mail ou senha inválidos.'),
+      onError: () => toast.error(t('login.invalidCredentials')),
     })
   }
 
   function handleConvidado() {
     convidadoMutation.mutate(undefined, {
       onSuccess: () => navigate('/', { replace: true }),
-      onError: () => toast.error('Não foi possível entrar como convidado.'),
+      onError: () => toast.error(t('login.guestError')),
     })
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-page px-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-page px-4 pt-16 pb-10">
+      <div className="absolute right-4 top-4">
+        <PreferenciasRapidas />
+      </div>
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2">
           <Logo className="h-10 w-10" />
@@ -46,12 +52,12 @@ export function LoginPage() {
           onClick={handleConvidado}
         >
           <UserRound size={16} />
-          {convidadoMutation.isPending ? 'Entrando como convidado...' : 'Entrar como convidado'}
+          {convidadoMutation.isPending ? t('login.guestPending') : t('login.guest')}
         </Button>
         <p className="text-center text-sm text-fg-muted">
-          Ainda não tem uma loja?{' '}
+          {t('login.noStore')}{' '}
           <Link to="/signup" className="font-medium text-blue-600 hover:underline">
-            Criar minha loja
+            {t('login.createStore')}
           </Link>
         </p>
       </div>

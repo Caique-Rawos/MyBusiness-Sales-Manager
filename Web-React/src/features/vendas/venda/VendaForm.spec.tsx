@@ -20,7 +20,7 @@ describe('VendaForm', () => {
     render(<VendaForm clientes={clientes} onSubmit={onSubmit} isPending={false} onRelatorio={vi.fn()} />)
 
     fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: '1' } })
-    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '2026-01-01' } })
+    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '01/01/2026' } })
     fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }))
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith({ selecionarCliente: '1', dataVenda: '2026-01-01' }))

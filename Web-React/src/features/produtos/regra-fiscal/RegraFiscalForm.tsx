@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { regraFiscalSchema, type RegraFiscalFormData } from './schemas'
 import type { RegraFiscal } from './types'
 import Input from '../../../shared/components/ui/Input'
@@ -16,6 +17,7 @@ interface RegraFiscalFormProps {
 }
 
 export function RegraFiscalForm({ editing, onSubmit, onNew, isPending }: RegraFiscalFormProps) {
+  const { t } = useTranslation('produtos')
   const { register, handleSubmit, reset, control, formState: { errors } } = useForm<RegraFiscalFormData>({
     resolver: zodResolver(regraFiscalSchema),
     defaultValues: { descricao: '', ncm: '', icms: '0.00', pis: '0.00', cofins: '0.00', ipi: '0.00' },
@@ -37,14 +39,14 @@ export function RegraFiscalForm({ editing, onSubmit, onNew, isPending }: RegraFi
   }, [editing, reset])
 
   return (
-    <Card title={editing ? 'Editando Regra Fiscal' : 'Nova Regra Fiscal'}>
+    <Card title={editing ? t('regraFiscal.form.editTitle') : t('regraFiscal.form.newTitle')}>
       <form onSubmit={handleSubmit(data => {
           onSubmit(data)
           if (!editing) reset({ descricao: '', ncm: '', icms: '0.00', pis: '0.00', cofins: '0.00', ipi: '0.00' })
         })} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <Input label="Descrição" placeholder="Ex: Tributado, Isento..." error={errors.descricao?.message} {...register('descricao')} />
+            <Input label={t('form.description')} placeholder={t('regraFiscal.form.descriptionPlaceholder')} error={errors.descricao?.message} {...register('descricao')} />
           </div>
           <Controller
               name="ncm"
@@ -72,9 +74,9 @@ export function RegraFiscalForm({ editing, onSubmit, onNew, isPending }: RegraFi
 
         <div className="flex gap-3">
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Salvando...' : editing ? 'Atualizar' : 'Cadastrar'}
+            {isPending ? t('form.saving') : editing ? t('form.update') : t('form.create')}
           </Button>
-          {editing && <Button type="button" variant="secondary" onClick={onNew}>Novo</Button>}
+          {editing && <Button type="button" variant="secondary" onClick={onNew}>{t('form.new')}</Button>}
         </div>
       </form>
     </Card>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { usePagamentos, useCreatePagamento, useUpdatePagamento, useDeletePagamento } from './hooks'
 import { PagamentoForm } from './PagamentoForm'
 import { PagamentoTable } from './PagamentoTable'
@@ -8,6 +9,7 @@ import type { Pagamento } from './types'
 import type { PagamentoFormData } from './schemas'
 
 export function PagamentoPage() {
+  const { t } = useTranslation('financeiro')
   const [editing, setEditing] = useState<Pagamento | null>(null)
   const [deleting, setDeleting] = useState<Pagamento | null>(null)
 
@@ -23,14 +25,14 @@ export function PagamentoPage() {
       updateMutation.mutate(
         { id: editing.id, data },
         {
-          onSuccess: () => { toast.success('Forma de pagamento atualizada!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar.'),
+          onSuccess: () => { toast.success(t('pagamento.updated')); setEditing(null) },
+          onError: () => toast.error(t('common.updateError')),
         },
       )
     } else {
       createMutation.mutate(data, {
-        onSuccess: () => toast.success('Forma de pagamento cadastrada!'),
-        onError: () => toast.error('Erro ao cadastrar.'),
+        onSuccess: () => toast.success(t('pagamento.created')),
+        onError: () => toast.error(t('common.createError')),
       })
     }
   }
@@ -39,12 +41,12 @@ export function PagamentoPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Forma de pagamento excluída!')
+        toast.success(t('pagamento.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir.')
+        toast.error(t('common.deleteError'))
         setDeleting(null)
       },
     })
@@ -52,7 +54,7 @@ export function PagamentoPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Formas de Pagamento</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('pagamento.title')}</h1>
       <PagamentoForm
         editing={editing}
         onSubmit={handleSubmit}
@@ -67,8 +69,8 @@ export function PagamentoPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.descricao}"?`}
-        description="Esta ação não pode ser desfeita."
+        title={t('common.deleteTitle', { name: deleting?.descricao })}
+        description={t('common.irreversible')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

@@ -10,12 +10,12 @@ import {
   IVendaRelatorio,
 } from '../domain/venda_relatorio';
 
-@ApiTags('Relatórios de Venda')
+@ApiTags('Sales Reports')
 @Controller('venda-relatorio')
 export class VendaRelatorioController {
   constructor(private readonly vendaRelatorioService: VendaRelatorioService) {}
 
-  @ApiOperation({ summary: 'Relatório geral de vendas por período' })
+  @ApiOperation({ summary: 'General sales report for a date range' })
   @ApiQuery({ name: 'dataInicio', required: true, type: String, example: '2024-01-01' })
   @ApiQuery({ name: 'dataFim', required: true, type: String, example: '2024-12-31' })
   @RequirePermission(PERMISSOES.VENDA_RELATORIO.listar)
@@ -31,7 +31,7 @@ export class VendaRelatorioController {
     return this.vendaRelatorioService.findAll(filtro);
   }
 
-  @ApiOperation({ summary: 'Relatório de vendas agrupado por cliente' })
+  @ApiOperation({ summary: 'Sales report grouped by customer' })
   @ApiQuery({ name: 'dataInicio', required: true, type: String, example: '2024-01-01' })
   @ApiQuery({ name: 'dataFim', required: true, type: String, example: '2024-12-31' })
   @RequirePermission(PERMISSOES.VENDA_RELATORIO.listar)
@@ -51,7 +51,7 @@ export class VendaRelatorioController {
     return this.vendaRelatorioService.findAllGroupByCliente(filtro);
   }
 
-  @ApiOperation({ summary: 'Relatório de vendas agrupado por data' })
+  @ApiOperation({ summary: 'Sales report grouped by date' })
   @ApiQuery({ name: 'dataInicio', required: true, type: String, example: '2024-01-01' })
   @ApiQuery({ name: 'dataFim', required: true, type: String, example: '2024-12-31' })
   @RequirePermission(PERMISSOES.VENDA_RELATORIO.listar)
@@ -71,7 +71,7 @@ export class VendaRelatorioController {
     return this.vendaRelatorioService.findAllGroupByData(filtro);
   }
 
-  @ApiOperation({ summary: 'Gerar cupom fiscal de uma venda' })
+  @ApiOperation({ summary: 'Generate the tax receipt for a sale' })
   @RequirePermission(PERMISSOES.VENDA_RELATORIO.listar)
   @Get('cupom_fiscal/:idVenda')
   generateCupomFiscal(@Param('idVenda') idVenda: string) {

@@ -7,40 +7,40 @@ import { CreateProdutoDto } from '../application/dto/create-produto.dto';
 import { UpdateProdutoDto } from '../application/dto/update-produto.dto';
 import { Produto } from '../domain/produto';
 
-@ApiTags('Produtos')
+@ApiTags('Products')
 @Controller('produto')
 export class ProdutoController {
   constructor(private readonly produtoService: ProdutoService) {}
 
-  @ApiOperation({ summary: 'Criar produto' })
+  @ApiOperation({ summary: 'Create product' })
   @RequirePermission(PERMISSOES.PRODUTO.criar)
   @Post()
   create(@Body() data: CreateProdutoDto): Promise<Produto> {
     return this.produtoService.create(data);
   }
 
-  @ApiOperation({ summary: 'Listar produtos' })
+  @ApiOperation({ summary: 'List products' })
   @RequirePermission(PERMISSOES.PRODUTO.listar)
   @Get()
   findAll(): Promise<Produto[]> {
     return this.produtoService.findAll();
   }
 
-  @ApiOperation({ summary: 'Buscar produto por ID' })
+  @ApiOperation({ summary: 'Get product by ID' })
   @RequirePermission(PERMISSOES.PRODUTO.listar)
   @Get(':id')
   findById(@Param('id') id: string): Promise<Produto> {
     return this.produtoService.findById(Number(id));
   }
 
-  @ApiOperation({ summary: 'Atualizar produto' })
+  @ApiOperation({ summary: 'Update product' })
   @RequirePermission(PERMISSOES.PRODUTO.editar)
   @Put(':id')
   update(@Param('id') id: string, @Body() data: UpdateProdutoDto): Promise<Produto> {
     return this.produtoService.update(Number(id), data);
   }
 
-  @ApiOperation({ summary: 'Remover produto' })
+  @ApiOperation({ summary: 'Delete product' })
   @RequirePermission(PERMISSOES.PRODUTO.deletar)
   @Delete(':id')
   delete(@Param('id') id: string): Promise<void> {

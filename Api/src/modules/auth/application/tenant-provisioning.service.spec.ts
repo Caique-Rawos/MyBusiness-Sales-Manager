@@ -97,7 +97,7 @@ describe('TenantProvisioningService', () => {
       isConvidado: false,
     });
     expect(papelRepository.create).toHaveBeenCalledWith({
-      nome: 'Administrador',
+      nome: 'i18n:ADMIN_ROLE',
       tenantId: 7,
       permissaoIds: [1, 2],
     });

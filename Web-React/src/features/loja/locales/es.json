@@ -1,0 +1,63 @@
+{
+  "title": "Mi Tienda",
+  "form": {
+    "title": "Información de la Tienda",
+    "tradeName": "Nombre comercial",
+    "tradeNamePlaceholder": "Nombre comercial",
+    "document": "CPF/CNPJ",
+    "stateRegistration": "IE",
+    "stateRegistrationPlaceholder": "Inscripción Estatal",
+    "address": "Dirección",
+    "addressPlaceholder": "Calle, número, barrio, ciudad",
+    "submit": "Registrar",
+    "update": "Actualizar",
+    "saving": "Guardando..."
+  },
+  "toast": {
+    "saved": "¡Datos de la tienda guardados!",
+    "saveError": "Error al guardar.",
+    "keyGenerated": "¡Clave generada!",
+    "keyGenerateError": "Error al generar la clave.",
+    "keyCopied": "¡Clave copiada!",
+    "keyCopyError": "No se pudo copiar. Selecciona la clave y cópiala manualmente."
+  },
+  "apiKey": {
+    "title": "Integración externa",
+    "description": "Clave usada por los dispositivos externos para registrar credenciales, marcar asistencia y contar clientes. No caduca y debe enviarse en el encabezado <code>X-API-Key</code>.",
+    "loadError": "No se pudo consultar la clave actual.",
+    "none": "No hay ninguna clave generada.",
+    "active": "Clave activa: <code>{{prefix}}…</code>, creada el {{date}}",
+    "copyWarning": "Copia la clave ahora. Por seguridad, no se volverá a mostrar.",
+    "newKey": "Nueva clave",
+    "copy": "Copiar",
+    "generating": "Generando...",
+    "generateNew": "Generar nueva clave",
+    "generate": "Generar clave"
+  },
+  "regenerate": {
+    "title": "¿Generar una nueva clave?",
+    "description": "La clave actual se revocará automáticamente y se creará una nueva. Los dispositivos que usan la clave actual dejarán de funcionar hasta que reciban la nueva.",
+    "confirm": "Revocar y generar",
+    "pending": "Generando..."
+  },
+  "validation": {
+    "tradeNameRequired": "El nombre comercial es obligatorio",
+    "documentInvalid": "CPF/CNPJ inválido",
+    "addressRequired": "La dirección es obligatoria"
+  },
+  "currency": {
+    "title": "Moneda",
+    "description": "Moneda usada en todos los importes del sistema, para todos los usuarios de la tienda.",
+    "label": "Moneda de la tienda",
+    "notConverted": "Los importes registrados no se convierten: solo cambian el símbolo y el formato.",
+    "save": "Guardar moneda",
+    "saving": "Guardando...",
+    "saved": "¡Moneda actualizada!",
+    "error": "No se pudo cambiar la moneda.",
+    "options": {
+      "BRL": "Real brasileño (R$)",
+      "USD": "Dólar estadounidense (US$)",
+      "EUR": "Euro (€)"
+    }
+  }
+}

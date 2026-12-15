@@ -11,6 +11,7 @@ import {
   type AuthUser,
 } from '../lib/auth-session'
 import { refreshSession } from '../lib/refresh-session'
+import { definirMoeda, MOEDA_PADRAO, type Moeda } from '../lib/moeda'
 
 export interface SignupPayload {
   nome: string
@@ -31,6 +32,7 @@ interface AuthContextValue {
   signup: (data: SignupPayload) => Promise<void>
   logout: () => Promise<void>
   hasPermission: (permission: string) => boolean
+  atualizarMoeda: (moeda: Moeda) => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -39,6 +41,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSessionState] = useState<AuthSession | null>(getSession())
   const [isLoading, setIsLoading] = useState(true)
   const queryClient = useQueryClient()
+
+  definirMoeda(session?.tenant.moeda ?? MOEDA_PADRAO)
 
   useEffect(() => {
     refreshSession()
@@ -76,6 +80,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryClient.clear()
   }
 
+  function atualizarMoeda(moeda: Moeda) {
+    if (!session) return
+    const atualizada = { ...session, tenant: { ...session.tenant, moeda } }
+    setSession(atualizada)
+    setSessionState(atualizada)
+  }
+
   const value: AuthContextValue = {
     user: session?.usuario ?? null,
     tenant: session?.tenant ?? null,
@@ -87,6 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout,
     hasPermission: (permission) =>
       session?.usuario.isOwner || (session?.usuario.permissions.includes(permission) ?? false),
+    atualizarMoeda,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

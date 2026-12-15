@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { useContasReceber, useCreateContasReceber, useUpdateContasReceber, useDeleteContasReceber } from './hooks'
 import { usePagamentos } from '../pagamento/hooks'
 import { useStatusPagamentos } from '../status-pagamento/hooks'
 import { ContaForm } from '../ContaForm'
 import { ContaTable } from '../ContaTable'
 import { ConfirmModal } from '../../../shared/components/ui/ConfirmModal'
+import { traduzirTextoSistema } from '../../../shared/lib/system-text'
 import type { ContasReceber } from './types'
 import type { ContaFormData } from '../schemas'
 
 export function ContasReceberPage() {
+  const { t } = useTranslation('financeiro')
   const [editing, setEditing] = useState<ContasReceber | null>(null)
   const [deleting, setDeleting] = useState<ContasReceber | null>(null)
 
@@ -39,14 +42,14 @@ export function ContasReceberPage() {
       updateMutation.mutate(
         { id: editing.id, data: buildPayload(data, !!editing.idVenda) },
         {
-          onSuccess: () => { toast.success('Conta atualizada!'); setEditing(null) },
-          onError: () => toast.error('Erro ao atualizar.'),
+          onSuccess: () => { toast.success(t('conta.updated')); setEditing(null) },
+          onError: () => toast.error(t('common.updateError')),
         },
       )
     } else {
       createMutation.mutate(buildPayload(data), {
-        onSuccess: () => toast.success('Conta cadastrada!'),
-        onError: () => toast.error('Erro ao cadastrar.'),
+        onSuccess: () => toast.success(t('conta.created')),
+        onError: () => toast.error(t('common.createError')),
       })
     }
   }
@@ -60,12 +63,12 @@ export function ContasReceberPage() {
     if (!deleting) return
     deleteMutation.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success('Conta excluída!')
+        toast.success(t('conta.deleted'))
         if (editing?.id === deleting.id) setEditing(null)
         setDeleting(null)
       },
       onError: () => {
-        toast.error('Erro ao excluir.')
+        toast.error(t('common.deleteError'))
         setDeleting(null)
       },
     })
@@ -73,9 +76,9 @@ export function ContasReceberPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-fg">Contas a Receber</h1>
+      <h1 className="text-2xl font-bold text-fg">{t('contasReceber.title')}</h1>
       <ContaForm
-        title="Nova Conta a Receber"
+        title={t('contasReceber.formTitle')}
         formasPagamento={formasPagamento}
         statusList={statusList}
         onSubmit={handleSubmit}
@@ -84,7 +87,7 @@ export function ContasReceberPage() {
         onNew={() => setEditing(null)}
       />
       <ContaTable
-        title="Contas a Receber"
+        title={t('contasReceber.title')}
         contas={contas}
         isLoading={isLoading}
         showLancamento
@@ -93,8 +96,8 @@ export function ContasReceberPage() {
       />
       <ConfirmModal
         open={!!deleting}
-        title={`Excluir "${deleting?.descricao}"?`}
-        description="Esta ação não pode ser desfeita. A conta será removida permanentemente."
+        title={t('common.deleteTitle', { name: traduzirTextoSistema(deleting?.descricao) })}
+        description={t('conta.deleteDescription')}
         isPending={deleteMutation.isPending}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleting(null)}

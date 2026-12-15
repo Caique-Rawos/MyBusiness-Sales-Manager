@@ -13,3 +13,4 @@
 - [Matriz para checkboxes 2D](feedback_permission_matrix_ui.md) — Pra grade item×ação fixa (ex. permissões), usar tabela/matriz, não blocos empilhados de checkbox
 - [Suite de testes (Vitest+RTL)](project_test_suite.md) — 107 arquivos/490 testes, cobertura full-project ~97%; useId() em Input/Select não pode ser removido; `coverage.all:true` necessário pro número ser honesto; gotchas de mutationFn/handleSubmit/recharts/http.spec
 - [Layout responsivo](project_responsive_layout.md) — Sidebar fixo virou off-canvas com backdrop abaixo de 1024px (`lg`); padrão a replicar em outros painéis fixos
+- [Mensagens do backend e i18n](feedback_mensagens_backend_i18n.md) — Erro da API exibido ao usuário é traduzido pelo código (`apiErrors.<CODIGO>`), nunca pelo `message`; lista em `../Api/src/shared/errors/user-error.ts`

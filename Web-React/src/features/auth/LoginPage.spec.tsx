@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { ThemeProvider } from '../../shared/context/ThemeContext'
 import toast from 'react-hot-toast'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { createQueryWrapper } from '../../test/query-wrapper'
@@ -20,11 +21,13 @@ function renderPage(login: (email: string, senha: string) => Promise<void>, logi
   vi.mocked(useAuth).mockReturnValue({ login, loginConvidado } as unknown as ReturnType<typeof useAuth>)
   const { queryClient } = createQueryWrapper()
   return render(
-    <MemoryRouter>
-      <QueryClientProvider client={queryClient}>
-        <LoginPage />
-      </QueryClientProvider>
-    </MemoryRouter>,
+    <ThemeProvider>
+      <MemoryRouter>
+        <QueryClientProvider client={queryClient}>
+          <LoginPage />
+        </QueryClientProvider>
+      </MemoryRouter>
+    </ThemeProvider>,
   )
 }
 

@@ -1,0 +1,41 @@
+{
+  "title": "Clientes",
+  "form": {
+    "newTitle": "Nuevo Cliente",
+    "editingTitle": "Editando cliente #{{id}}",
+    "name": "Nombre",
+    "namePlaceholder": "Nombre del cliente",
+    "document": "CPF/CNPJ",
+    "notes": "Observación",
+    "notesPlaceholder": "Observación sobre el cliente",
+    "submit": "Registrar",
+    "update": "Actualizar",
+    "saving": "Guardando...",
+    "new": "Nuevo"
+  },
+  "table": {
+    "title": "Clientes registrados",
+    "code": "Código",
+    "name": "Nombre",
+    "document": "CPF/CNPJ",
+    "actions": "Acciones",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "toast": {
+    "updated": "¡Actualizado correctamente!",
+    "updateError": "Error al actualizar el cliente.",
+    "created": "¡Cliente registrado!",
+    "createError": "Error al registrar el cliente.",
+    "deleted": "¡Cliente eliminado!",
+    "deleteError": "Error al eliminar el cliente."
+  },
+  "delete": {
+    "title": "¿Eliminar \"{{name}}\"?",
+    "description": "Esta acción no se puede deshacer. El cliente se eliminará de forma permanente."
+  },
+  "validation": {
+    "nameRequired": "El nombre es obligatorio",
+    "documentInvalid": "CPF/CNPJ inválido"
+  }
+}

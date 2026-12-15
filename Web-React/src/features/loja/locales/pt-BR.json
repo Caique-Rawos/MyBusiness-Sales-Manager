@@ -1,0 +1,63 @@
+{
+  "title": "Minha Loja",
+  "form": {
+    "title": "Informações da Loja",
+    "tradeName": "Nome Fantasia",
+    "tradeNamePlaceholder": "Nome Fantasia",
+    "document": "CPF/CNPJ",
+    "stateRegistration": "IE",
+    "stateRegistrationPlaceholder": "Inscrição Estadual",
+    "address": "Endereço",
+    "addressPlaceholder": "Rua, número, bairro, cidade",
+    "submit": "Cadastrar",
+    "update": "Atualizar",
+    "saving": "Salvando..."
+  },
+  "toast": {
+    "saved": "Dados da loja salvos!",
+    "saveError": "Erro ao salvar.",
+    "keyGenerated": "Chave gerada!",
+    "keyGenerateError": "Erro ao gerar a chave.",
+    "keyCopied": "Chave copiada!",
+    "keyCopyError": "Não foi possível copiar. Selecione a chave e copie manualmente."
+  },
+  "apiKey": {
+    "title": "Integração externa",
+    "description": "Chave usada pelos dispositivos externos para cadastrar crachás, bater ponto e contar clientes. Ela não expira e deve ser enviada no cabeçalho <code>X-API-Key</code>.",
+    "loadError": "Não foi possível consultar a chave atual.",
+    "none": "Nenhuma chave gerada.",
+    "active": "Chave ativa: <code>{{prefix}}…</code>, criada em {{date}}",
+    "copyWarning": "Copie a chave agora. Por segurança, ela não será exibida novamente.",
+    "newKey": "Nova chave",
+    "copy": "Copiar",
+    "generating": "Gerando...",
+    "generateNew": "Gerar nova chave",
+    "generate": "Gerar chave"
+  },
+  "regenerate": {
+    "title": "Gerar nova chave?",
+    "description": "A chave atual será revogada automaticamente e uma nova será criada. Os dispositivos que usam a chave atual vão parar de funcionar até receberem a nova.",
+    "confirm": "Revogar e gerar",
+    "pending": "Gerando..."
+  },
+  "validation": {
+    "tradeNameRequired": "Nome Fantasia é obrigatório",
+    "documentInvalid": "CPF/CNPJ inválido",
+    "addressRequired": "Endereço é obrigatório"
+  },
+  "currency": {
+    "title": "Moeda",
+    "description": "Moeda usada em todos os valores do sistema para todos os usuários da loja.",
+    "label": "Moeda da loja",
+    "notConverted": "Os valores cadastrados não são convertidos: muda apenas o símbolo e o formato.",
+    "save": "Salvar moeda",
+    "saving": "Salvando...",
+    "saved": "Moeda atualizada!",
+    "error": "Erro ao alterar a moeda.",
+    "options": {
+      "BRL": "Real (R$)",
+      "USD": "Dólar americano (US$)",
+      "EUR": "Euro (€)"
+    }
+  }
+}

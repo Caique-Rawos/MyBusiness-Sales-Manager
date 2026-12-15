@@ -1,3 +1,4 @@
+import { userError } from '../../../shared/errors/user-error';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PAPEL_REPOSITORY, PapelRepository } from '../domain/papel.repository';
 import { Papel, PapelComPermissoes } from '../domain/papel';
@@ -28,7 +29,7 @@ export class PapelService {
   async update(id: number, tenantId: number, dto: UpdatePapelDto): Promise<Papel> {
     const papel = await this.papelRepository.findByIdAndTenantId(id, tenantId);
     if (!papel) {
-      throw new NotFoundException('Papel não encontrado');
+      throw new NotFoundException(userError('ROLE_NOT_FOUND'));
     }
 
     return this.papelRepository.update(id, dto);
@@ -37,12 +38,12 @@ export class PapelService {
   async remove(id: number, tenantId: number): Promise<void> {
     const papel = await this.papelRepository.findByIdAndTenantId(id, tenantId);
     if (!papel) {
-      throw new NotFoundException('Papel não encontrado');
+      throw new NotFoundException(userError('ROLE_NOT_FOUND'));
     }
 
     const emUso = await this.usuarioService.existsByPapelId(id);
     if (emUso) {
-      throw new ConflictException('Papel está atribuído a usuários e não pode ser removido');
+      throw new ConflictException(userError('ROLE_IN_USE'));
     }
 
     await this.papelRepository.delete(id);

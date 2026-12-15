@@ -23,7 +23,7 @@ export class ChaveApiGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>();
     const chave = request.headers[CHAVE_API_HEADER];
     if (typeof chave !== 'string' || !chave) {
-      throw new UnauthorizedException('Chave de API não informada');
+      throw new UnauthorizedException('API key not provided');
     }
 
     const tenant = await this.chaveApiService.autenticar(chave);

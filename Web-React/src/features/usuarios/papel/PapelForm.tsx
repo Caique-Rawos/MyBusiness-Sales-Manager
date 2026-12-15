@@ -1,9 +1,11 @@
 import { useEffect, useMemo } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslation } from 'react-i18next'
 import { papelSchema, type PapelFormData } from './schemas'
 import type { Papel, PermissaoResumo } from './types'
 import Input from '../../../shared/components/ui/Input'
+import { isTextoSistema, traduzirTextoSistema } from '../../../shared/lib/system-text'
 import Button from '../../../shared/components/ui/Button'
 import { Card } from '../../../shared/components/ui/Card'
 import { Table, Thead, Tbody, Th, Td } from '../../../shared/components/ui/Table'
@@ -16,12 +18,33 @@ interface PapelFormProps {
   isPending: boolean
 }
 
-const ACOES = [
-  { sufixo: 'criar', label: 'Criar' },
-  { sufixo: 'listar', label: 'Listar' },
-  { sufixo: 'editar', label: 'Editar' },
-  { sufixo: 'deletar', label: 'Excluir' },
+const ACOES = ['criar', 'listar', 'editar', 'deletar']
+
+const ORDEM_MODULOS = [
+  'cliente',
+  'contagem-cliente',
+  'produto',
+  'categoria',
+  'estoque',
+  'regra-fiscal',
+  'venda',
+  'venda-item',
+  'venda-relatorio',
+  'contas-pagar',
+  'contas-receber',
+  'pagamento',
+  'status-pagamento',
+  'controle-ponto',
+  'cracha-rfid',
+  'loja',
+  'usuario',
+  'papel',
 ]
+
+function posicaoModulo(modulo: string): number {
+  const posicao = ORDEM_MODULOS.indexOf(modulo)
+  return posicao === -1 ? ORDEM_MODULOS.length : posicao
+}
 
 interface MatrizLinha {
   modulo: string
@@ -37,14 +60,17 @@ function montarMatriz(permissoes: PermissaoResumo[]): MatrizLinha[] {
     grupos.get(modulo)!.push(permissao)
   }
 
-  return Array.from(grupos.entries()).map(([modulo, itens]) => ({
-    modulo,
-    label: itens[0]?.descricao.split(' - ')[1] ?? modulo,
-    celulas: ACOES.map(acao => itens.find(p => p.chave === `${modulo}:${acao.sufixo}`)),
-  }))
+  return Array.from(grupos.entries())
+    .sort(([a], [b]) => posicaoModulo(a) - posicaoModulo(b))
+    .map(([modulo, itens]) => ({
+      modulo,
+      label: itens[0]?.descricao.split(' - ')[1] ?? modulo,
+      celulas: ACOES.map(acao => itens.find(p => p.chave === `${modulo}:${acao}`)),
+    }))
 }
 
 export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: PapelFormProps) {
+  const { t } = useTranslation('usuarios')
   const {
     register,
     handleSubmit,
@@ -60,22 +86,24 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
 
   useEffect(() => {
     if (editing) {
-      reset({ nome: editing.nome, permissaoIds: editing.permissoes.map(p => p.id) })
+      reset({ nome: traduzirTextoSistema(editing.nome), permissaoIds: editing.permissoes.map(p => p.id) })
     } else {
       reset({ nome: '', permissaoIds: [] })
     }
   }, [editing, reset])
 
   return (
-    <Card title={editing ? `Editando papel #${editing.id}` : 'Novo Papel'}>
+    <Card title={editing ? t('papel.editingTitle', { id: editing.id }) : t('papel.newTitle')}>
       <form
         onSubmit={handleSubmit(data => {
-          onSubmit(data)
+          const original = editing?.nome
+          const manteveTextoSistema = !!original && isTextoSistema(original) && data.nome === traduzirTextoSistema(original)
+          onSubmit(manteveTextoSistema ? { ...data, nome: original } : data)
           if (!editing) reset({ nome: '', permissaoIds: [] })
         })}
         className="space-y-4"
       >
-        <Input label="Nome do papel" placeholder="Ex: Vendedor" error={errors.nome?.message} {...register('nome')} />
+        <Input label={t('papel.name')} placeholder={t('papel.namePlaceholder')} error={errors.nome?.message} {...register('nome')} />
 
         <Controller
           name="permissaoIds"
@@ -96,13 +124,13 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
             return (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-fg-soft">Permissões</span>
+                  <span className="text-sm font-medium text-fg-soft">{t('papel.permissions')}</span>
                   <div className="flex gap-3 text-sm">
                     <button type="button" className="text-blue-600 hover:underline" onClick={() => field.onChange(todosIds)}>
-                      Marcar tudo
+                      {t('papel.selectAll')}
                     </button>
                     <button type="button" className="text-fg-muted hover:underline" onClick={() => field.onChange([])}>
-                      Limpar tudo
+                      {t('papel.clearAll')}
                     </button>
                   </div>
                 </div>
@@ -110,11 +138,11 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
                 <Table>
                   <Thead>
                     <tr>
-                      <Th>Módulo</Th>
+                      <Th>{t('papel.module')}</Th>
                       {ACOES.map(acao => (
-                        <Th key={acao.sufixo} className="text-center">{acao.label}</Th>
+                        <Th key={acao} className="text-center">{t(`papel.actionsMatrix.${acao}`)}</Th>
                       ))}
-                      <Th className="text-center">Tudo</Th>
+                      <Th className="text-center">{t('papel.all')}</Th>
                     </tr>
                   </Thead>
                   <Tbody>
@@ -124,9 +152,9 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
 
                       return (
                         <tr key={linha.modulo} className="hover:bg-surface-subtle">
-                          <Td className="font-medium text-fg">{linha.label}</Td>
+                          <Td className="font-medium text-fg">{t(`papel.modules.${linha.modulo}`, { defaultValue: linha.label })}</Td>
                           {linha.celulas.map((permissao, i) => (
-                            <Td key={ACOES[i].sufixo} className="text-center">
+                            <Td key={ACOES[i]} className="text-center">
                               {permissao && (
                                 <input
                                   type="checkbox"
@@ -149,7 +177,7 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
                   </Tbody>
                 </Table>
 
-                {errors.permissaoIds && <p className="text-sm text-red-600">{errors.permissaoIds.message}</p>}
+                {errors.permissaoIds && <p className="text-sm text-red-600">{t(errors.permissaoIds.message ?? '')}</p>}
               </div>
             )
           }}
@@ -157,11 +185,11 @@ export function PapelForm({ editing, permissoes, onSubmit, onNew, isPending }: P
 
         <div className="flex gap-3">
           <Button type="submit" disabled={isPending}>
-            {isPending ? 'Salvando...' : editing ? 'Atualizar' : 'Criar papel'}
+            {isPending ? t('actions.saving') : editing ? t('actions.update') : t('papel.submit')}
           </Button>
           {editing && (
             <Button type="button" variant="secondary" onClick={onNew}>
-              Novo
+              {t('actions.new')}
             </Button>
           )}
         </div>

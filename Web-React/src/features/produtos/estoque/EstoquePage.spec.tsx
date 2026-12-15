@@ -72,7 +72,7 @@ describe('EstoquePage', () => {
 
     await waitFor(() => expect(estoqueApi.getAll).toHaveBeenCalledWith({}))
 
-    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '2026-01-01' } })
+    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '01/01/2026' } })
 
     await waitFor(() => expect(estoqueApi.getAll).toHaveBeenCalledWith({ dataInicio: '2026-01-01' }))
   })
@@ -84,7 +84,7 @@ describe('EstoquePage', () => {
 
     await waitFor(() => expect(estoqueApi.getAll).toHaveBeenCalledWith({}))
 
-    fireEvent.change(screen.getByLabelText('Data Fim'), { target: { value: '2026-01-31' } })
+    fireEvent.change(screen.getByLabelText('Data Fim'), { target: { value: '31/01/2026' } })
 
     await waitFor(() => expect(estoqueApi.getAll).toHaveBeenCalledWith({ dataFim: '2026-01-31' }))
   })

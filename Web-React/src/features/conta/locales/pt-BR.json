@@ -1,0 +1,33 @@
+{
+  "title": "Minha conta",
+  "logout": "Sair",
+  "guestNotice": "Você está usando a conta de convidado. A senha desta conta não pode ser alterada.",
+  "changePassword": {
+    "title": "Alterar senha",
+    "current": "Senha atual",
+    "new": "Nova senha",
+    "newPlaceholder": "Mínimo 6 caracteres",
+    "confirm": "Confirmar nova senha",
+    "sessionsNotice": "Suas sessões em outros dispositivos serão encerradas.",
+    "submit": "Alterar senha",
+    "submitting": "Salvando...",
+    "success": "Senha alterada!",
+    "error": "Erro ao alterar a senha."
+  },
+  "validation": {
+    "currentRequired": "Informe a senha atual",
+    "newMin": "A senha deve ter ao menos 6 caracteres",
+    "mismatch": "As senhas não coincidem"
+  },
+  "appearance": {
+    "title": "Aparência",
+    "description": "Em \"Sistema\", o tema acompanha a configuração do seu computador ou celular.",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Idioma usado em todo o sistema neste navegador."
+  }
+}

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Printer, ArrowLeft } from 'lucide-react'
 import QRCode from 'qrcode'
 import http from '../../../shared/api/http'
 import Button from '../../../shared/components/ui/Button'
+import { getApiErrorMessage } from '../../../shared/lib/api-error'
+import { formatCurrency } from '../../../shared/lib/utils'
 
 const BITCOIN_ADDRESS = 'bc1q0a9gnhf0h4chfmtvjrj33eu3mtszryxyyead84'
 
@@ -32,9 +35,10 @@ interface CupomData {
   } | null
 }
 
-function formatPct(valor: string | number): string {
+function formatPct(valor: string | number, idioma: string): string {
   const n = typeof valor === 'string' ? parseFloat(valor) : valor
-  return Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')
+  const casas = Number.isInteger(n) ? 0 : 2
+  return new Intl.NumberFormat(idioma, { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(n)
 }
 
 function gerarNfce(): string {
@@ -49,22 +53,23 @@ function gerarChaveAcesso(): string {
   return Array.from({ length: 11 }, q4).join(' ') + ' ' + q2()
 }
 
-function formatarDataHora(): string {
-  const agora = new Date()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${pad(agora.getDate())}/${pad(agora.getMonth() + 1)}/${agora.getFullYear()} ${pad(agora.getHours())}:${pad(agora.getMinutes())}:${pad(agora.getSeconds())}`
+function formatarDataHora(data: Date, idioma: string): string {
+  const dia = new Intl.DateTimeFormat(idioma, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(data)
+  const hora = new Intl.DateTimeFormat(idioma, { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(data)
+  return `${dia} ${hora}`
 }
 
 export function CupomFiscalPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const { t, i18n } = useTranslation('vendas')
   const [cupom, setCupom] = useState<CupomData | null>(null)
   const [loading, setLoading] = useState(true)
-  const [erro, setErro] = useState('')
+  const [erro, setErro] = useState<{ tipo: 'noItems' | 'noStore' | 'loadError'; causa?: unknown } | null>(null)
   const [qrDataUrl, setQrDataUrl] = useState('')
   const [nfce] = useState(gerarNfce)
   const [chaveAcesso] = useState(gerarChaveAcesso)
-  const [dataHora] = useState(formatarDataHora)
+  const [emitidoEm] = useState(() => new Date())
 
   useEffect(() => {
     if (!id) return
@@ -73,16 +78,16 @@ export function CupomFiscalPage() {
       .get<CupomData>(`/venda-relatorio/cupom_fiscal/${id}`)
       .then(r => {
         if (!r.data.cupomItens?.length) {
-          setErro('Nenhum item encontrado nessa venda.')
+          setErro({ tipo: 'noItems' })
         } else if (!r.data.loja) {
-          setErro('Dados da loja não cadastrados.')
+          setErro({ tipo: 'noStore' })
         } else {
           setCupom(r.data)
           const uri = `bitcoin:${BITCOIN_ADDRESS}?amount=${parseFloat(String(r.data.totalVendas)).toFixed(2)}`
           QRCode.toDataURL(uri, { width: 150, margin: 1 }).then(setQrDataUrl)
         }
       })
-      .catch(() => setErro('Erro ao carregar o cupom fiscal.'))
+      .catch(causa => setErro({ tipo: 'loadError', causa }))
       .finally(() => setLoading(false))
   }, [id])
 
@@ -98,9 +103,11 @@ export function CupomFiscalPage() {
     return (
       <div className="space-y-4">
         <Button type="button" variant="ghost" size="sm" onClick={() => navigate('/vendas')} className="print:hidden">
-          <ArrowLeft size={16} /> Voltar
+          <ArrowLeft size={16} /> {t('cupom.back')}
         </Button>
-        <p className="text-center text-red-500">{erro}</p>
+        <p className="text-center text-red-500">
+          {erro.tipo === 'loadError' ? getApiErrorMessage(erro.causa, t('cupom.loadError')) : t(`cupom.${erro.tipo}`)}
+        </p>
       </div>
     )
   }
@@ -111,10 +118,10 @@ export function CupomFiscalPage() {
     <div className="space-y-4">
       <div className="flex items-center gap-3 print:hidden">
         <Button type="button" variant="ghost" size="sm" onClick={() => navigate('/vendas')}>
-          <ArrowLeft size={16} /> Voltar
+          <ArrowLeft size={16} /> {t('cupom.back')}
         </Button>
         <Button type="button" variant="secondary" onClick={() => window.print()}>
-          <Printer size={16} /> Imprimir
+          <Printer size={16} /> {t('cupom.print')}
         </Button>
       </div>
 
@@ -133,32 +140,32 @@ export function CupomFiscalPage() {
             <p>{parseFloat(item.quantidade).toFixed(0)}x {item.descricao}</p>
             <p>NCM: {item.ncm}</p>
             <p>
-              Vlr Unit: R$ {parseFloat(item.precounitario).toFixed(2).replace('.', ',')} | Total: R$ {parseFloat(item.subtotal).toFixed(2).replace('.', ',')}
+              {t('cupom.receipt.unitPrice')}: {formatCurrency(item.precounitario)} | {t('cupom.receipt.total')}: {formatCurrency(item.subtotal)}
             </p>
             <p>
-              ICMS: {formatPct(item.icms)}% | PIS: {formatPct(item.pis)}% | COFINS: {formatPct(item.cofins)}% | IPI: {formatPct(item.ipi)}%
+              ICMS: {formatPct(item.icms, i18n.language)}% | PIS: {formatPct(item.pis, i18n.language)}% | COFINS: {formatPct(item.cofins, i18n.language)}% | IPI: {formatPct(item.ipi, i18n.language)}%
             </p>
           </div>
         ))}
 
         <hr className="my-2 border-dashed border-gray-400" />
-        <p><strong>Subtotal:</strong> R$ {parseFloat(String(cupom.totalVendas)).toFixed(2).replace('.', ',')}</p>
+        <p><strong>{t('cupom.receipt.subtotal')}:</strong> {formatCurrency(cupom.totalVendas)}</p>
         <hr className="my-2 border-dashed border-gray-400" />
 
         <p>
-          <strong>Tributos aproximados:</strong> R$ {parseFloat(String(cupom.tributosAproximados)).toFixed(2).replace('.', ',')} (Fonte: IBPT)
+          <strong>{t('cupom.receipt.approxTaxes')}:</strong> {formatCurrency(cupom.tributosAproximados)} {t('cupom.receipt.taxSource')}
         </p>
 
-        <p className="mt-2">NFC-e nº {nfce}</p>
-        <p>Chave de Acesso: {chaveAcesso}</p>
+        <p className="mt-2">{t('cupom.receipt.nfce', { number: nfce })}</p>
+        <p>{t('cupom.receipt.accessKey')}: {chaveAcesso}</p>
 
         {qrDataUrl && (
           <div className="my-3 flex justify-center">
-            <img src={qrDataUrl} alt="QR Code" width={150} height={150} />
+            <img src={qrDataUrl} alt={t('cupom.receipt.qrCode')} width={150} height={150} />
           </div>
         )}
 
-        <p className="text-center">Emitido em: {dataHora}</p>
+        <p className="text-center">{t('cupom.receipt.issuedAt', { date: formatarDataHora(emitidoEm, i18n.language) })}</p>
       </div>
     </div>
   )

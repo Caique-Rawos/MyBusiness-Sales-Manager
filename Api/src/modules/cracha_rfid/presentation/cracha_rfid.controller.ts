@@ -11,12 +11,12 @@ export interface CrachaRfidResposta {
   nome: string;
 }
 
-@ApiTags('Crachás RFID')
+@ApiTags('RFID Badges')
 @Controller('cracha-rfid')
 export class CrachaRfidController {
   constructor(private readonly crachaRfidService: CrachaRfidService) {}
 
-  @ApiOperation({ summary: 'Cadastrar crachá RFID' })
+  @ApiOperation({ summary: 'Register RFID badge' })
   @AutenticarPorChaveApi()
   @Post()
   async create(@Body() data: CreateCrachaRfidDto): Promise<CrachaRfidResposta> {
@@ -24,7 +24,7 @@ export class CrachaRfidController {
     return { id, nome };
   }
 
-  @ApiOperation({ summary: 'Listar crachás RFID' })
+  @ApiOperation({ summary: 'List RFID badges' })
   @RequirePermission(PERMISSOES.CRACHA_RFID.listar)
   @Get()
   async findAll(): Promise<CrachaRfidResposta[]> {

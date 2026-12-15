@@ -4,7 +4,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider, useAuth } from './AuthContext'
 import http from '../api/http'
 import { refreshSession } from '../lib/refresh-session'
-import { clearSession } from '../lib/auth-session'
+import { clearSession, getSession } from '../lib/auth-session'
+import { definirMoeda } from '../lib/moeda'
+import { formatCurrency } from '../lib/utils'
 
 vi.mock('../api/http', () => ({ default: { post: vi.fn() } }))
 vi.mock('../lib/refresh-session', () => ({ refreshSession: vi.fn() }))
@@ -19,7 +21,7 @@ const session = {
     isOwner: false,
     isConvidado: false,
   },
-  tenant: { id: 1, schema: 'tenant_1' },
+  tenant: { id: 1, schema: 'tenant_1', moeda: 'BRL' as const },
 }
 
 function TestConsumer() {
@@ -31,6 +33,8 @@ function TestConsumer() {
       <span>user:{auth.user?.nome ?? '-'}</span>
       <span>hasVendaListar:{String(auth.hasPermission('venda:listar'))}</span>
       <span>hasVendaDeletar:{String(auth.hasPermission('venda:deletar'))}</span>
+      <span>valor:{formatCurrency(10).replace(/\s/g, ' ')}</span>
+      <button onClick={() => auth.atualizarMoeda('EUR')}>moeda</button>
       <button onClick={() => auth.login('fulano@teste.com', 'senha123')}>login</button>
       <button onClick={() => auth.loginConvidado()}>convidado</button>
       <button
@@ -69,6 +73,7 @@ describe('AuthContext', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     clearSession()
+    definirMoeda('BRL')
   })
 
   it('should throw when useAuth is used outside of AuthProvider', () => {
@@ -172,5 +177,18 @@ describe('AuthContext', () => {
     await waitFor(() => expect(screen.getByText('isAuthenticated:true')).toBeInTheDocument())
     expect(screen.getByText('hasVendaListar:true')).toBeInTheDocument()
     expect(screen.getByText('hasVendaDeletar:true')).toBeInTheDocument()
+  })
+
+  it('should format money in the store currency and update it without a new login', async () => {
+    vi.mocked(refreshSession).mockResolvedValue({ ...session, tenant: { ...session.tenant, moeda: 'USD' } })
+
+    renderWithProvider()
+
+    expect(await screen.findByText('valor:US$ 10,00')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('moeda'))
+
+    expect(await screen.findByText('valor:€ 10,00')).toBeInTheDocument()
+    expect(getSession()?.tenant.moeda).toBe('EUR')
   })
 })

@@ -1,5 +1,6 @@
 import { forwardRef, useId } from 'react'
 import type { SelectHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
@@ -11,6 +12,7 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, label, error, id, options, placeholder, ...props }, ref) => {
+    const { t } = useTranslation()
     const generatedId = useId()
     const selectId = id ?? generatedId
     return (
@@ -39,7 +41,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </option>
         ))}
       </select>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{t(error, { defaultValue: error })}</span>}
     </div>
     )
   },

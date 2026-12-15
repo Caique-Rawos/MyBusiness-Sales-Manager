@@ -62,7 +62,7 @@ describe('TenantConnectionRegistryService', () => {
 
   it('should throw when getDataSource is called before ensureDataSource', () => {
     expect(() => service.getDataSource('tenant_404')).toThrow(
-      'Nenhum DataSource inicializado para o schema "tenant_404". Chame ensureDataSource() antes de usar o contexto de tenant.',
+      'No DataSource initialized for schema "tenant_404". Call ensureDataSource() before using the tenant context.',
     );
   });
 

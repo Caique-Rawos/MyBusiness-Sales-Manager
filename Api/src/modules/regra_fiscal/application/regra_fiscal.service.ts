@@ -27,7 +27,7 @@ export class RegraFiscalService {
   async findById(id: number): Promise<RegraFiscal> {
     const regra = await this.repository.findById(id);
     if (!regra) {
-      throw new NotFoundException('RegraFiscal not found');
+      throw new NotFoundException('Tax rule not found');
     }
     return regra;
   }
@@ -35,7 +35,7 @@ export class RegraFiscalService {
   async update(id: number, data: UpdateRegraFiscalDto): Promise<RegraFiscal> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('RegraFiscal not found');
+      throw new NotFoundException('Tax rule not found');
     }
     return this.repository.update(id, data);
   }
@@ -43,12 +43,12 @@ export class RegraFiscalService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('RegraFiscal not found');
+      throw new NotFoundException('Tax rule not found');
     }
 
     const referenced = await this.produtoService.existsByRegraFiscalId(id);
     if (referenced) {
-      throw new ConflictException('Regra fiscal possui produtos vinculados e não pode ser removida');
+      throw new ConflictException('Tax rule has linked products and cannot be removed');
     }
 
     await this.repository.delete(id);

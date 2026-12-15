@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+import i18n from '../i18n'
 import { cn, formatCpfCnpj, formatCurrency, formatDate, formatNcm } from './utils'
 
 describe('cn', () => {
@@ -63,5 +64,24 @@ describe('formatDate', () => {
 
   it('should return a dash for an empty string', () => {
     expect(formatDate('')).toBe('-')
+    expect(formatDate('abc')).toBe('-')
+  })
+})
+
+describe('formatting follows the active language', () => {
+  afterEach(async () => {
+    await i18n.changeLanguage('pt-BR')
+  })
+
+  it('should format dates as month/day/year in English and day/month/year in Spanish', async () => {
+    await i18n.changeLanguage('en')
+    expect(formatDate('2026-03-25T00:00:00Z')).toBe('03/25/2026')
+    await i18n.changeLanguage('es')
+    expect(formatDate('2026-03-25T00:00:00Z')).toBe('25/03/2026')
+  })
+
+  it('should keep the currency in BRL in every language', async () => {
+    await i18n.changeLanguage('en')
+    expect(formatCurrency(1234.5).replace(/\s/g, ' ')).toBe('R$ 1,234.50')
   })
 })

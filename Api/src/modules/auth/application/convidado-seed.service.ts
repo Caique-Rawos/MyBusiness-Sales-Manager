@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { Inject, Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import * as crypto from 'crypto';
 import { USUARIO_REPOSITORY, UsuarioRepository } from '../domain/usuario.repository';
@@ -19,7 +20,7 @@ export class ConvidadoSeedService implements OnApplicationBootstrap {
 
     await this.tenantProvisioningService.provisionar(
       {
-        nome: 'Convidado',
+        nome: systemText('GUEST_NAME'),
         email: 'convidado@mybusiness.local',
         senha: crypto.randomBytes(32).toString('hex'),
         nomeFantasia: 'Loja de Demonstração',

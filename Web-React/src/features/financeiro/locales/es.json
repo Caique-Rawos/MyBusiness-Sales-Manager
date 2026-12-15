@@ -1,0 +1,75 @@
+{
+  "common": {
+    "code": "Código",
+    "description": "Descripción",
+    "actions": "Acciones",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "editing": "Editando: {{name}}",
+    "saving": "Guardando...",
+    "update": "Actualizar",
+    "create": "Registrar",
+    "new": "Nuevo",
+    "deleteTitle": "¿Eliminar \"{{name}}\"?",
+    "irreversible": "Esta acción no se puede deshacer.",
+    "updateError": "Error al actualizar.",
+    "createError": "Error al registrar.",
+    "deleteError": "Error al eliminar."
+  },
+  "validation": {
+    "descriptionRequired": "La descripción es obligatoria",
+    "dateRequired": "La fecha es obligatoria",
+    "paymentMethodRequired": "Seleccione la forma de pago",
+    "paymentStatusRequired": "Seleccione el estado de pago"
+  },
+  "conta": {
+    "form": {
+      "descriptionPlaceholder": "Descripción de la cuenta",
+      "dueDate": "Fecha de vencimiento",
+      "totalAmount": "Valor total",
+      "amountPlaceholder": "0,00",
+      "totalAmountLocked": "Gestionado automáticamente por la venta vinculada.",
+      "paidAmount": "Valor pagado",
+      "paymentMethod": "Forma de pago",
+      "paymentStatus": "Estado de pago",
+      "selectPlaceholder": "Seleccione..."
+    },
+    "table": {
+      "entry": "Origen",
+      "totalAmount": "Valor total",
+      "status": "Estado",
+      "dueDate": "Vencimiento",
+      "entrySale": "Venta #{{id}}",
+      "entryManual": "Manual"
+    },
+    "updated": "¡Cuenta actualizada!",
+    "created": "¡Cuenta registrada!",
+    "deleted": "¡Cuenta eliminada!",
+    "deleteDescription": "Esta acción no se puede deshacer. La cuenta se eliminará de forma permanente."
+  },
+  "contasPagar": {
+    "title": "Cuentas por pagar",
+    "formTitle": "Nueva cuenta por pagar"
+  },
+  "contasReceber": {
+    "title": "Cuentas por cobrar",
+    "formTitle": "Nueva cuenta por cobrar"
+  },
+  "pagamento": {
+    "title": "Formas de pago",
+    "formTitle": "Nueva forma de pago",
+    "descriptionPlaceholder": "Ej.: Efectivo, Tarjeta...",
+    "updated": "¡Forma de pago actualizada!",
+    "created": "¡Forma de pago registrada!",
+    "deleted": "¡Forma de pago eliminada!"
+  },
+  "statusPagamento": {
+    "title": "Estados de pago",
+    "formTitle": "Nuevo estado de pago",
+    "descriptionPlaceholder": "Ej.: Pagado, Pendiente, Vencido...",
+    "color": "Color",
+    "updated": "¡Estado actualizado!",
+    "created": "¡Estado registrado!",
+    "deleted": "¡Estado eliminado!"
+  }
+}

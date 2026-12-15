@@ -1,3 +1,5 @@
+import { Moeda } from '../../tenant/domain/moeda';
+import { userError } from '../../../shared/errors/user-error';
 import {
   BadRequestException,
   ForbiddenException,
@@ -29,7 +31,7 @@ export interface AuthResult {
     isOwner: boolean;
     isConvidado: boolean;
   };
-  tenant: { id: number; schema: string };
+  tenant: { id: number; schema: string; moeda: Moeda };
 }
 
 @Injectable()
@@ -47,17 +49,17 @@ export class AuthService {
   async login(email: string, senha: string): Promise<AuthResult> {
     const usuario = await this.usuarioRepository.findByEmailComPermissoes(email);
     if (!usuario || !usuario.ativo) {
-      throw new UnauthorizedException('Credenciais inválidas');
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     const senhaValida = await bcrypt.compare(senha, usuario.senhaHash);
     if (!senhaValida) {
-      throw new UnauthorizedException('Credenciais inválidas');
+      throw new UnauthorizedException('Invalid credentials');
     }
 
     const tenant = await this.tenantRepository.findById(usuario.tenantId);
     if (!tenant || !tenant.ativo) {
-      throw new UnauthorizedException('Loja inativa');
+      throw new UnauthorizedException('Store is inactive');
     }
 
     return this.issueTokens(usuario, tenant);
@@ -66,12 +68,12 @@ export class AuthService {
   async loginConvidado(): Promise<AuthResult> {
     const usuario = await this.usuarioRepository.findConvidadoComPermissoes();
     if (!usuario || !usuario.ativo) {
-      throw new UnauthorizedException('Acesso de convidado indisponível');
+      throw new UnauthorizedException('Guest access is unavailable');
     }
 
     const tenant = await this.tenantRepository.findById(usuario.tenantId);
     if (!tenant || !tenant.ativo) {
-      throw new UnauthorizedException('Loja inativa');
+      throw new UnauthorizedException('Store is inactive');
     }
 
     return this.issueTokens(usuario, tenant);
@@ -81,19 +83,19 @@ export class AuthService {
     const tokenHash = this.hashToken(rawToken);
     const stored = await this.refreshTokenRepository.findByTokenHash(tokenHash);
     if (!stored || stored.revogadoEm || stored.expiraEm < new Date()) {
-      throw new UnauthorizedException('Refresh token inválido');
+      throw new UnauthorizedException('Invalid refresh token');
     }
 
     await this.refreshTokenRepository.revogar(stored.id);
 
     const usuario = await this.usuarioRepository.findByIdComPermissoes(stored.usuarioId);
     if (!usuario || !usuario.ativo) {
-      throw new UnauthorizedException('Usuário inválido');
+      throw new UnauthorizedException('Invalid user');
     }
 
     const tenant = await this.tenantRepository.findById(usuario.tenantId);
     if (!tenant || !tenant.ativo) {
-      throw new UnauthorizedException('Loja inativa');
+      throw new UnauthorizedException('Store is inactive');
     }
 
     return this.issueTokens(usuario, tenant);
@@ -110,17 +112,17 @@ export class AuthService {
   async alterarSenha(usuarioId: number, senhaAtual: string, novaSenha: string): Promise<AuthResult> {
     const usuario = await this.usuarioRepository.findByIdComPermissoes(usuarioId);
     if (!usuario || !usuario.ativo) {
-      throw new UnauthorizedException('Usuário inválido');
+      throw new UnauthorizedException('Invalid user');
     }
 
     const tenant = await this.tenantRepository.findById(usuario.tenantId);
     if (!tenant || !tenant.ativo) {
-      throw new UnauthorizedException('Loja inativa');
+      throw new UnauthorizedException('Store is inactive');
     }
 
     const senhaValida = await bcrypt.compare(senhaAtual, usuario.senhaHash);
     if (!senhaValida) {
-      throw new BadRequestException('Senha atual incorreta');
+      throw new BadRequestException(userError('CURRENT_PASSWORD_INCORRECT'));
     }
 
     await this.trocarSenha(usuario, novaSenha);
@@ -135,11 +137,11 @@ export class AuthService {
   ): Promise<void> {
     const usuario = await this.usuarioRepository.findByIdAndTenantId(id, tenantId);
     if (!usuario) {
-      throw new NotFoundException('Usuário não encontrado');
+      throw new NotFoundException(userError('USER_NOT_FOUND'));
     }
 
     if (usuario.id === currentUserId) {
-      throw new BadRequestException('Para alterar a própria senha, informe a senha atual');
+      throw new BadRequestException(userError('CURRENT_PASSWORD_REQUIRED'));
     }
 
     await this.trocarSenha(usuario, novaSenha);
@@ -147,7 +149,7 @@ export class AuthService {
 
   private async trocarSenha({ id, isConvidado }: Usuario, novaSenha: string): Promise<void> {
     if (isConvidado) {
-      throw new ForbiddenException('A senha da conta de convidado não pode ser alterada');
+      throw new ForbiddenException(userError('GUEST_PASSWORD_LOCKED'));
     }
 
     await this.usuarioRepository.updateSenhaHash(id, await bcrypt.hash(novaSenha, 10));
@@ -182,7 +184,7 @@ export class AuthService {
         isOwner: usuario.isOwner,
         isConvidado: usuario.isConvidado,
       },
-      tenant: { id: tenant.id, schema: tenant.schemaName },
+      tenant: { id: tenant.id, schema: tenant.schemaName, moeda: tenant.moeda },
     };
   }
 

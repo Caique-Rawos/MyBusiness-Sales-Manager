@@ -151,7 +151,7 @@ export class VendaItemService {
 async delete(id: number): Promise<void> {
   const exists = await this.repository.findById(id);
   if (!exists) {
-    throw new NotFoundException('VendaItem not found');
+    throw new NotFoundException('Sale item not found');
   }
   await this.repository.delete(id);
 }
@@ -263,6 +263,7 @@ export class VendaItemModule {}
 | `produto` | Estoque de produtos | categoria, regra_fiscal, venda_item (delete check) |
 | `regra_fiscal` | Regras tributárias (ICMS, PIS, COFINS, IPI) | — |
 | `status_pagamento` | Status de pagamento | — |
+| `tenant` | Registro da loja no catalog (schema, ativo, moeda); `PUT /tenants/moeda` (só o dono) troca a moeda da loja: BRL, USD ou EUR | — |
 | `venda` | Vendas / Pedidos | filas `venda`, `estoque`, `contas-receber` |
 | `venda_item` | Itens de venda | filas `venda`, `estoque` |
 | `venda_relatorio` | Relatórios e analytics | venda, loja, regra_fiscal |
@@ -486,6 +487,20 @@ O contrato `previsao.proto` existe nos dois projetos, que são publicados separa
 
 Nomenclatura em português, espelhando o ubiquitous language do negócio (venda, produto, cliente, nota fiscal, etc.). Manter essa convenção em novos módulos.
 
+### Mensagens de erro e i18n
+
+O frontend é traduzido (português, inglês e espanhol), então o backend nunca manda texto para ser exibido ao usuário:
+
+| A mensagem pode aparecer para o usuário? | Como lançar |
+|---|---|
+| **Sim** | Com código: `throw new BadRequestException(userError('CURRENT_PASSWORD_INCORRECT'))`. O corpo da resposta vira `{ code, message }` e o front traduz pelo `code`. |
+| **Não** (logs, 401 tratado pelo interceptor, erro que o front troca por mensagem genérica) | String simples em **inglês**: `throw new NotFoundException('Product not found')`. |
+
+- Os códigos ficam em `src/shared/errors/user-error.ts` (`USER_ERRORS`: código → mensagem em inglês, usada como fallback e em logs).
+- Código novo exige a tradução em `apiErrors.<CODIGO>` nos três idiomas do `../Web-React`.
+- Para saber se uma mensagem é exibida, conferir no front onde o erro da API é lido. Se uma tela passar a exibir uma mensagem que hoje não exibe, ela ganha código.
+- **Texto gerado pelo sistema e gravado num campo que o usuário vê** (ex.: descrição da conta a receber criada pela venda) não vai em português: grava uma tag com `systemText('SALE_ENTRY')` (`src/shared/i18n/system-text.ts`, vira `i18n:SALE_ENTRY`) e o front traduz. Código novo em `SYSTEM_TEXTS` exige a tradução em `systemTexts.<CODIGO>` nos três idiomas do `../Web-React`, e dados antigos são convertidos por migration de tenant.
+
 ---
 
 ## O que Está Bem Aplicado
@@ -527,3 +542,4 @@ Estas são lacunas identificadas em relação às melhores práticas de DDD. **N
 - Não adicionar lógica de negócio em controllers
 - Não acessar TypeORM direto de services — passar sempre pelo repositório
 - Manter nomenclatura em português para conceitos de domínio
+- Mensagem de erro que o usuário pode ver sai com código (`userError`); qualquer outra mensagem é em inglês (ver "Mensagens de erro e i18n")

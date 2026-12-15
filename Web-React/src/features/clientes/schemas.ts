@@ -1,8 +1,8 @@
 import { z } from 'zod'
 
 export const clienteSchema = z.object({
-  nome: z.string().min(1, 'Nome é obrigatório'),
-  cpfCnpj: z.string().min(11, 'CPF/CNPJ inválido').max(18, 'CPF/CNPJ inválido'),
+  nome: z.string().min(1, 'clientes:validation.nameRequired'),
+  cpfCnpj: z.string().min(11, 'clientes:validation.documentInvalid').max(18, 'clientes:validation.documentInvalid'),
   observacao: z.string().optional(),
 })
 

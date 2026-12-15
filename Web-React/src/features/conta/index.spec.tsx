@@ -73,8 +73,8 @@ describe('MinhaContaPage', () => {
     await waitFor(() => expect(screen.getByLabelText('Senha atual')).toHaveValue(''))
   })
 
-  it('should show the backend message and keep the form when the current password is wrong', async () => {
-    mock.onPut('/usuarios/me/senha').reply(400, { message: 'Senha atual incorreta' })
+  it('should translate the backend error code and keep the form when the current password is wrong', async () => {
+    mock.onPut('/usuarios/me/senha').reply(400, { code: 'CURRENT_PASSWORD_INCORRECT', message: 'Current password is incorrect' })
     preencher('errada', 'nova123', 'nova123')
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Senha atual incorreta'))

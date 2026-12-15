@@ -1,16 +1,15 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import i18n from '../i18n'
+import { formatarMoeda } from './moeda'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatCurrency(value: number | string): string {
+export function formatCurrency(value: number | string, locale: string = i18n.language): string {
   const num = typeof value === 'string' ? parseFloat(value) : value
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  }).format(isNaN(num) ? 0 : num)
+  return formatarMoeda(isNaN(num) ? 0 : num, locale)
 }
 
 export function formatNcm(value: string): string {
@@ -39,8 +38,11 @@ export function formatCpfCnpj(value: string): string {
 export function formatDate(dateStr: string): string {
   if (!dateStr) return '-'
   const date = new Date(dateStr)
-  const dia = String(date.getUTCDate()).padStart(2, '0')
-  const mes = String(date.getUTCMonth() + 1).padStart(2, '0')
-  const ano = date.getUTCFullYear()
-  return `${dia}/${mes}/${ano}`
+  if (isNaN(date.getTime())) return '-'
+  return new Intl.DateTimeFormat(i18n.language, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date)
 }

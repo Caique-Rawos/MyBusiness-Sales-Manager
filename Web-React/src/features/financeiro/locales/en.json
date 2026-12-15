@@ -1,0 +1,75 @@
+{
+  "common": {
+    "code": "Code",
+    "description": "Description",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editing": "Editing: {{name}}",
+    "saving": "Saving...",
+    "update": "Update",
+    "create": "Create",
+    "new": "New",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "irreversible": "This action cannot be undone.",
+    "updateError": "Could not update.",
+    "createError": "Could not create.",
+    "deleteError": "Could not delete."
+  },
+  "validation": {
+    "descriptionRequired": "Description is required",
+    "dateRequired": "Date is required",
+    "paymentMethodRequired": "Select the payment method",
+    "paymentStatusRequired": "Select the payment status"
+  },
+  "conta": {
+    "form": {
+      "descriptionPlaceholder": "Account description",
+      "dueDate": "Due date",
+      "totalAmount": "Total amount",
+      "amountPlaceholder": "0.00",
+      "totalAmountLocked": "Managed automatically by the linked sale.",
+      "paidAmount": "Amount paid",
+      "paymentMethod": "Payment method",
+      "paymentStatus": "Payment status",
+      "selectPlaceholder": "Select..."
+    },
+    "table": {
+      "entry": "Source",
+      "totalAmount": "Total amount",
+      "status": "Status",
+      "dueDate": "Due date",
+      "entrySale": "Sale #{{id}}",
+      "entryManual": "Manual"
+    },
+    "updated": "Account updated!",
+    "created": "Account created!",
+    "deleted": "Account deleted!",
+    "deleteDescription": "This action cannot be undone. The account will be permanently removed."
+  },
+  "contasPagar": {
+    "title": "Accounts payable",
+    "formTitle": "New account payable"
+  },
+  "contasReceber": {
+    "title": "Accounts receivable",
+    "formTitle": "New account receivable"
+  },
+  "pagamento": {
+    "title": "Payment methods",
+    "formTitle": "New payment method",
+    "descriptionPlaceholder": "E.g.: Cash, Card...",
+    "updated": "Payment method updated!",
+    "created": "Payment method created!",
+    "deleted": "Payment method deleted!"
+  },
+  "statusPagamento": {
+    "title": "Payment status",
+    "formTitle": "New payment status",
+    "descriptionPlaceholder": "E.g.: Paid, Pending, Overdue...",
+    "color": "Color",
+    "updated": "Status updated!",
+    "created": "Status created!",
+    "deleted": "Status deleted!"
+  }
+}

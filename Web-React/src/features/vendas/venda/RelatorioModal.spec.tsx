@@ -7,10 +7,10 @@ describe('RelatorioModal', () => {
     render(<RelatorioModal open onClose={vi.fn()} onGerar={vi.fn()} />)
     expect(screen.getByRole('button', { name: 'Gerar' })).toBeDisabled()
 
-    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '2026-01-01' } })
+    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '01/01/2026' } })
     expect(screen.getByRole('button', { name: 'Gerar' })).toBeDisabled()
 
-    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '2026-01-31' } })
+    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '31/01/2026' } })
     expect(screen.getByRole('button', { name: 'Gerar' })).not.toBeDisabled()
   })
 
@@ -19,8 +19,8 @@ describe('RelatorioModal', () => {
     const onClose = vi.fn()
     render(<RelatorioModal open onClose={onClose} onGerar={onGerar} />)
 
-    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '2026-01-01' } })
-    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '2026-01-31' } })
+    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '01/01/2026' } })
+    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '31/01/2026' } })
     fireEvent.change(screen.getByLabelText('Tipo de Relatório'), { target: { value: '2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Gerar' }))
 

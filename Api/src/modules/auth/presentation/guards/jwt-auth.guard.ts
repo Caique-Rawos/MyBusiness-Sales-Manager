@@ -28,14 +28,14 @@ export class JwtAuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>();
     const token = this.extractToken(request);
     if (!token) {
-      throw new UnauthorizedException('Token não informado');
+      throw new UnauthorizedException('Token not provided');
     }
 
     let payload: JwtPayload;
     try {
       payload = await this.jwtService.verifyAsync<JwtPayload>(token);
     } catch {
-      throw new UnauthorizedException('Token inválido ou expirado');
+      throw new UnauthorizedException('Invalid or expired token');
     }
 
     // getRepository() e sincrono -- precisa do DataSource ja pronto antes da request seguir.

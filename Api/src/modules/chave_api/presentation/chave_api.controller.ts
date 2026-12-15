@@ -13,14 +13,14 @@ export interface ChaveApiResposta {
   criadoEm: Date;
 }
 
-@ApiTags('Chave de API')
+@ApiTags('API Key')
 @UseGuards(OwnerGuard)
 @Controller('chave-api')
 export class ChaveApiController {
   constructor(private readonly chaveApiService: ChaveApiService) {}
 
   @ApiOperation({
-    summary: 'Consultar a chave de API ativa da loja (sem o valor da chave)',
+    summary: 'Get the active API key of the store (without the key value)',
   })
   @Get()
   async find(
@@ -33,7 +33,7 @@ export class ChaveApiController {
   }
 
   @ApiOperation({
-    summary: 'Gerar a chave de API da loja, revogando a anterior',
+    summary: 'Generate the store API key, revoking the previous one',
   })
   @Header('Cache-Control', 'no-store')
   @Post()

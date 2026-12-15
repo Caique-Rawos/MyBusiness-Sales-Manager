@@ -1,0 +1,133 @@
+{
+  "venda": {
+    "title": "Ventas",
+    "created": "¡Venta registrada!",
+    "createError": "Error al registrar la venta.",
+    "deleted": "¡Venta eliminada!",
+    "deleteError": "Error al eliminar la venta.",
+    "deleteTitle": "¿Eliminar venta #{{id}}?",
+    "deleteDescription": "Los artículos y la cuenta por cobrar vinculados se eliminarán automáticamente.",
+    "form": {
+      "title": "Nueva Venta",
+      "customer": "Cliente",
+      "customerPlaceholder": "Seleccione un cliente...",
+      "date": "Fecha de la Venta",
+      "total": "Valor Total",
+      "totalPlaceholder": "0,00",
+      "submit": "Registrar",
+      "submitting": "Registrando...",
+      "report": "Informe"
+    },
+    "table": {
+      "title": "Ventas",
+      "code": "Código",
+      "customer": "Cliente",
+      "total": "Valor Total",
+      "date": "Fecha",
+      "actions": "Acciones",
+      "items": "Artículos",
+      "manageItems": "Gestionar artículos",
+      "viewReceipt": "Ver comprobante fiscal",
+      "delete": "Eliminar venta"
+    },
+    "reportModal": {
+      "title": "Generar Informe",
+      "startDate": "Fecha Inicial",
+      "endDate": "Fecha Final",
+      "type": "Tipo de Informe",
+      "typeSales": "Informe de Ventas",
+      "typeCustomer": "Por Cliente",
+      "typeDate": "Por Fecha",
+      "cancel": "Cancelar",
+      "generate": "Generar"
+    },
+    "validation": {
+      "customerRequired": "Seleccione un cliente",
+      "dateRequired": "La fecha es obligatoria"
+    }
+  },
+  "vendaItem": {
+    "title": "Artículos de la Venta #{{id}}",
+    "back": "Volver",
+    "added": "¡Artículo agregado!",
+    "addError": "Error al agregar el artículo.",
+    "removed": "¡Artículo eliminado!",
+    "removeError": "Error al eliminar el artículo.",
+    "removeTitle": "¿Quitar artículo de la venta?",
+    "removeDescription": "\"{{name}}\" será eliminado. El stock se repondrá automáticamente.",
+    "thisItem": "Este artículo",
+    "remove": "Quitar",
+    "form": {
+      "title": "Nuevo Artículo",
+      "saleCode": "Código de la Venta",
+      "product": "Producto",
+      "productPlaceholder": "Seleccione un producto...",
+      "salePrice": "Precio de Venta",
+      "unitDiscount": "Descuento Unit.",
+      "quantity": "Cantidad",
+      "subtotal": "Subtotal",
+      "amountPlaceholder": "0,00",
+      "submit": "Agregar Artículo",
+      "submitting": "Agregando..."
+    },
+    "table": {
+      "title": "Artículos de la Venta",
+      "code": "Código",
+      "product": "Producto",
+      "unitPrice": "Precio Unit.",
+      "unitDiscount": "Descuento Unit.",
+      "quantity": "Cantidad",
+      "subtotal": "Subtotal",
+      "actions": "Acciones",
+      "delete": "Eliminar"
+    },
+    "validation": {
+      "productRequired": "Seleccione un producto",
+      "quantityRequired": "La cantidad es obligatoria"
+    }
+  },
+  "cupom": {
+    "back": "Volver",
+    "print": "Imprimir",
+    "noItems": "No se encontraron artículos en esta venta.",
+    "noStore": "Datos de la tienda no registrados.",
+    "loadError": "Error al cargar el comprobante fiscal.",
+    "receipt": {
+      "unitPrice": "Precio unit.",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "approxTaxes": "Impuestos aproximados",
+      "taxSource": "(Fuente: IBPT)",
+      "nfce": "NFC-e n.º {{number}}",
+      "accessKey": "Clave de acceso",
+      "issuedAt": "Emitido el: {{date}}",
+      "qrCode": "Código QR"
+    }
+  },
+  "relatorios": {
+    "print": "Imprimir",
+    "empty": "No hay ventas en el período.",
+    "periodTotal": "Total del período: {{total}}",
+    "grandTotal": "Total general: {{total}}",
+    "sales": {
+      "title": "Informe de Ventas — {{start}} a {{end}}"
+    },
+    "customer": {
+      "title": "Informe por Cliente — {{start}} a {{end}}",
+      "summary": "Resumen por Cliente"
+    },
+    "date": {
+      "title": "Informe por Fecha — {{start}} a {{end}}",
+      "summary": "Resumen por Fecha"
+    },
+    "columns": {
+      "code": "Código",
+      "customer": "Cliente",
+      "totalValue": "Valor Total",
+      "date": "Fecha",
+      "salesCount": "Cant. Ventas",
+      "customersCount": "Cant. Clientes",
+      "total": "Total"
+    }
+  }
+}

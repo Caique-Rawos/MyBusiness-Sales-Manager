@@ -24,7 +24,7 @@ export class CategoriaService {
   async findById(id: number): Promise<Categoria> {
     const categoria = await this.repository.findById(id);
     if (!categoria) {
-      throw new NotFoundException('Categoria not found');
+      throw new NotFoundException('Category not found');
     }
     return categoria;
   }
@@ -32,7 +32,7 @@ export class CategoriaService {
   async update(id: number, data: UpdateCategoriaDto): Promise<Categoria> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Categoria not found');
+      throw new NotFoundException('Category not found');
     }
     return this.repository.update(id, data);
   }
@@ -40,12 +40,12 @@ export class CategoriaService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Categoria not found');
+      throw new NotFoundException('Category not found');
     }
 
     const referenced = await this.produtoService.existsByCategoriaId(id);
     if (referenced) {
-      throw new ConflictException('Categoria possui produtos vinculados e não pode ser removida');
+      throw new ConflictException('Category has linked products and cannot be removed');
     }
 
     await this.repository.delete(id);

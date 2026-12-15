@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { CreateTenantData, TenantRepository } from '../../domain/tenant.repository';
+import { CreateTenantData, TenantRepository, UpdateTenantData } from '../../domain/tenant.repository';
 import { Tenant } from '../../domain/tenant';
 import { TenantOrmEntity } from './tenant.entity';
 
@@ -17,7 +17,7 @@ export class TenantTypeOrmRepository implements TenantRepository {
     return this.repository.save(object);
   }
 
-  async update(id: number, data: Partial<CreateTenantData>): Promise<Tenant> {
+  async update(id: number, data: UpdateTenantData): Promise<Tenant> {
     await this.repository.update(id, data);
     return this.repository.findOne({ where: { id } });
   }

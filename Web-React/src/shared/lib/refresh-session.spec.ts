@@ -8,7 +8,7 @@ vi.mock('axios', () => ({ default: { post: vi.fn() } }))
 const session = {
   accessToken: 'new-access-token',
   usuario: { id: 1, nome: 'Fulano', email: 'fulano@teste.com', permissions: [], isOwner: false, isConvidado: false },
-  tenant: { id: 1, schema: 'tenant_1' },
+  tenant: { id: 1, schema: 'tenant_1', moeda: 'BRL' as const },
 }
 
 describe('refreshSession', () => {

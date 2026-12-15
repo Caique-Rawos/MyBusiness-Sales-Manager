@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import http from '../../../shared/api/http'
 import { CupomFiscalPage } from './CupomFiscalPage'
+import i18n from '../../../shared/i18n'
+import { definirMoeda } from '../../../shared/lib/moeda'
 
 vi.mock('../../../shared/api/http', () => ({ default: { get: vi.fn() } }))
 vi.mock('qrcode', () => ({ default: { toDataURL: vi.fn().mockResolvedValue('data:image/png;base64,fake') } }))
@@ -98,5 +100,21 @@ describe('CupomFiscalPage', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: /voltar/i }))
     expect(navigateMock).toHaveBeenCalledWith('/vendas')
+  })
+
+  it('should translate the receipt and use the store currency in the active language', async () => {
+    await i18n.changeLanguage('en')
+    definirMoeda('USD')
+    vi.mocked(http.get).mockResolvedValue({ data: cupomCompleto })
+    renderPage()
+
+    const subtotal = await screen.findByText('Subtotal:')
+    expect(subtotal.parentElement?.textContent?.replace(/\s/g, ' ')).toBe('Subtotal: $ 20.00')
+    expect(screen.getByText(/Unit price: \$/)).toBeInTheDocument()
+    expect(screen.getByText(/Approximate taxes/)).toBeInTheDocument()
+    expect(screen.getByText(/^Issued on: \d{2}\/\d{2}\/\d{4}/)).toBeInTheDocument()
+    expect(screen.queryByText(/Tributos aproximados|Emitido em/)).not.toBeInTheDocument()
+
+    definirMoeda('BRL')
   })
 })

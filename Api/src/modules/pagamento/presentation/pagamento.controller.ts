@@ -7,40 +7,40 @@ import { CreatePagamentoDto } from '../application/dto/create-pagamento.dto';
 import { UpdatePagamentoDto } from '../application/dto/update-pagamento.dto';
 import { Pagamento } from '../domain/pagamento';
 
-@ApiTags('Formas de Pagamento')
+@ApiTags('Payment Methods')
 @Controller('pagamento')
 export class PagamentoController {
   constructor(private readonly pagamentoService: PagamentoService) {}
 
-  @ApiOperation({ summary: 'Criar forma de pagamento' })
+  @ApiOperation({ summary: 'Create payment method' })
   @RequirePermission(PERMISSOES.PAGAMENTO.criar)
   @Post()
   create(@Body() data: CreatePagamentoDto): Promise<Pagamento> {
     return this.pagamentoService.create(data);
   }
 
-  @ApiOperation({ summary: 'Listar formas de pagamento' })
+  @ApiOperation({ summary: 'List payment methods' })
   @RequirePermission(PERMISSOES.PAGAMENTO.listar)
   @Get()
   findAll(): Promise<Pagamento[]> {
     return this.pagamentoService.findAll();
   }
 
-  @ApiOperation({ summary: 'Buscar forma de pagamento por ID' })
+  @ApiOperation({ summary: 'Get payment method by ID' })
   @RequirePermission(PERMISSOES.PAGAMENTO.listar)
   @Get(':id')
   findById(@Param('id') id: string): Promise<Pagamento> {
     return this.pagamentoService.findById(Number(id));
   }
 
-  @ApiOperation({ summary: 'Atualizar forma de pagamento' })
+  @ApiOperation({ summary: 'Update payment method' })
   @RequirePermission(PERMISSOES.PAGAMENTO.editar)
   @Put(':id')
   update(@Param('id') id: string, @Body() data: UpdatePagamentoDto): Promise<Pagamento> {
     return this.pagamentoService.update(Number(id), data);
   }
 
-  @ApiOperation({ summary: 'Remover forma de pagamento' })
+  @ApiOperation({ summary: 'Delete payment method' })
   @RequirePermission(PERMISSOES.PAGAMENTO.deletar)
   @Delete(':id')
   delete(@Param('id') id: string): Promise<void> {

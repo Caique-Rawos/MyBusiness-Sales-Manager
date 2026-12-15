@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
@@ -29,7 +30,7 @@ export class VendaService {
     const { schema, tenantId } = this.tenantContext.getTenant();
     await this.contasReceberQueue.add(JOB_NAMES.CONTAS_RECEBER.CRIAR, {
       idVenda: venda.id,
-      descricao: 'Lançamento de Venda',
+      descricao: systemText('SALE_ENTRY'),
       schema,
       tenantId,
     });
@@ -43,7 +44,7 @@ export class VendaService {
   async findById(id: number): Promise<Venda> {
     const venda = await this.repository.findById(id);
     if (!venda) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
     return venda;
   }
@@ -51,7 +52,7 @@ export class VendaService {
   async update(id: number, data: UpdateVendaDto): Promise<Venda> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
     return this.repository.update(id, data);
   }
@@ -59,7 +60,7 @@ export class VendaService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Venda not found');
+      throw new NotFoundException('Sale not found');
     }
 
     const items = await this.vendaItemService.findByIdVenda(id);

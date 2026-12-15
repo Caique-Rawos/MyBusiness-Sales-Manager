@@ -31,7 +31,7 @@ export class ContasReceberService {
   async findById(id: number): Promise<ContasReceber> {
     const contas = await this.repository.findById(id);
     if (!contas) {
-      throw new NotFoundException('ContasReceber not found');
+      throw new NotFoundException('Accounts receivable not found');
     }
     return contas;
   }
@@ -42,7 +42,7 @@ export class ContasReceberService {
   ): Promise<ContasReceber> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('ContasReceber not found');
+      throw new NotFoundException('Accounts receivable not found');
     }
 
     if (exists.idVenda) {
@@ -56,12 +56,12 @@ export class ContasReceberService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('ContasReceber not found');
+      throw new NotFoundException('Accounts receivable not found');
     }
 
     if (exists.idVenda) {
       throw new ConflictException(
-        'Conta vinculada a uma venda não pode ser excluída',
+        'An account linked to a sale cannot be deleted',
       );
     }
 
@@ -81,7 +81,7 @@ export class ContasReceberService {
       vendaUpdateDto.id_venda,
     );
     if (!receber) {
-      throw new NotFoundException('ContasReceber not found');
+      throw new NotFoundException('Accounts receivable not found');
     }
     await this.repository.updateValorTotal(receber.id, vendaUpdateDto.total);
   }

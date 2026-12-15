@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { Printer } from 'lucide-react'
 import { useRelatorioCliente } from '../venda/hooks'
@@ -7,6 +8,7 @@ import { Card } from '../../../shared/components/ui/Card'
 import { formatCurrency, formatDate } from '../../../shared/lib/utils'
 
 export function RelatorioClientePage() {
+  const { t } = useTranslation('vendas')
   const [params] = useSearchParams()
   const dataInicio = params.get('dataInicio') ?? ''
   const dataFinal = params.get('dataFinal') ?? ''
@@ -19,26 +21,26 @@ export function RelatorioClientePage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between print:hidden">
         <h1 className="text-2xl font-bold text-fg">
-          Relatório por Cliente — {formatDate(dataInicio)} a {formatDate(dataFinal)}
+          {t('relatorios.customer.title', { start: formatDate(dataInicio), end: formatDate(dataFinal) })}
         </h1>
         <Button type="button" variant="secondary" onClick={() => window.print()}>
           <Printer size={16} />
-          Imprimir
+          {t('relatorios.print')}
         </Button>
       </div>
 
-      <Card title="Resumo por Cliente">
+      <Card title={t('relatorios.customer.summary')}>
         <Table>
           <Thead>
             <tr>
-              <Th>Cliente</Th>
-              <Th>Qtd. Vendas</Th>
-              <Th>Total</Th>
+              <Th>{t('relatorios.columns.customer')}</Th>
+              <Th>{t('relatorios.columns.salesCount')}</Th>
+              <Th>{t('relatorios.columns.total')}</Th>
             </tr>
           </Thead>
           <Tbody>
-            {isLoading && <EmptyRow cols={3} message="Carregando..." />}
-            {!isLoading && clientes.length === 0 && <EmptyRow cols={3} message="Nenhuma venda no período." />}
+            {isLoading && <EmptyRow cols={3} message={t('common:loading')} />}
+            {!isLoading && clientes.length === 0 && <EmptyRow cols={3} message={t('relatorios.empty')} />}
             {!isLoading && clientes.map(c => (
               <tr key={c.idCliente}>
                 <Td>{c.nomeCliente}</Td>
@@ -52,7 +54,7 @@ export function RelatorioClientePage() {
 
       {!isLoading && clientes.length > 0 && (
         <div className="flex justify-end">
-          <p className="text-base font-bold text-fg">Total do período: {formatCurrency(total)}</p>
+          <p className="text-base font-bold text-fg">{t('relatorios.periodTotal', { total: formatCurrency(total) })}</p>
         </div>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { forwardRef, useId } from 'react'
 import type { InputHTMLAttributes } from 'react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -9,6 +10,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, id, ...props }, ref) => {
+    const { t } = useTranslation()
     const generatedId = useId()
     const inputId = id ?? generatedId
     return (
@@ -30,7 +32,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
         {...props}
       />
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600">{t(error, { defaultValue: error })}</span>}
     </div>
     )
   },

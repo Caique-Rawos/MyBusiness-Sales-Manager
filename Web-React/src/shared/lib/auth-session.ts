@@ -7,9 +7,12 @@ export interface AuthUser {
   isConvidado: boolean
 }
 
+import type { Moeda } from './moeda'
+
 export interface AuthTenant {
   id: number
   schema: string
+  moeda: Moeda
 }
 
 export interface AuthSession {

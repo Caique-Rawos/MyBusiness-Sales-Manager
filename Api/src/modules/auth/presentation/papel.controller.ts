@@ -9,7 +9,7 @@ import { RequirePermission } from './decorators/require-permission.decorator';
 import { OwnerGuard } from './guards/owner.guard';
 import { JwtPayload } from '../domain/jwt-payload';
 
-@ApiTags('Papeis')
+@ApiTags('Roles')
 @Controller('papeis')
 export class PapelController {
   constructor(private readonly papelService: PapelService) {}

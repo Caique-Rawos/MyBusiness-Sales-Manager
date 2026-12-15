@@ -7,40 +7,40 @@ import { CreateCategoriaDto } from '../application/dto/create-categoria.dto';
 import { UpdateCategoriaDto } from '../application/dto/update-categoria.dto';
 import { Categoria } from '../domain/categoria';
 
-@ApiTags('Categorias')
+@ApiTags('Categories')
 @Controller('categoria')
 export class CategoriaController {
   constructor(private readonly categoriaService: CategoriaService) {}
 
-  @ApiOperation({ summary: 'Criar categoria' })
+  @ApiOperation({ summary: 'Create category' })
   @RequirePermission(PERMISSOES.CATEGORIA.criar)
   @Post()
   create(@Body() data: CreateCategoriaDto): Promise<Categoria> {
     return this.categoriaService.create(data);
   }
 
-  @ApiOperation({ summary: 'Listar categorias' })
+  @ApiOperation({ summary: 'List categories' })
   @RequirePermission(PERMISSOES.CATEGORIA.listar)
   @Get()
   findAll(): Promise<Categoria[]> {
     return this.categoriaService.findAll();
   }
 
-  @ApiOperation({ summary: 'Buscar categoria por ID' })
+  @ApiOperation({ summary: 'Get category by ID' })
   @RequirePermission(PERMISSOES.CATEGORIA.listar)
   @Get(':id')
   findById(@Param('id') id: string): Promise<Categoria> {
     return this.categoriaService.findById(Number(id));
   }
 
-  @ApiOperation({ summary: 'Atualizar categoria' })
+  @ApiOperation({ summary: 'Update category' })
   @RequirePermission(PERMISSOES.CATEGORIA.editar)
   @Put(':id')
   update(@Param('id') id: string, @Body() data: UpdateCategoriaDto): Promise<Categoria> {
     return this.categoriaService.update(Number(id), data);
   }
 
-  @ApiOperation({ summary: 'Remover categoria' })
+  @ApiOperation({ summary: 'Delete category' })
   @RequirePermission(PERMISSOES.CATEGORIA.deletar)
   @Delete(':id')
   delete(@Param('id') id: string): Promise<void> {

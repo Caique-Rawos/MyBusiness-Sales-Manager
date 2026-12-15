@@ -1,3 +1,4 @@
+import { userError } from '../../../shared/errors/user-error';
 import {
   BadRequestException,
   ConflictException,
@@ -27,7 +28,7 @@ export class UsuarioService {
     const { tenantId } = currentUser;
     const existing = await this.usuarioRepository.findByEmailComPermissoes(dto.email);
     if (existing) {
-      throw new ConflictException('E-mail já está em uso');
+      throw new ConflictException('Email is already in use');
     }
 
     const papelIds = this.podeAtribuirPapeis(currentUser)
@@ -56,16 +57,16 @@ export class UsuarioService {
 
   async updatePapeis(id: number, papelIds: number[], currentUser: JwtPayload): Promise<void> {
     if (!this.podeAtribuirPapeis(currentUser)) {
-      throw new ForbiddenException('Permissão insuficiente para esta ação');
+      throw new ForbiddenException(userError('INSUFFICIENT_PERMISSION'));
     }
 
     const usuario = await this.usuarioRepository.findByIdAndTenantId(id, currentUser.tenantId);
     if (!usuario) {
-      throw new NotFoundException('Usuário não encontrado');
+      throw new NotFoundException(userError('USER_NOT_FOUND'));
     }
 
     if (usuario.id === currentUser.sub) {
-      throw new BadRequestException('Não é possível alterar seus próprios papéis');
+      throw new BadRequestException(userError('CANNOT_CHANGE_OWN_ROLES'));
     }
 
     const idsValidos = await this.validarPapeisDoTenant(papelIds, currentUser.tenantId);
@@ -75,15 +76,15 @@ export class UsuarioService {
   async remove(id: number, tenantId: number, currentUserId: number): Promise<void> {
     const usuario = await this.usuarioRepository.findByIdAndTenantId(id, tenantId);
     if (!usuario) {
-      throw new NotFoundException('Usuário não encontrado');
+      throw new NotFoundException(userError('USER_NOT_FOUND'));
     }
 
     if (usuario.isOwner) {
-      throw new BadRequestException('Não é possível excluir o dono da loja');
+      throw new BadRequestException('The store owner cannot be deleted');
     }
 
     if (usuario.id === currentUserId) {
-      throw new BadRequestException('Não é possível excluir seu próprio usuário');
+      throw new BadRequestException('You cannot delete your own user');
     }
 
     await this.usuarioRepository.delete(id);
@@ -109,7 +110,7 @@ export class UsuarioService {
 
     const encontrados = await this.papelRepository.countByIdsAndTenantId(ids, tenantId);
     if (encontrados !== ids.length) {
-      throw new BadRequestException('Papel inválido');
+      throw new BadRequestException(userError('INVALID_ROLE'));
     }
     return ids;
   }

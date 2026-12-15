@@ -131,9 +131,68 @@ describe('PapelForm', () => {
     expect(screen.getByRole('button', { name: 'Salvando...' })).toBeInTheDocument()
   })
 
+  it('should translate a known modulo by its key, ignoring the backend descricao', () => {
+    const estoque: PermissaoResumo[] = [{ id: 10, chave: 'estoque:listar', descricao: 'Listar - Outro nome' }]
+    render(<PapelForm editing={null} permissoes={estoque} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+    expect(screen.getByText('Estoque')).toBeInTheDocument()
+  })
+
+  it('should fall back to the backend label for an unknown modulo', () => {
+    const novo: PermissaoResumo[] = [{ id: 11, chave: 'modulo-novo:listar', descricao: 'Listar - Módulo novo' }]
+    render(<PapelForm editing={null} permissoes={novo} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+    expect(screen.getByText('Módulo novo')).toBeInTheDocument()
+  })
+
   it('should fall back to the modulo name when a descricao has no " - " separator', () => {
-    const semSeparador: PermissaoResumo[] = [{ id: 10, chave: 'estoque:listar', descricao: 'EstoqueSemSeparador' }]
+    const semSeparador: PermissaoResumo[] = [{ id: 12, chave: 'modulo-novo:listar', descricao: 'SemSeparador' }]
     render(<PapelForm editing={null} permissoes={semSeparador} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
-    expect(screen.getByText('estoque')).toBeInTheDocument()
+    expect(screen.getByText('modulo-novo')).toBeInTheDocument()
+  })
+
+  describe('role created by the system (Administrador)', () => {
+    const admin: Papel = { id: 1, nome: 'i18n:ADMIN_ROLE', tenantId: 1, permissoes: [permissoes[0]] }
+
+    it('should show the translated name and keep the tag when saved unchanged', async () => {
+      const onSubmit = vi.fn()
+      render(<PapelForm editing={admin} permissoes={permissoes} onSubmit={onSubmit} onNew={vi.fn()} isPending={false} />)
+
+      await waitFor(() => expect(screen.getByLabelText('Nome do papel')).toHaveValue('Administrador'))
+      fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalled())
+      expect(onSubmit.mock.calls[0][0].nome).toBe('i18n:ADMIN_ROLE')
+    })
+
+    it('should save the new name when the owner renames it', async () => {
+      const onSubmit = vi.fn()
+      render(<PapelForm editing={admin} permissoes={permissoes} onSubmit={onSubmit} onNew={vi.fn()} isPending={false} />)
+
+      await waitFor(() => expect(screen.getByLabelText('Nome do papel')).toHaveValue('Administrador'))
+      fireEvent.change(screen.getByLabelText('Nome do papel'), { target: { value: 'Gerente' } })
+      fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }))
+
+      await waitFor(() => expect(onSubmit).toHaveBeenCalled())
+      expect(onSubmit.mock.calls[0][0].nome).toBe('Gerente')
+    })
+  })
+
+  it('should list the modules in the same order as the side menu, unknown modules last', () => {
+    const emOrdemDaApi: PermissaoResumo[] = [
+      { id: 1, chave: 'categoria:listar', descricao: 'Listar - Categoria' },
+      { id: 2, chave: 'modulo-novo:listar', descricao: 'Listar - Modulo novo' },
+      { id: 3, chave: 'usuario:listar', descricao: 'Listar - Usuário' },
+      { id: 4, chave: 'contas-pagar:listar', descricao: 'Listar - Contas a pagar' },
+      { id: 5, chave: 'venda:listar', descricao: 'Listar - Venda' },
+      { id: 6, chave: 'produto:listar', descricao: 'Listar - Produto' },
+      { id: 7, chave: 'cliente:listar', descricao: 'Listar - Cliente' },
+    ]
+    render(<PapelForm editing={null} permissoes={emOrdemDaApi} onSubmit={vi.fn()} onNew={vi.fn()} isPending={false} />)
+
+    const modulos = screen
+      .getAllByRole('row')
+      .slice(1)
+      .map(linha => within(linha).getAllByRole('cell')[0].textContent)
+
+    expect(modulos).toEqual(['Cliente', 'Produto', 'Categoria', 'Venda', 'Contas a pagar', 'Usuário', 'Modulo novo'])
   })
 })

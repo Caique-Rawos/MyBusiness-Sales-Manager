@@ -1,12 +1,13 @@
 import { Monitor, Moon, Sun } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Card } from '../../shared/components/ui/Card'
 import { cn } from '../../shared/lib/utils'
 import type { Tema } from '../../shared/lib/theme'
 
 const OPCOES = [
-  { value: 'claro', label: 'Claro', icon: Sun },
-  { value: 'escuro', label: 'Escuro', icon: Moon },
-  { value: 'sistema', label: 'Sistema', icon: Monitor },
+  { value: 'claro', labelKey: 'appearance.light', icon: Sun },
+  { value: 'escuro', labelKey: 'appearance.dark', icon: Moon },
+  { value: 'sistema', labelKey: 'appearance.system', icon: Monitor },
 ] as const
 
 interface AparenciaCardProps {
@@ -15,14 +16,13 @@ interface AparenciaCardProps {
 }
 
 export function AparenciaCard({ tema, onChange }: AparenciaCardProps) {
+  const { t } = useTranslation('conta')
   return (
-    <Card title="Aparência">
+    <Card title={t('appearance.title')}>
       <div className="space-y-3">
-        <p className="text-sm text-fg-muted">
-          Em &quot;Sistema&quot;, o tema acompanha a configuração do seu computador ou celular.
-        </p>
+        <p className="text-sm text-fg-muted">{t('appearance.description')}</p>
         <div className="inline-flex rounded-lg border border-line p-1">
-          {OPCOES.map(({ value, label, icon: Icon }) => (
+          {OPCOES.map(({ value, labelKey, icon: Icon }) => (
             <button
               key={value}
               type="button"
@@ -34,7 +34,7 @@ export function AparenciaCard({ tema, onChange }: AparenciaCardProps) {
               )}
             >
               <Icon size={16} />
-              {label}
+              {t(labelKey)}
             </button>
           ))}
         </div>

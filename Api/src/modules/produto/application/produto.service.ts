@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
@@ -26,7 +27,7 @@ export class ProdutoService {
       await this.estoqueQueue.add(JOB_NAMES.ESTOQUE.ENTRADA, {
         idProduto: produto.id,
         quantidade: produto.estoque,
-        motivo: 'Cadastro de produto',
+        motivo: systemText('PRODUCT_REGISTRATION'),
         schema,
         tenantId,
       });
@@ -41,7 +42,7 @@ export class ProdutoService {
   async findById(id: number): Promise<Produto> {
     const produto = await this.repository.findById(id);
     if (!produto) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
     return produto;
   }
@@ -49,7 +50,7 @@ export class ProdutoService {
   async update(id: number, data: UpdateProdutoDto): Promise<Produto> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
     return this.repository.update(id, data);
   }
@@ -57,12 +58,12 @@ export class ProdutoService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Produto not found');
+      throw new NotFoundException('Product not found');
     }
 
     const referenced = await this.vendaItemService.existsByProdutoId(id);
     if (referenced) {
-      throw new ConflictException('Produto possui itens de venda vinculados e não pode ser removido');
+      throw new ConflictException('Product has linked sale items and cannot be removed');
     }
 
     await this.repository.delete(id);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import i18n from '../../shared/i18n'
 import { alterarSenhaSchema } from './schemas'
 
 describe('alterarSenhaSchema', () => {
@@ -15,6 +16,6 @@ describe('alterarSenhaSchema', () => {
   ])('should reject %o', (dados, mensagem) => {
     const result = alterarSenhaSchema.safeParse({ ...valid, ...dados })
     expect(result.success).toBe(false)
-    if (!result.success) expect(result.error.issues[0].message).toBe(mensagem)
+    if (!result.success) expect(i18n.t(result.error.issues[0].message)).toBe(mensagem)
   })
 })

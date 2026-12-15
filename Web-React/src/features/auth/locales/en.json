@@ -1,0 +1,38 @@
+{
+  "email": "Email",
+  "password": "Password",
+  "login": {
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "guest": "Continue as guest",
+    "guestPending": "Signing in as guest...",
+    "noStore": "Don't have a store yet?",
+    "createStore": "Create my store",
+    "invalidCredentials": "Invalid email or password.",
+    "guestError": "Could not sign in as guest."
+  },
+  "signup": {
+    "title": "Create my store",
+    "storeName": "Store name",
+    "storeNamePlaceholder": "My Store",
+    "document": "CPF/CNPJ",
+    "documentPlaceholder": "000.000.000-00",
+    "address": "Address",
+    "addressPlaceholder": "123 Main Street - Downtown",
+    "name": "Your name",
+    "namePlaceholder": "What should we call you?",
+    "submit": "Create my store",
+    "submitting": "Creating...",
+    "hasAccount": "Already have an account?",
+    "login": "Sign in",
+    "error": "Could not create your store. Check the details and try again."
+  },
+  "validation": {
+    "emailInvalid": "Invalid email",
+    "passwordMin": "Password must be at least 6 characters",
+    "storeNameRequired": "Store name is required",
+    "documentInvalid": "Invalid CPF/CNPJ",
+    "addressRequired": "Address is required",
+    "nameRequired": "Your name is required"
+  }
+}

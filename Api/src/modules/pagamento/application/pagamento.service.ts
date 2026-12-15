@@ -26,7 +26,7 @@ export class PagamentoService {
   async findById(id: number): Promise<Pagamento> {
     const pagamento = await this.repository.findById(id);
     if (!pagamento) {
-      throw new NotFoundException('Pagamento not found');
+      throw new NotFoundException('Payment method not found');
     }
     return pagamento;
   }
@@ -34,7 +34,7 @@ export class PagamentoService {
   async update(id: number, data: UpdatePagamentoDto): Promise<Pagamento> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Pagamento not found');
+      throw new NotFoundException('Payment method not found');
     }
     return this.repository.update(id, data);
   }
@@ -42,7 +42,7 @@ export class PagamentoService {
   async delete(id: number): Promise<void> {
     const exists = await this.repository.findById(id);
     if (!exists) {
-      throw new NotFoundException('Pagamento not found');
+      throw new NotFoundException('Payment method not found');
     }
 
     const [emReceber, emPagar] = await Promise.all([
@@ -52,7 +52,7 @@ export class PagamentoService {
 
     if (emReceber || emPagar) {
       throw new ConflictException(
-        'Forma de pagamento possui contas vinculadas e não pode ser removida',
+        'Payment method has linked accounts and cannot be removed',
       );
     }
 

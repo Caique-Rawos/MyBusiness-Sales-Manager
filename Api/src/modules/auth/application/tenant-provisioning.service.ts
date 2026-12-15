@@ -1,3 +1,4 @@
+import { systemText } from '../../../shared/i18n/system-text';
 import { ConflictException, Inject, Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
@@ -34,7 +35,7 @@ export class TenantProvisioningService {
   async signup(dto: SignupDto): Promise<AuthResult> {
     const existing = await this.usuarioRepository.findByEmailComPermissoes(dto.email);
     if (existing) {
-      throw new ConflictException('E-mail já está em uso');
+      throw new ConflictException('Email is already in use');
     }
 
     await this.provisionar(dto);
@@ -71,7 +72,7 @@ export class TenantProvisioningService {
 
       const permissoes = await this.permissaoRepository.findAll();
       const papel = await this.papelRepository.create({
-        nome: 'Administrador',
+        nome: systemText('ADMIN_ROLE'),
         tenantId: tenant.id,
         permissaoIds: permissoes.map((permissao) => permissao.id),
       });

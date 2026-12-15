@@ -28,7 +28,7 @@ describe('AuthService', () => {
     permissions: ['venda:listar'],
   } as any;
 
-  const tenant = { id: 10, schemaName: 'tenant_10', ativo: true } as any;
+  const tenant = { id: 10, schemaName: 'tenant_10', ativo: true, moeda: 'USD' } as any;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -68,7 +68,7 @@ describe('AuthService', () => {
         isOwner: false,
         isConvidado: false,
       });
-      expect(result.tenant).toEqual({ id: 10, schema: 'tenant_10' });
+      expect(result.tenant).toEqual({ id: 10, schema: 'tenant_10', moeda: 'USD' });
       expect(jwtService.signAsync).toHaveBeenCalledWith({
         sub: 1,
         tenantId: 10,

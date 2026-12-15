@@ -48,7 +48,7 @@ describe('VendasPage', () => {
 
     await screen.findByRole('option', { name: 'Fulano' })
     fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: '1' } })
-    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '2026-01-01' } })
+    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '01/01/2026' } })
     fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }))
 
     await waitFor(() =>
@@ -84,8 +84,8 @@ describe('VendasPage', () => {
     renderPage()
 
     fireEvent.click(await screen.findByRole('button', { name: /relatório/i }))
-    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '2026-01-01' } })
-    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '2026-01-31' } })
+    fireEvent.change(screen.getByLabelText('Data Início'), { target: { value: '01/01/2026' } })
+    fireEvent.change(screen.getByLabelText('Data Final'), { target: { value: '31/01/2026' } })
     fireEvent.change(screen.getByLabelText('Tipo de Relatório'), { target: { value: '2' } })
     fireEvent.click(screen.getByRole('button', { name: 'Gerar' }))
 
@@ -99,7 +99,7 @@ describe('VendasPage', () => {
 
     await screen.findByRole('option', { name: 'Fulano' })
     fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: '1' } })
-    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '2026-01-01' } })
+    fireEvent.change(screen.getByLabelText('Data da Venda'), { target: { value: '01/01/2026' } })
     fireEvent.click(screen.getByRole('button', { name: 'Cadastrar' }))
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao cadastrar venda.'))

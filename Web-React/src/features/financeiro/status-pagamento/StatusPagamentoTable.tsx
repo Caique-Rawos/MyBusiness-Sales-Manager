@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { StatusPagamento } from './types'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Table, Thead, Tbody, Th, Td, EmptyRow } from '../../../shared/components/ui/Table'
@@ -13,19 +14,20 @@ interface StatusPagamentoTableProps {
 }
 
 export function StatusPagamentoTable({ statusList, isLoading, onEdit, onDelete }: StatusPagamentoTableProps) {
+  const { t } = useTranslation('financeiro')
   return (
-    <Card title="Status de Pagamento">
+    <Card title={t('statusPagamento.title')}>
       <Table>
         <Thead>
           <tr>
-            <Th>Código</Th>
-            <Th>Descrição</Th>
-            <Th>Cor</Th>
-            <Th className="whitespace-nowrap">Ações</Th>
+            <Th>{t('common.code')}</Th>
+            <Th>{t('common.description')}</Th>
+            <Th>{t('statusPagamento.color')}</Th>
+            <Th className="whitespace-nowrap">{t('common.actions')}</Th>
           </tr>
         </Thead>
         <Tbody>
-          {isLoading && <EmptyRow cols={4} message="Carregando..." />}
+          {isLoading && <EmptyRow cols={4} message={t('common:loading')} />}
           {!isLoading && statusList.length === 0 && <EmptyRow cols={4} />}
           {!isLoading && statusList.map(s => (
             <tr key={s.id} className="hover:bg-surface-subtle">
@@ -44,10 +46,10 @@ export function StatusPagamentoTable({ statusList, isLoading, onEdit, onDelete }
               </Td>
               <Td>
                 <div className="flex gap-1">
-                  <Button size="sm" variant="ghost" onClick={() => onEdit(s)} title="Editar">
+                  <Button size="sm" variant="ghost" onClick={() => onEdit(s)} title={t('common.edit')}>
                     <Pencil size={14} />
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => onDelete(s)} title="Excluir" className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
+                  <Button size="sm" variant="ghost" onClick={() => onDelete(s)} title={t('common.delete')} className="text-red-500 hover:text-red-700 dark:hover:text-red-400">
                     <Trash2 size={14} />
                   </Button>
                 </div>

@@ -8,7 +8,7 @@ import { lojaApi } from './api'
 import type { Loja } from './types'
 import { useAuth } from '../../shared/context/AuthContext'
 
-vi.mock('./api', () => ({ lojaApi: { getAll: vi.fn(), create: vi.fn(), update: vi.fn(), getChaveApi: vi.fn(), gerarChaveApi: vi.fn() } }))
+vi.mock('./api', () => ({ lojaApi: { getAll: vi.fn(), create: vi.fn(), update: vi.fn(), getChaveApi: vi.fn(), gerarChaveApi: vi.fn(), alterarMoeda: vi.fn() } }))
 vi.mock('../../shared/context/AuthContext', () => ({ useAuth: vi.fn() }))
 vi.mock('react-hot-toast', () => ({ default: { success: vi.fn(), error: vi.fn() } }))
 
@@ -159,5 +159,33 @@ describe('LojaPage - chave de API', () => {
     writeText.mockRejectedValueOnce(new Error('negado'))
     fireEvent.click(screen.getByRole('button', { name: 'Copiar' }))
     await waitFor(() => expect(toast.error).toHaveBeenCalled())
+  })
+
+  it('should let the owner change the store currency and update the session', async () => {
+    const atualizarMoeda = vi.fn()
+    vi.mocked(useAuth).mockReturnValue({
+      user: { isOwner: true },
+      tenant: { id: 1, schema: 'tenant_1', moeda: 'BRL' },
+      atualizarMoeda,
+    } as unknown as ReturnType<typeof useAuth>)
+    vi.mocked(lojaApi.getAll).mockResolvedValue([])
+    vi.mocked(lojaApi.getChaveApi).mockResolvedValue(null)
+    vi.mocked(lojaApi.alterarMoeda).mockResolvedValue({ moeda: 'USD' })
+    renderPage()
+
+    fireEvent.change(await screen.findByLabelText('Moeda da loja'), { target: { value: 'USD' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar moeda' }))
+
+    await waitFor(() => expect(atualizarMoeda).toHaveBeenCalledWith('USD'))
+    expect(lojaApi.alterarMoeda).toHaveBeenCalledWith('USD')
+    expect(toast.success).toHaveBeenCalledWith('Moeda atualizada!')
+  })
+
+  it('should hide the currency setting from other users', async () => {
+    mockUser(false)
+    vi.mocked(lojaApi.getAll).mockResolvedValue([])
+    renderPage()
+    await screen.findByLabelText('Nome Fantasia')
+    expect(screen.queryByLabelText('Moeda da loja')).not.toBeInTheDocument()
   })
 })

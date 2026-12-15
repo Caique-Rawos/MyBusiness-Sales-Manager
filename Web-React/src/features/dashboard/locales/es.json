@@ -1,0 +1,32 @@
+{
+  "title": "Panel",
+  "stats": {
+    "totalRevenue": "Ingresos Totales",
+    "accumulatedHistory": "Historial acumulado",
+    "lastMonth": "Último Mes",
+    "vsPreviousMonth": "vs mes anterior",
+    "nextMonthForecast": "Previsión Próximo Mes",
+    "vsLastMonth": "vs último mes"
+  },
+  "chart": {
+    "title": "Historial y Previsión de Ventas",
+    "history": "Historial",
+    "historyQty": "Cant. Historial",
+    "forecast": "Previsión",
+    "forecastQty": "Cant. Previsión",
+    "months": {
+      "jan": "Ene",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Abr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Ago",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dic"
+    }
+  }
+}
